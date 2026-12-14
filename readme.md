@@ -15,7 +15,7 @@ A web-based soundboard for Command & Conquer Generals Zero Hour units. Pick a un
 
 It is plain HTML, CSS and JavaScript with no build step. To run it locally, serve the folder (for example `python3 -m http.server`) and open it in a browser. The data lives in three JSON files:
 
-- units.json - Unit name, code, faction and type. Manually created. `Image` and `Tag` let a unit without its own portrait borrow one, and the `Bonus` type holds variants and extras found in the game files.
+- units.json - Unit name, code, faction and type. Manually created. `Variant Of` folds a variant (such as Laser Ranger) into its main unit's page. `Image` and `Tag` let a unit without its own portrait use another image with a label, and the `Bonus` type holds extras found in the game files.
 - voices.json - The sounds and volume for each unit's actions. Based on the original voice.ini file.
 - transcripts.json - The words spoken in each sound file. Mostly machine-transcribed: `"check": true` marks lines that still need checking by ear, and labels such as `(laughs)` mark sounds without words.
 

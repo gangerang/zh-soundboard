@@ -1,4 +1,5 @@
 :root { --text: #f6eeda; --gold: #f0c95c; --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; }
+body { --field: #33352f; --panel: #4a4d44; --lift: #62665a; --bar: #8d8f86; --bar-edge: #55574f; --soft: #d0d2c4; }
 body[data-faction="USA"]   { --field: #1c3850; --panel: #2b5070; --lift: #3a678d; --bar: #8296a8; --bar-edge: #4c6072; --soft: #b5cee2; }
 body[data-faction="China"] { --field: #571a16; --panel: #7b2a21; --lift: #9c3a2d; --bar: #a38266; --bar-edge: #664534; --soft: #efc0a6; }
 body[data-faction="GLA"]   { --field: #3d4127; --panel: #595e36; --lift: #747a46; --bar: #a89c74; --bar-edge: #655d3f; --soft: #d8d5a6; }
@@ -36,8 +37,12 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .random button:hover { background: #ffe08a; }
 .random button:active { translate: 0 1px; }
 
+.random .variant { background: var(--panel); color: var(--text); }
+.random .variant:hover { background: var(--lift); }
+
 .section { padding-bottom: 28px; }
 .section h3 { margin: 0 0 12px; font: 700 28px/1 var(--display); }
+.section h3 img { width: 50px; height: 40px; margin-right: 10px; vertical-align: middle; }
 .groups { columns: 260px 4; column-gap: 24px; }
 .group { break-inside: avoid; padding-bottom: 18px; }
 .group h4 { margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--soft); }

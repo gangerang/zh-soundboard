@@ -21,20 +21,24 @@ let favourites = readFavourites();
 
 Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
   transcripts = t;
-  units = list.map(u => {
-    const groups = new Map();
-    for (const [action, a] of Object.entries(voices[u["Unit Code"]] || {})) {
-      const name = groupName(action);
-      const lines = groups.get(name) || [];
-      for (const file of a.Sounds) {
-        const same = lines.find(l => l.file === file);
-        if (same) same.actions.push(action);
-        else lines.push({ file, actions: [action], volume: +a.Volume || DEFAULT_VOLUME });
-      }
-      groups.set(name, lines);
-    }
-    return { code: u["Unit Code"], name: u["Unit Name"].split(" - ").pop(), faction: u.Faction, kind: u["Unit Type"], image: u.Image || u["Unit Code"], tag: u.Tag, groups };
+  const byCode = new Map();
+  for (const u of list) byCode.set(u["Unit Code"], {
+    code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, kind: u["Unit Type"],
+    image: u.Image || u["Unit Code"], tag: u.Tag, groups: readGroups(voices[u["Unit Code"]] || {}), variants: []
   });
+  for (const u of list.filter(u => u["Variant Of"])) {
+    const base = byCode.get(u["Variant Of"]);
+    const shared = new Set(linesIn(base.groups).map(l => l.file));
+    const variant = byCode.get(u["Unit Code"]);
+    for (const [name, lines] of variant.groups) {
+      const unique = lines.filter(l => !shared.has(l.file));
+      if (unique.length) variant.groups.set(name, unique);
+      else variant.groups.delete(name);
+    }
+    variant.ownImage = !!u.Image;
+    base.variants.push(variant);
+  }
+  units = list.filter(u => !u["Variant Of"]).map(u => byCode.get(u["Unit Code"]));
 
   for (const f of ["USA", "China", "GLA"]) {
     const b = el("button", { title: f, data: { faction: f }, onclick: () => showUnit(units.find(u => u.faction === f), true) }, img("faction_" + f.toLowerCase()));
@@ -44,11 +48,18 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
 
   const p = new URLSearchParams(location.search);
   const sound = p.get("sound");
-  const unit = units.find(u => u.code === p.get("unit"))
-    || units.find(u => sound && allLines(u).some(l => l.file === sound))
-    || units.find(u => u.code === "AngryMob");
+  const code = p.get("unit");
+  const variant = units.flatMap(u => u.variants).find(v => v.code === code);
+  const linkedUnit = units.find(u => u.code === code || u.variants.includes(variant))
+    || units.find(u => sound && allLines(u).some(l => l.file === sound));
+  const unit = linkedUnit || pick(units.filter(u => u.groups.has("Select")));
   showUnit(unit);
-  const linked = allLines(unit).filter(l => sound ? l.file === sound : l.actions.includes(p.get("action")));
+  // Leave the address alone for a random unit, so refreshing picks another
+  if (!linkedUnit) history.replaceState(null, "", location.pathname);
+  if (variant) $("#variant-" + variant.code).scrollIntoView();
+  const matching = lines => lines.filter(l => sound ? l.file === sound : l.actions.includes(p.get("action")));
+  const fromVariant = variant ? matching(linesIn(variant.groups)) : [];
+  const linked = fromVariant.length ? fromVariant : matching(allLines(unit));
   if (linked.length) play(unit, pick(linked));
   favourites = favourites.filter(f => transcripts[f]);
   updateStars();
@@ -59,6 +70,21 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   $("#content").textContent = "The soundboard didn't load. Refresh the page to try again.";
 });
 
+function readGroups(actions) {
+  const groups = new Map();
+  for (const [action, a] of Object.entries(actions)) {
+    const name = groupName(action);
+    const lines = groups.get(name) || [];
+    for (const file of a.Sounds) {
+      const same = lines.find(l => l.file === file);
+      if (same) same.actions.push(action);
+      else lines.push({ file, actions: [action], volume: +a.Volume || DEFAULT_VOLUME });
+    }
+    groups.set(name, lines);
+  }
+  return groups;
+}
+
 function groupName(action) {
   if (/^Upgrade/.test(action)) return "Upgrades";
   if (/^Mode/.test(action)) return "Switch mode";
@@ -66,7 +92,9 @@ function groupName(action) {
   const words = action.replace(/([a-z])([A-Z])/g, "$1 $2").split(" ");
   return words.map((w, i) => i && w !== w.toUpperCase() ? w.toLowerCase() : w).join(" ");
 }
-const allLines = u => [...u.groups.values()].flat();
+const linesIn = groups => [...groups.values()].flat();
+const allLines = u => [u, ...u.variants].flatMap(x => linesIn(x.groups));
+const sortNames = groups => [...MAIN.filter(n => groups.has(n)), ...[...groups.keys()].filter(n => !MAIN.includes(n))];
 const spoken = l => !transcripts[l.file].text.startsWith("(");
 const label = l => {
   const t = transcripts[l.file].text;
@@ -99,10 +127,10 @@ function showUnit(u, speak) {
 }
 
 function renderUnit(u) {
-  const names = [...MAIN.filter(n => u.groups.has(n)), ...[...u.groups.keys()].filter(n => !MAIN.includes(n))];
+  const names = sortNames(u.groups);
   const section = (title, list) => list.length ? [el("section", { className: "section" },
     el("h3", { textContent: title }),
-    el("div", { className: "groups" }, ...list.map(n => group(u, n))))] : [];
+    el("div", { className: "groups" }, ...list.map(n => group(u, n, u.groups.get(n)))))] : [];
   const hasMain = MAIN.some(n => u.groups.has(n));
   $("#content").replaceChildren(
     el("div", { className: "hero" }, portrait(u), el("div", {},
@@ -111,13 +139,17 @@ function renderUnit(u) {
         el("button", { className: "copy star-line", id: "star-line", hidden: true })),
       el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
     el("div", { className: "random" }, ...names.map(n =>
-      el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) }))),
+      el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
+      ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) }))),
     ...section("Main orders", names.filter(n => MAIN.includes(n))),
-    ...section("Everything else", names.filter(n => !MAIN.includes(n))));
+    ...section("Everything else", names.filter(n => !MAIN.includes(n))),
+    ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
+      el("h3", {}, ...(v.ownImage ? [img(v.image)] : []), v.name),
+      el("div", { className: "groups" }, ...sortNames(v.groups).map(n => group(u, n, v.groups.get(n)))))));
 }
 
-function group(u, name) {
-  const lines = u.groups.get(name), wordless = lines.every(l => !spoken(l));
+function group(u, name, lines) {
+  const wordless = lines.every(l => !spoken(l));
   const counts = {};
   return el("div", { className: "group" },
     el("h4", { textContent: name }),
@@ -213,10 +245,10 @@ function showBoard(files) {
     el("div", { className: "who" },
       el("button", { className: "copy", textContent: "Copy link to this board", onclick: () => copy(query) }),
       ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : [])),
-    el("div", { className: "tiles" }, ...found.map(({ u, l }) =>
+    el("div", { className: "tiles" }, ...[...new Set(found.map(x => x.u))].map(u =>
       el("div", { className: "tile" }, portrait(u), el("div", {},
         el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
-        row(l, quote(u, l)))))));
+        ...found.filter(x => x.u === u).map(({ l }) => row(l, quote(u, l))))))));
   $("#content").replaceChildren(board);
   $("#stage").scrollTop = 0;
 }
@@ -257,8 +289,10 @@ function search() {
   const plain = s => s.toLowerCase().replace(/[’']/g, "");
   const results = units.map(u => {
     const lines = [...new Map(allLines(u).filter(spoken).map(l => [l.file, l])).values()];
-    const named = plain(u.name).includes(plain(q));
-    const hits = lines.filter(l => plain(label(l)).includes(plain(q)));
+    const matches = x => plain(x.name).includes(plain(q));
+    const named = matches(u) || u.variants.some(matches);
+    const variantFiles = new Set(u.variants.filter(matches).flatMap(v => linesIn(v.groups)).map(l => l.file));
+    const hits = lines.filter(l => variantFiles.has(l.file) || plain(label(l)).includes(plain(q)));
     return { u, named, hits: hits.length ? hits : named ? lines.slice(0, 6) : [] };
   }).filter(r => r.named || r.hits.length).sort((a, b) => b.named - a.named);
   $("#content").replaceChildren(...(results.length ? results.map(({ u, hits }) =>

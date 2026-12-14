@@ -342,52 +342,52 @@
         "Unit Type": "Aircraft"
     },
     {
-        "Unit Name": "Raptor - King Raptor",
+        "Unit Name": "King Raptor",
         "Unit Code": "KingRaptor",
-        "Faction": "USA",
-        "Unit Type": "Aircraft"
+        "Variant Of": "Raptor",
+        "Image": "KingRaptor"
     },
     {
-        "Unit Name": "Chinook - Combat Chinook",
+        "Unit Name": "Combat Chinook",
         "Unit Code": "CombatChinook",
-        "Faction": "USA",
-        "Unit Type": "Aircraft"
+        "Variant Of": "Chinook",
+        "Image": "CombatChinook"
     },
     {
-        "Unit Name": "Crusader Tank - Laser Crusader",
+        "Unit Name": "Laser Crusader",
         "Unit Code": "LaserCrusader",
-        "Faction": "USA",
-        "Unit Type": "Vehicle"
+        "Variant Of": "CrusaderTank",
+        "Image": "LaserCrusader"
     },
     {
-        "Unit Name": "Hacker - Super Hacker",
+        "Unit Name": "Super Hacker",
         "Unit Code": "SuperHacker",
-        "Faction": "China",
-        "Unit Type": "Infantry"
+        "Variant Of": "Hacker",
+        "Image": "SuperHacker"
     },
     {
-        "Unit Name": "Rebel - Toxin Rebel",
+        "Unit Name": "Toxin Rebel",
         "Unit Code": "ToxinRebel",
-        "Faction": "GLA",
-        "Unit Type": "Infantry"
+        "Variant Of": "Rebel",
+        "Image": "ToxinRebel"
     },
     {
         "Unit Name": "Red Minigunner",
         "Unit Code": "RedMinigunner",
-        "Faction": "China",
-        "Unit Type": "Infantry"
+        "Variant Of": "RedGuard",
+        "Image": "RedMinigunner"
     },
     {
-        "Unit Name": "RPG Trooper - Toxin RPG Trooper",
+        "Unit Name": "Toxin RPG Trooper",
         "Unit Code": "ToxinRPGTrooper",
-        "Faction": "GLA",
-        "Unit Type": "Infantry"
+        "Variant Of": "RPGTrooper",
+        "Image": "ToxinRPGTrooper"
     },
     {
-        "Unit Name": "Rebel - Demo Rebel",
+        "Unit Name": "Demo Rebel",
         "Unit Code": "DemoRebel",
-        "Faction": "GLA",
-        "Unit Type": "Infantry"
+        "Variant Of": "Rebel",
+        "Image": "DemoRebel"
     },
     {
         "Unit Name": "ECM Tank",
@@ -398,82 +398,52 @@
     {
         "Unit Name": "Laser Ranger",
         "Unit Code": "LaserRanger",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Ranger",
-        "Tag": "Laser"
+        "Variant Of": "Ranger"
     },
     {
         "Unit Name": "Laser Burton",
         "Unit Code": "LaserBurton",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "ColonelBurton",
-        "Tag": "Laser"
+        "Variant Of": "ColonelBurton"
     },
     {
         "Unit Name": "Laser Humvee",
         "Unit Code": "LaserHumvee",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Humvee",
-        "Tag": "Laser"
+        "Variant Of": "Humvee"
     },
     {
         "Unit Name": "Laser Paladin",
         "Unit Code": "LaserPaladin",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "PaladinTank",
-        "Tag": "Laser"
+        "Variant Of": "PaladinTank"
     },
     {
         "Unit Name": "Laser Comanche",
         "Unit Code": "LaserComanche",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Comanche",
-        "Tag": "Laser"
+        "Variant Of": "Comanche"
     },
     {
         "Unit Name": "Stealth Comanche",
         "Unit Code": "StealthComanche",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Comanche",
-        "Tag": "Stealth"
+        "Variant Of": "Comanche"
     },
     {
         "Unit Name": "Laser Stealth Fighter",
         "Unit Code": "LaserStealthFighter",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "StealthFighter",
-        "Tag": "Laser"
+        "Variant Of": "StealthFighter"
     },
     {
         "Unit Name": "Support Stealth Fighter",
         "Unit Code": "SupportStealthFighter",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "StealthFighter",
-        "Tag": "Support"
+        "Variant Of": "StealthFighter"
     },
     {
         "Unit Name": "Hypersonic Aurora",
         "Unit Code": "HypersonicAurora",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Aurora",
-        "Tag": "Hypersonic"
+        "Variant Of": "Aurora"
     },
     {
         "Unit Name": "Repair Vehicle",
         "Unit Code": "RepairVehicle",
-        "Faction": "USA",
-        "Unit Type": "Bonus",
-        "Image": "Ambulance",
-        "Tag": "Repair"
+        "Variant Of": "Ambulance"
     },
     {
         "Unit Name": "CIA Agent",
@@ -494,42 +464,27 @@
     {
         "Unit Name": "Super Lotus",
         "Unit Code": "SuperLotus",
-        "Faction": "China",
-        "Unit Type": "Bonus",
-        "Image": "BlackLotus",
-        "Tag": "Super"
+        "Variant Of": "BlackLotus"
     },
     {
         "Unit Name": "Nuke Red Guard",
         "Unit Code": "NukeRedGuard",
-        "Faction": "China",
-        "Unit Type": "Bonus",
-        "Image": "RedGuard",
-        "Tag": "Nuke"
+        "Variant Of": "RedGuard"
     },
     {
         "Unit Name": "Nuke Carrier",
         "Unit Code": "NukeCarrier",
-        "Faction": "China",
-        "Unit Type": "Bonus",
-        "Image": "Hacker",
-        "Tag": "Nuke"
+        "Variant Of": "Hacker"
     },
     {
         "Unit Name": "Nuke Battlemaster",
         "Unit Code": "NukeBattlemaster",
-        "Faction": "China",
-        "Unit Type": "Bonus",
-        "Image": "BattleMasterTank",
-        "Tag": "Nuke"
+        "Variant Of": "BattleMasterTank"
     },
     {
         "Unit Name": "Assault Troop Crawler",
         "Unit Code": "AssaultTroopCrawler",
-        "Faction": "China",
-        "Unit Type": "Bonus",
-        "Image": "TroopCrawler",
-        "Tag": "Assault"
+        "Variant Of": "TroopCrawler"
     },
     {
         "Unit Name": "China POW Truck",
@@ -542,42 +497,27 @@
     {
         "Unit Name": "Demo RPG Trooper",
         "Unit Code": "DemoRPGTrooper",
-        "Faction": "GLA",
-        "Unit Type": "Bonus",
-        "Image": "RPGTrooper",
-        "Tag": "Demo"
+        "Variant Of": "RPGTrooper"
     },
     {
         "Unit Name": "Demo Saboteur",
         "Unit Code": "DemoSaboteur",
-        "Faction": "GLA",
-        "Unit Type": "Bonus",
-        "Image": "Saboteur",
-        "Tag": "Demo"
+        "Variant Of": "Saboteur"
     },
     {
         "Unit Name": "Demo Battle Bus",
         "Unit Code": "DemoBattleBus",
-        "Faction": "GLA",
-        "Unit Type": "Bonus",
-        "Image": "BattleBus",
-        "Tag": "Demo"
+        "Variant Of": "BattleBus"
     },
     {
         "Unit Name": "Sniper Quad",
         "Unit Code": "SniperQuad",
-        "Faction": "GLA",
-        "Unit Type": "Bonus",
-        "Image": "QuadCannon",
-        "Tag": "Sniper"
+        "Variant Of": "QuadCannon"
     },
     {
         "Unit Name": "Car Bomb",
         "Unit Code": "CarBomb",
-        "Faction": "GLA",
-        "Unit Type": "Bonus",
-        "Image": "faction_gla",
-        "Tag": "Car Bomb"
+        "Variant Of": "Terrorist"
     },
     {
         "Unit Name": "Convoy Truck",

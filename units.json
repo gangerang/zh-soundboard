@@ -388,5 +388,243 @@
         "Unit Code": "DemoRebel",
         "Faction": "GLA",
         "Unit Type": "Infantry"
+    },
+    {
+        "Unit Name": "ECM Tank",
+        "Unit Code": "ECMTank",
+        "Faction": "China",
+        "Unit Type": "Vehicle"
+    },
+    {
+        "Unit Name": "Laser Ranger",
+        "Unit Code": "LaserRanger",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Ranger",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Laser Burton",
+        "Unit Code": "LaserBurton",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "ColonelBurton",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Laser Humvee",
+        "Unit Code": "LaserHumvee",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Humvee",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Laser Paladin",
+        "Unit Code": "LaserPaladin",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "PaladinTank",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Laser Comanche",
+        "Unit Code": "LaserComanche",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Comanche",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Stealth Comanche",
+        "Unit Code": "StealthComanche",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Comanche",
+        "Tag": "Stealth"
+    },
+    {
+        "Unit Name": "Laser Stealth Fighter",
+        "Unit Code": "LaserStealthFighter",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "StealthFighter",
+        "Tag": "Laser"
+    },
+    {
+        "Unit Name": "Support Stealth Fighter",
+        "Unit Code": "SupportStealthFighter",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "StealthFighter",
+        "Tag": "Support"
+    },
+    {
+        "Unit Name": "Hypersonic Aurora",
+        "Unit Code": "HypersonicAurora",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Aurora",
+        "Tag": "Hypersonic"
+    },
+    {
+        "Unit Name": "Repair Vehicle",
+        "Unit Code": "RepairVehicle",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "Ambulance",
+        "Tag": "Repair"
+    },
+    {
+        "Unit Name": "CIA Agent",
+        "Unit Code": "CIAAgent",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "faction_usa",
+        "Tag": "CIA Agent"
+    },
+    {
+        "Unit Name": "USA POW Truck",
+        "Unit Code": "POWTruckUSA",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "faction_usa",
+        "Tag": "POW Truck"
+    },
+    {
+        "Unit Name": "Super Lotus",
+        "Unit Code": "SuperLotus",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "BlackLotus",
+        "Tag": "Super"
+    },
+    {
+        "Unit Name": "Nuke Red Guard",
+        "Unit Code": "NukeRedGuard",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "RedGuard",
+        "Tag": "Nuke"
+    },
+    {
+        "Unit Name": "Nuke Carrier",
+        "Unit Code": "NukeCarrier",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "Hacker",
+        "Tag": "Nuke"
+    },
+    {
+        "Unit Name": "Nuke Battlemaster",
+        "Unit Code": "NukeBattlemaster",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "BattleMasterTank",
+        "Tag": "Nuke"
+    },
+    {
+        "Unit Name": "Assault Troop Crawler",
+        "Unit Code": "AssaultTroopCrawler",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "TroopCrawler",
+        "Tag": "Assault"
+    },
+    {
+        "Unit Name": "China POW Truck",
+        "Unit Code": "POWTruckChina",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "faction_china",
+        "Tag": "POW Truck"
+    },
+    {
+        "Unit Name": "Demo RPG Trooper",
+        "Unit Code": "DemoRPGTrooper",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "RPGTrooper",
+        "Tag": "Demo"
+    },
+    {
+        "Unit Name": "Demo Saboteur",
+        "Unit Code": "DemoSaboteur",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "Saboteur",
+        "Tag": "Demo"
+    },
+    {
+        "Unit Name": "Demo Battle Bus",
+        "Unit Code": "DemoBattleBus",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "BattleBus",
+        "Tag": "Demo"
+    },
+    {
+        "Unit Name": "Sniper Quad",
+        "Unit Code": "SniperQuad",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "QuadCannon",
+        "Tag": "Sniper"
+    },
+    {
+        "Unit Name": "Car Bomb",
+        "Unit Code": "CarBomb",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "faction_gla",
+        "Tag": "Car Bomb"
+    },
+    {
+        "Unit Name": "Convoy Truck",
+        "Unit Code": "ConvoyTruck",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "faction_gla",
+        "Tag": "Convoy"
+    },
+    {
+        "Unit Name": "GLA POW Truck",
+        "Unit Code": "POWTruckGLA",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "faction_gla",
+        "Tag": "POW Truck"
+    },
+    {
+        "Unit Name": "Freed Prisoner",
+        "Unit Code": "FreedPrisoner",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "faction_gla",
+        "Tag": "Prisoner"
+    },
+    {
+        "Unit Name": "Strategy Center",
+        "Unit Code": "StrategyCenter",
+        "Faction": "USA",
+        "Unit Type": "Bonus",
+        "Image": "faction_usa",
+        "Tag": "Strategy"
+    },
+    {
+        "Unit Name": "Civilians",
+        "Unit Code": "Civilians",
+        "Faction": "China",
+        "Unit Type": "Bonus",
+        "Image": "faction_china",
+        "Tag": "Civilians"
+    },
+    {
+        "Unit Name": "Launch Control",
+        "Unit Code": "LaunchControl",
+        "Faction": "GLA",
+        "Unit Type": "Bonus",
+        "Image": "faction_gla",
+        "Tag": "Launch"
     }
 ]

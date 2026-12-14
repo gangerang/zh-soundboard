@@ -6,7 +6,8 @@
                 "iranseb",
                 "iransec",
                 "iransee",
-                "iransef"
+                "iransef",
+                "iransed"
             ],
             "Control": [
                 "random"
@@ -219,7 +220,9 @@
         "ModeFlashBang": {
             "Sounds": [
                 "iranmfa",
-                "iranmfb"
+                "iranmfb",
+                "iranmfc",
+                "iranmfd"
             ],
             "Control": [
                 "random"
@@ -269,6 +272,18 @@
                 "iranu2b",
                 "iranu2a",
                 "iranu2c"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "UpgradeCapture": {
+            "Sounds": [
+                "iranu3a",
+                "iranu3b",
+                "iranu3c"
             ],
             "Control": [
                 "random"
@@ -353,7 +368,8 @@
         "ModeLaser": {
             "Sounds": [
                 "imismla",
-                "imismlb"
+                "imismlb",
+                "imismlc"
             ],
             "Control": [
                 "random"
@@ -519,6 +535,18 @@
                 "vcruu3b",
                 "vcruu3a",
                 "vcruu3c"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "UpgradeHellfireDrones": {
+            "Sounds": [
+                "vcruu2a",
+                "vcruu2b",
+                "vcruu2c"
             ],
             "Control": [
                 "random"
@@ -1684,7 +1712,8 @@
                 "icolsee",
                 "icolsef",
                 "icolseg",
-                "icolseh"
+                "icolseh",
+                "icolsed"
             ],
             "Control": [
                 "random"
@@ -1807,7 +1836,8 @@
         },
         "ModeKnife": {
             "Sounds": [
-                "icolmka"
+                "icolmka",
+                "icolmkb"
             ],
             "Control": [
                 "random"
@@ -1818,7 +1848,8 @@
         },
         "ModeTimedCharge": {
             "Sounds": [
-                "icolmtb"
+                "icolmtb",
+                "icolmta"
             ],
             "Control": [
                 "random"
@@ -1829,7 +1860,8 @@
         },
         "ModeRemoteCharge": {
             "Sounds": [
-                "icolmra"
+                "icolmra",
+                "icolmrb"
             ],
             "Control": [
                 "random"
@@ -1845,7 +1877,9 @@
                 "icola3c",
                 "icola3d",
                 "icola3e",
-                "icola3f"
+                "icola3f",
+                "icola3g",
+                "icola3h"
             ],
             "Control": [
                 "random"
@@ -2456,7 +2490,11 @@
         },
         "Eject": {
             "Sounds": [
-                "ipileja"
+                "ipileja",
+                "ipilejb",
+                "ipilejc",
+                "ipilejd",
+                "ipileje"
             ],
             "Control": [
                 "random"
@@ -2735,7 +2773,10 @@
                 "iredfeb",
                 "iredfec",
                 "iredfed",
-                "iredfee"
+                "iredfee",
+                "mg3re101",
+                "mg3re201",
+                "mg3re301"
             ],
             "Control": [
                 "random"
@@ -2774,6 +2815,30 @@
                 "iredu3c",
                 "iredu3a",
                 "iredu3b"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "UpgradeEliteTraining": {
+            "Sounds": [
+                "iredu4a",
+                "iredu4b",
+                "iredu4c"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "UpgradeChemSuits": {
+            "Sounds": [
+                "iredu5a",
+                "iredu5b",
+                "iredu5c"
             ],
             "Control": [
                 "random"
@@ -3542,7 +3607,10 @@
         },
         "HackComplete": {
             "Sounds": [
-                "ihaccoa"
+                "ihaccoa",
+                "ihaccob",
+                "ihaccoc",
+                "ihaccod"
             ],
             "Control": [
                 "random"
@@ -3568,7 +3636,8 @@
         "Surrender": {
             "Sounds": [
                 "ihacsua",
-                "ihacsub"
+                "ihacsub",
+                "ihacsuc"
             ],
             "Control": [
                 "random"
@@ -3737,9 +3806,9 @@
         "Create": {
             "Sounds": [
                 "vovesed",
-				"voveu1b",
-				"voveu3b",
-				"voveu2b"
+                "voveu1b",
+                "voveu3b",
+                "voveu2b"
             ],
             "Control": [
                 "random"
@@ -3773,7 +3842,8 @@
                 "voveate",
                 "voveatf",
                 "voveatg",
-                "vovecrb"
+                "vovecrb",
+                "voveatd"
             ],
             "Control": [
                 "random"
@@ -3846,7 +3916,8 @@
                 "vgatsea",
                 "vgatseb",
                 "vgatsed",
-                "vgatsee"
+                "vgatsee",
+                "vgatsec"
             ],
             "Control": [
                 "random"
@@ -3937,7 +4008,8 @@
                 "iblaseb",
                 "iblasec",
                 "iblased",
-                "iblasee"
+                "iblasee",
+                "iblaseg"
             ],
             "Control": [
                 "random"
@@ -3964,7 +4036,8 @@
                 "iblamoc",
                 "iblamod",
                 "iblamoe",
-                "iblamof"
+                "iblamof",
+                "iblamog"
             ],
             "Control": [
                 "random"
@@ -4016,7 +4089,10 @@
         },
         "CaptureComplete": {
             "Sounds": [
-                "iblacoa"
+                "iblacoa",
+                "iblacob",
+                "iblacoc",
+                "iblacod"
             ],
             "Priority": "high",
             "Control": [
@@ -4055,7 +4131,10 @@
         },
         "DisableComplete": {
             "Sounds": [
-                "iblac2a"
+                "iblac2a",
+                "iblac2b",
+                "iblac2c",
+                "iblac2d"
             ],
             "Priority": "high",
             "Control": [
@@ -4329,7 +4408,8 @@
             "Sounds": [
                 "vdoccla",
                 "vdocclb",
-                "vdoccld"
+                "vdoccld",
+                "vdocclc"
             ],
             "Control": [
                 "random"
@@ -4344,7 +4424,8 @@
                 "vnuksea",
                 "vnukseb",
                 "vnuksed",
-                "vnuksee"
+                "vnuksee",
+                "vnuksec"
             ],
             "Control": [
                 "random"
@@ -4508,7 +4589,8 @@
                 "irebcoa",
                 "irebcob",
                 "irebcoc",
-                "irebcod"
+                "irebcod",
+                "irebcoe"
             ],
             "Priority": "high",
             "Control": [
@@ -4749,7 +4831,8 @@
                 "iterseb",
                 "itersec",
                 "itersee",
-                "itersef"
+                "itersef",
+                "itersed"
             ],
             "Control": [
                 "random"
@@ -4859,6 +4942,17 @@
             "Volume": "90",
             "VolumeShift": "-20",
             "Type": "world voice shrouded everyone"
+        },
+        "ModeCarBomb": {
+            "Sounds": [
+                "itermca",
+                "itermcb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
         }
     },
     "ScorpionTank": {
@@ -5354,7 +5448,10 @@
                 "vtecmob",
                 "vtecmoc",
                 "vtecmod",
-                "vtecmoe"
+                "vtecmoe",
+                "vteccra",
+                "vteccrc",
+                "vteccrd"
             ],
             "Control": [
                 "random"
@@ -5428,7 +5525,8 @@
                 "vbomatb",
                 "vbomatc",
                 "vbomatd",
-                "vbomate"
+                "vbomate",
+                "mc1tr101"
             ],
             "Control": [
                 "random"
@@ -5822,7 +5920,8 @@
                 "iworsua",
                 "iworsub",
                 "iworsuc",
-                "iworsud"
+                "iworsud",
+                "iworsue"
             ],
             "Control": [
                 "random"
@@ -5995,6 +6094,29 @@
             "Volume": "100",
             "MinVolume": "80",
             "Type": "world shrouded everyone"
+        },
+        "Eject": {
+            "Sounds": [
+                "ihijeja",
+                "ihijejb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Laugh": {
+            "Sounds": [
+                "ihijhia",
+                "ihijhib",
+                "ihijhic"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
         }
     },
     "JarmenKell": {
@@ -6004,8 +6126,9 @@
                 "ijarseb",
                 "ijarsed",
                 "ijarsee",
-				"ijadsea",
-                "ijadsec"
+                "ijadsea",
+                "ijadsec",
+                "ijadseb"
             ],
             "Control": [
                 "random"
@@ -6053,7 +6176,7 @@
             "Volume": "90",
             "Type": "ui voice player"
         },
-		"ModeDemo": {
+        "ModeDemo": {
             "Sounds": [
                 "ijadmda",
                 "ijadmdb",
@@ -6536,6 +6659,47 @@
             "Volume": "80",
             "MinVolume": "70",
             "Type": "world global player"
+        },
+        "Riot": {
+            "Sounds": [
+                "mg4ang01",
+                "mg4ang02",
+                "mg4ang03",
+                "mg4ang04",
+                "mg4ang05",
+                "mg4ang06",
+                "mg4ang07",
+                "mg4ang08",
+                "mg4ang09",
+                "mg4ang10",
+                "mg4ang11",
+                "mg4ang12",
+                "mg4ang13",
+                "mg4ang14",
+                "mg4ang15",
+                "mg4ang16",
+                "mg4ang17",
+                "mg4ang18",
+                "mg4ang19",
+                "mg4ang20",
+                "mg4ang21",
+                "mg4ang22",
+                "mg4ang23",
+                "mg4ang24",
+                "mg4ang25",
+                "mg4ang26",
+                "mg4ang27",
+                "mg4ang28",
+                "mg4ang29",
+                "mg4ang30",
+                "mg4ang31",
+                "mg4ang32"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
         }
     },
     "StingerSoldier": {
@@ -6783,7 +6947,8 @@
             "Sounds": [
                 "vbusraa",
                 "vbusrab",
-                "vbusrac"
+                "vbusrac",
+                "vbusrad"
             ],
             "Control": [
                 "random"
@@ -6919,7 +7084,8 @@
                 "vhelatc",
                 "vhelate",
                 "vhelatf",
-                "vhelatg"
+                "vhelatg",
+                "vhelatd"
             ],
             "Control": [
                 "random"
@@ -7228,7 +7394,9 @@
         "Move": {
             "Sounds": [
                 "vairmoa",
-                "vairmob"
+                "vairmob",
+                "vairmoc",
+                "vairmod"
             ],
             "Control": [
                 "random"
@@ -7395,282 +7563,284 @@
             "Type": "ui voice player"
         }
     },
-	"Aurora": {
-		"Select": {
-			"Sounds": [
-				"vaufsea",
-				"vaufseb",
-				"vaursea",
-				"vaurseb",
-				"vaursec",
-				"vaursed",
-				"vaursee",
-				"vaursef"
-			],
-			"Control": [
-				"random"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Volume": "90",
-			"Type": "ui voice player"
-		},
-		"Create": {
-			"Sounds": [
-				"vaufsea",
-				"vaurseg"
-			],
-			"Control": [
-				"random"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Volume": "110",
-			"MinVolume": "100",
-			"Priority": "high",
-			"Type": "world global player"
-		},
-		"Attack": {
-			"Sounds": [
-				"vaufata",
-				"vaufatb",
-				"vaufatc",
-				"vaurata",
-				"vauratb",
-				"vauratc",
-				"vauratd",
-				"vaurate"
-			],
-			"Control": [
-				"random"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Volume": "90",
-			"Type": "ui voice player"
-		},
-		"Move": {
-			"Sounds": [
-				"vaurmoa",
-				"vaurmob",
-				"vaurmoc",
-				"vaurmod",
-				"vaurmoe",
-				"vaurmof"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "90",
-			"Type": "ui voice player"
-		},
-		"SuperSonic": {
-			"Sounds": [
-				"vaurspa",
-				"vaurspb",
-				"vaurspc",
-				"vaurspd",
-				"vaurspe"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "90",
-			"Type": "ui voice player"
-		},
-		"ModeSuperSonic": {
-			"Sounds": [
-				"vaurmsa",
-				"vaurmsb",
-				"vaurmsc"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "90",
-			"Type": "ui voice player",
-			"Limit": "1"
-		},
-		"LowFuel": {
-			"Sounds": [
-				"vaurfua",
-				"vaurfub",
-				"vaurfuc"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "120",
-			"MinVolume": "110",
-			"Type": "world player global"
-		},
-		"Falling": {
-			"Sounds": [
-				"vaurfaa",
-				"vaurfab",
-				"vaurfac"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "100",
-			"MinVolume": "80",
-			"Type": "world shrouded player"
-		},
-		"UpgradeBuster": {
-			"Sounds": [
-				"vauru1a",
-				"vauru1b"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "120",
-			"MinVolume": "110",
-			"Type": "world player global"
-		},
-		"UpgradeBunkerBuster": {
-			"Sounds": [
-				"vauru1a",
-				"vauru1b"
-			],
-			"Attack": [
-				"gradio1a",
-				"gradio1b",
-				"gradio1c",
-				"gradio1d",
-				"gradio1e",
-				"gradio1f"
-			],
-			"Decay": [
-				"gradio3a",
-				"gradio3b",
-				"gradio3c",
-				"gradio3d",
-				"gradio3e"
-			],
-			"Control": [
-				"random"
-			],
-			"Volume": "120",
-			"MinVolume": "110",
-			"Type": "world player global"
-		}
-	},
+    "Aurora": {
+        "Select": {
+            "Sounds": [
+                "vaufsea",
+                "vaufseb",
+                "vaursea",
+                "vaurseb",
+                "vaursec",
+                "vaursed",
+                "vaursee",
+                "vaursef",
+                "vaufsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Create": {
+            "Sounds": [
+                "vaufsea",
+                "vaurseg"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Volume": "110",
+            "MinVolume": "100",
+            "Priority": "high",
+            "Type": "world global player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vaufata",
+                "vaufatb",
+                "vaufatc",
+                "vaurata",
+                "vauratb",
+                "vauratc",
+                "vauratd",
+                "vaurate"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vaurmoa",
+                "vaurmob",
+                "vaurmoc",
+                "vaurmod",
+                "vaurmoe",
+                "vaurmof"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "SuperSonic": {
+            "Sounds": [
+                "vaurspa",
+                "vaurspb",
+                "vaurspc",
+                "vaurspd",
+                "vaurspe"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ModeSuperSonic": {
+            "Sounds": [
+                "vaurmsa",
+                "vaurmsb",
+                "vaurmsc"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player",
+            "Limit": "1"
+        },
+        "LowFuel": {
+            "Sounds": [
+                "vaurfua",
+                "vaurfub",
+                "vaurfuc"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "120",
+            "MinVolume": "110",
+            "Type": "world player global"
+        },
+        "Falling": {
+            "Sounds": [
+                "vaurfaa",
+                "vaurfab",
+                "vaurfac"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "100",
+            "MinVolume": "80",
+            "Type": "world shrouded player"
+        },
+        "UpgradeBuster": {
+            "Sounds": [
+                "vauru1a",
+                "vauru1b"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "120",
+            "MinVolume": "110",
+            "Type": "world player global"
+        },
+        "UpgradeBunkerBuster": {
+            "Sounds": [
+                "vauru1a",
+                "vauru1b",
+                "vauru1c"
+            ],
+            "Attack": [
+                "gradio1a",
+                "gradio1b",
+                "gradio1c",
+                "gradio1d",
+                "gradio1e",
+                "gradio1f"
+            ],
+            "Decay": [
+                "gradio3a",
+                "gradio3b",
+                "gradio3c",
+                "gradio3d",
+                "gradio3e"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "120",
+            "MinVolume": "110",
+            "Type": "world player global"
+        }
+    },
     "KingRaptor": {
         "Select": {
             "Sounds": [
@@ -8176,6 +8346,1038 @@
             "Volume": "90",
             "Type": "ui voice player",
             "Limit": "1"
+        }
+    },
+    "ECMTank": {
+        "Select": {
+            "Sounds": [
+                "vfresea",
+                "vfreseb",
+                "vfresec",
+                "vfresed",
+                "vfresee"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vfremoa",
+                "vfremob",
+                "vfremoc",
+                "vfremod",
+                "vfremoe"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vfreata",
+                "vfreatb",
+                "vfreatc",
+                "vfreatd",
+                "vfreate"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserRanger": {
+        "Select": {
+            "Sounds": [
+                "iralsea",
+                "iralseb",
+                "iralsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "iralmoa"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "iralata",
+                "iralatb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserBurton": {
+        "Select": {
+            "Sounds": [
+                "ibulsea",
+                "ibulseb",
+                "ibulsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "ibulata",
+                "ibulatb",
+                "ibulatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserHumvee": {
+        "Select": {
+            "Sounds": [
+                "vhulsea",
+                "vhulseb",
+                "vhulsed"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vhulata",
+                "vhulatb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserPaladin": {
+        "Select": {
+            "Sounds": [
+                "vpllsea",
+                "vpllseb",
+                "vpllsec",
+                "vpllsed"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vpllata",
+                "vpllatb",
+                "vpllatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserComanche": {
+        "Select": {
+            "Sounds": [
+                "vcolsea",
+                "vcolseb",
+                "vcolsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vcolata",
+                "vcolatb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "StealthComanche": {
+        "Select": {
+            "Sounds": [
+                "vcossea",
+                "vcosseb",
+                "vcossec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vcosmoa"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaserStealthFighter": {
+        "Select": {
+            "Sounds": [
+                "vstlsea",
+                "vstlseb",
+                "vstlsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vstlata",
+                "vstlatb",
+                "vstlatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "SupportStealthFighter": {
+        "Select": {
+            "Sounds": [
+                "vstssea",
+                "vstsseb",
+                "vstssec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vstsmoa",
+                "vstsmob"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "HypersonicAurora": {
+        "Select": {
+            "Sounds": [
+                "vauhsea",
+                "vauhseb",
+                "vauhsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vauhata",
+                "vauhatb",
+                "vauhatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "RepairVehicle": {
+        "Select": {
+            "Sounds": [
+                "vamrsea",
+                "vamrseb",
+                "vamrsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vamrmoa",
+                "vamrmob"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Repair": {
+            "Sounds": [
+                "vamrrea",
+                "vamrreb",
+                "vamrrec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "CIAAgent": {
+        "Select": {
+            "Sounds": [
+                "iciasea",
+                "iciaseb",
+                "iciasec",
+                "iciased",
+                "iciasee"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "iciamoa",
+                "iciamob",
+                "iciamoc",
+                "iciamod",
+                "iciamoe"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "iciaata",
+                "iciaatb",
+                "iciaatc",
+                "iciaatd",
+                "iciaate"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Die": {
+            "Sounds": [
+                "iciadia",
+                "iciadib",
+                "iciadic",
+                "iciadid",
+                "iciadie"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "POWTruckUSA": {
+        "Select": {
+            "Sounds": [
+                "vpousea",
+                "vpouseb",
+                "vpousec",
+                "vpoused",
+                "vpousee",
+                "vpousef"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vpoumoa",
+                "vpoumob",
+                "vpoumoc",
+                "vpoumod",
+                "vpoumoe",
+                "vpoumof"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Crush": {
+            "Sounds": [
+                "vpoucra",
+                "vpoucrb",
+                "vpoucrc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "PickUpPrisoner": {
+            "Sounds": [
+                "vpoupia",
+                "vpoupib",
+                "vpoupic",
+                "vpoupid",
+                "vpoupie"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ReturnPrisoner": {
+            "Sounds": [
+                "vpourea",
+                "vpoureb",
+                "vpourec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "SuperLotus": {
+        "Select": {
+            "Sounds": [
+                "iblssea",
+                "iblsseb",
+                "iblssec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "NukeRedGuard": {
+        "Select": {
+            "Sounds": [
+                "irensea",
+                "irenseb",
+                "irensec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "irenata",
+                "irenatb",
+                "irenatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "NukeCarrier": {
+        "Select": {
+            "Sounds": [
+                "ihansea",
+                "ihanseb",
+                "ihansec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "ihanmoa",
+                "ihanmob"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ArmNuke": {
+            "Sounds": [
+                "ihannua",
+                "ihannub",
+                "ihannuc",
+                "ihannud"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "NukeBattlemaster": {
+        "Select": {
+            "Sounds": [
+                "vbansea",
+                "vbanseb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "AssaultTroopCrawler": {
+        "Select": {
+            "Sounds": [
+                "vtrasea",
+                "vtraseb",
+                "vtrasec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vtraata",
+                "vtraatb",
+                "vtraatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "POWTruckChina": {
+        "Select": {
+            "Sounds": [
+                "vpocsea",
+                "vpocseb",
+                "vpocsec",
+                "vpocsed",
+                "vpocsee",
+                "vpocsef"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vpocmoa",
+                "vpocmob",
+                "vpocmoc",
+                "vpocmod",
+                "vpocmoe"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Crush": {
+            "Sounds": [
+                "vpoccra",
+                "vpoccrb",
+                "vpoccrc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "PickUpPrisoner": {
+            "Sounds": [
+                "vpocpia",
+                "vpocpib",
+                "vpocpic",
+                "vpocpid",
+                "vpocpie"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ReturnPrisoner": {
+            "Sounds": [
+                "vpocrea",
+                "vpocreb",
+                "vpocrec",
+                "vpocred"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "UpgradeSubliminal": {
+            "Sounds": [
+                "vpocu1"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "DemoRPGTrooper": {
+        "Select": {
+            "Sounds": [
+                "irpdsea",
+                "irpdseb",
+                "irpdsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "irpdata",
+                "irpdatb",
+                "irpdatc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "DemoSaboteur": {
+        "Select": {
+            "Sounds": [
+                "isadsea",
+                "isadseb",
+                "isadsec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "isadmoa"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ModeDemo": {
+            "Sounds": [
+                "isadmda",
+                "isadmdb",
+                "isadmdc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "PlaceCharge": {
+            "Sounds": [
+                "isada2a",
+                "isada2b",
+                "isada2c"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "DemoBattleBus": {
+        "Select": {
+            "Sounds": [
+                "vbudsea",
+                "vbudseb"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "DropDemoTrap": {
+            "Sounds": [
+                "vbuda2a",
+                "vbuda2b",
+                "vbuda2c"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "SniperQuad": {
+        "Select": {
+            "Sounds": [
+                "vqussea",
+                "vqusseb",
+                "vqussec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vqusata",
+                "vqusatb",
+                "vqusatc",
+                "vqusatd",
+                "vqusate"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "CarBomb": {
+        "Select": {
+            "Sounds": [
+                "vcarsea",
+                "vcarseb",
+                "vcarsec",
+                "vcarsed",
+                "vcarsee",
+                "vcarsef"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vcarmoa",
+                "vcarmob",
+                "vcarmoc",
+                "vcarmod",
+                "vcarmoe"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Attack": {
+            "Sounds": [
+                "vcarata",
+                "vcaratb",
+                "vcaratc",
+                "vcaratd",
+                "vcarate"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "ConvoyTruck": {
+        "Select": {
+            "Sounds": [
+                "vconsea",
+                "vconseb",
+                "vconsec",
+                "vconsed",
+                "vconsee",
+                "vconsef",
+                "vconseg"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vconmoa",
+                "vconmob",
+                "vconmoc",
+                "vconmod",
+                "vconmoe",
+                "vconmof",
+                "vconmog"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "POWTruckGLA": {
+        "Select": {
+            "Sounds": [
+                "vpogsea",
+                "vpogseb",
+                "vpogsec",
+                "vpogsed",
+                "vpogsee",
+                "vpogsef"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "vpogmoa",
+                "vpogmob",
+                "vpogmoc",
+                "vpogmod",
+                "vpogmoe"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Crush": {
+            "Sounds": [
+                "vpogcra",
+                "vpogcrb",
+                "vpogcrc"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "PickUpPrisoner": {
+            "Sounds": [
+                "vpogpia",
+                "vpogpib",
+                "vpogpic",
+                "vpogpid",
+                "vpogpie"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "ReturnPrisoner": {
+            "Sounds": [
+                "vpogrea",
+                "vpogreb",
+                "vpogrec"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "FreedPrisoner": {
+        "Select": {
+            "Sounds": [
+                "ipowsea",
+                "ipowseb",
+                "ipowsec",
+                "ipowsed",
+                "ipowsee"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Move": {
+            "Sounds": [
+                "ipowmoa",
+                "ipowmob",
+                "ipowmoc",
+                "ipowmod",
+                "ipowmoe",
+                "ipowmof"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        },
+        "Die": {
+            "Sounds": [
+                "ipowdia",
+                "ipowdib",
+                "ipowdic",
+                "ipowdid",
+                "ipowdie"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "StrategyCenter": {
+        "BattlePlan": {
+            "Sounds": [
+                "bbombard",
+                "bholdthe",
+                "bsearcha"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "Civilians": {
+        "Panic": {
+            "Sounds": [
+                "mg3ci101",
+                "mg3ci102",
+                "mg3ci103",
+                "mg3ci104",
+                "mg3ci105",
+                "mg3ci106",
+                "mg3ci107",
+                "mg3ci108",
+                "mg3ci109",
+                "mg3ci201",
+                "mg3ci202",
+                "mg3ci203",
+                "mg3ci204",
+                "mg3ci205",
+                "mg3ci206",
+                "mg3ci207",
+                "mg3ci301",
+                "mg3ci302",
+                "mg3ci303",
+                "mg3ci304",
+                "mg3ci305",
+                "mg3ci306",
+                "mg3ci307",
+                "mg3ci308",
+                "mg3ci401",
+                "mg3ci501"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
+        }
+    },
+    "LaunchControl": {
+        "Announcement": {
+            "Sounds": [
+                "mg8gro01",
+                "mg8gro02",
+                "mg8gro03",
+                "mg8gro04",
+                "mg8gro05"
+            ],
+            "Control": [
+                "random"
+            ],
+            "Volume": "90",
+            "Type": "ui voice player"
         }
     }
 }

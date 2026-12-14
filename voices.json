@@ -353,8 +353,7 @@
         "ModeLaser": {
             "Sounds": [
                 "imismla",
-                "imismlb",
-                "imislc"
+                "imismlb"
             ],
             "Control": [
                 "random"
@@ -1666,7 +1665,7 @@
             "Sounds": [
                 "vhumuna",
                 "vhumunb",
-                "vhumhunc",
+                "vhumunc",
                 "vhumund"
             ],
             "Control": [
@@ -2689,7 +2688,7 @@
         },
         "Laugh": {
             "Sounds": [
-                "iredla",
+                "iredlaa",
                 "iredlab",
                 "iredlac"
             ],
@@ -3438,8 +3437,7 @@
             "Sounds": [
                 "vdramfa",
                 "vdramfb",
-                "vdramfc",
-                "vdramfd"
+                "vdramfc"
             ],
             "Control": [
                 "random"
@@ -3980,8 +3978,7 @@
                 "iblaatb",
                 "iblaatc",
                 "iblaate",
-                "iblaatf",
-                "iblaatg"
+                "iblaatd"
             ],
             "Control": [
                 "random"
@@ -4182,8 +4179,7 @@
                 "vsupspa",
                 "vsupspb",
                 "vsupspc",
-                "vsupspd",
-                "vsupspe"
+                "vsupspd"
             ],
             "Control": [
                 "random"
@@ -4333,7 +4329,6 @@
             "Sounds": [
                 "vdoccla",
                 "vdocclb",
-                "vdocdlc",
                 "vdoccld"
             ],
             "Control": [
@@ -4413,7 +4408,7 @@
             "Sounds": [
                 "vnukd2a",
                 "vnukd2b",
-                "vnuk2c"
+                "vnukd2c"
             ],
             "Control": [
                 "random"
@@ -4926,7 +4921,7 @@
         "AttackRocket": {
             "Sounds": [
                 "vscoa2a",
-                "vsco2b",
+                "vscoa2b",
                 "vscoa2c",
                 "vscoa2d",
                 "vscoa2e"
@@ -5593,7 +5588,7 @@
         },
         "Crush": {
             "Sounds": [
-                "vquaacra",
+                "vquacra",
                 "vquacrb",
                 "vquacrc",
                 "vquacrd"
@@ -5666,7 +5661,7 @@
         },
         "Garrison": {
             "Sounds": [
-                "iworga",
+                "iworgaa",
                 "iworgab",
                 "iworgac"
             ],
@@ -5735,7 +5730,7 @@
         },
         "Repair": {
             "Sounds": [
-                "iworre",
+                "iworrea",
                 "iworreb",
                 "iworrec",
                 "iworred",
@@ -5920,7 +5915,7 @@
             "Sounds": [
                 "ihijata",
                 "ihijatb",
-                "ihijtc",
+                "ihijatc",
                 "ihijatd",
                 "ihijate"
             ],
@@ -6339,8 +6334,7 @@
                 "irpgsec",
                 "irpgsee",
                 "irpgseg",
-                "irpgsed",
-                "irpgseh"
+                "irpgsed"
             ],
             "Control": [
                 "random"
@@ -6480,14 +6474,6 @@
             "Volume": "90",
             "Type": "ui voice player"
         },
-        "UpgradeArmTheMobCrowd": {
-            "Sounds": [
-                "iangupg"
-            ],
-            "Limit": "1",
-            "Volume": "70",
-            "Type": "ui voice player"
-        },
         "Select": {
             "Sounds": [
                 "iangsela",
@@ -6553,30 +6539,6 @@
         }
     },
     "StingerSoldier": {
-        "Select": {
-            "Sounds": [],
-            "Control": [
-                "random"
-            ],
-            "Volume": "90",
-            "Type": "ui voice player"
-        },
-        "Move": {
-            "Sounds": [],
-            "Control": [
-                "random"
-            ],
-            "Volume": "90",
-            "Type": "ui voice player"
-        },
-        "Attack": {
-            "Sounds": [],
-            "Control": [
-                "random"
-            ],
-            "Volume": "90",
-            "Type": "ui voice player"
-        },
         "Die": {
             "Sounds": [
                 "irpgdia",
@@ -6864,9 +6826,7 @@
                 "vcycmoe",
                 "vcycmof",
                 "vcycmog",
-                "vcycmoc",
-                "(push",
-                "it!)"
+                "vcycmoc"
             ],
             "Control": [
                 "random"
@@ -7121,20 +7081,6 @@
                 "vlismoc",
                 "vlismod",
                 "vlismoe"
-            ],
-            "Control": [
-                "random"
-            ],
-            "Volume": "90",
-            "Type": "ui voice player"
-        },
-        "Attack": {
-            "Sounds": [
-                "vlisata",
-                "vlisatb",
-                "vlisatc",
-                "vlisatd",
-                "vlisate"
             ],
             "Control": [
                 "random"

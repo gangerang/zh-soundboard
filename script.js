@@ -9,17 +9,23 @@ const load = f => fetch(f + ".json").then(r => r.json());
 // Volumes in voices.json go up to 120, but browsers cap playback at 1.0
 const MAX_VOLUME = 120;
 const DEFAULT_VOLUME = 100;
+const MAX_AT_ONCE = 12;
 const MAIN = ["Select", "Move", "Attack", "Create"];
 const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"], ["Bonus"]];
+// Campaign units and extras from the game files, which are left out of the quizzes
+const NOT_IN_QUIZ = ["Special", "Bonus"];
+const FACTIONS = ["USA", "China", "GLA"];
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const CAN_SHARE = !!navigator.canShare?.({ files: [new File([""], "sound.wav", { type: "audio/wav" })] });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const img = name => el("img", { src: `images/${name}.webp`, alt: "" });
 const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u.tag } : {} }, img(u.image));
 
-let units, transcripts, current, faction, audio, toastTimer;
+let units, transcripts, current, faction, lastPlayed, toastTimer;
 let favourites = readFavourites();
 let quiz = null;
+let overlap = readStored("overlap") === true;
+const playing = new Set();
 
 Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
   transcripts = t;
@@ -42,7 +48,7 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   }
   units = list.filter(u => !u["Variant Of"]).map(u => byCode.get(u["Unit Code"]));
 
-  for (const f of ["USA", "China", "GLA"]) {
+  for (const f of FACTIONS) {
     const b = el("button", { title: f, data: { faction: f }, onclick: () => chooseFaction(f) }, img("faction_" + f.toLowerCase()));
     b.setAttribute("aria-label", f);
     $("#factions").append(b);
@@ -108,10 +114,11 @@ const label = l => {
 function chooseFaction(f) {
   if (!quizRunning()) return showUnit(units.find(u => u.faction === f), true);
   setFaction(f);
-  markUnit(quiz.phase === "ask" ? quiz.choice : quiz.questions[quiz.index].u);
+  markUnit(quiz.phase === "ask" && quiz.mode === "who" ? quiz.choice : quiz.questions[quiz.index].u);
 }
 function chooseUnit(u) {
   if (!quizRunning()) showUnit(u, true);
+  else if (quiz.phase === "ask" && quiz.mode === "finish") toast("Type the missing word above.");
   else if (quiz.phase === "ask") chooseAnswer(u);
   else toast("Press Next to carry on.");
 }
@@ -121,7 +128,7 @@ function setFaction(f) {
   faction = document.body.dataset.faction = f;
   $("#strip").replaceChildren(...KINDS.map(k => units.filter(x => x.faction === f && k.includes(x.kind)))
     .filter(g => g.length)
-    .map(g => el("div", { className: "kind" }, ...g.map(x => {
+    .map(g => el("div", { className: NOT_IN_QUIZ.includes(g[0].kind) ? "kind extra" : "kind" }, ...g.map(x => {
       const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => chooseUnit(x) }, portrait(x));
       b.setAttribute("aria-label", x.name);
       return b;
@@ -163,7 +170,8 @@ function renderUnit(u) {
       el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
-      ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) }))),
+      ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) })),
+      overlapToggle()),
     ...section("Main orders", names.filter(n => MAIN.includes(n))),
     ...section("Everything else", names.filter(n => !MAIN.includes(n))),
     ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
@@ -234,16 +242,21 @@ function updateStars() {
   $("#favourites").textContent = "★ Favourites" + (favourites.length ? ` (${favourites.length})` : "");
 }
 
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch { return false; }
+}
 function readFavourites() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("favourites"));
-    return Array.isArray(saved) ? saved : [];
-  } catch { return []; }
+  const saved = readStored("favourites");
+  return Array.isArray(saved) ? saved : [];
 }
 function saveFavourites(files) {
   favourites = files;
-  try { localStorage.setItem("favourites", JSON.stringify(files)); }
-  catch { toast("This browser won't keep your favourites after you close the page."); }
+  if (!store("favourites", files)) toast("This browser won't keep your favourites after you close the page.");
   updateStars();
 }
 function toggleFavourite(file) {
@@ -271,7 +284,7 @@ function showBoard(files) {
   else board.append(
     el("div", { className: "who" },
       el("button", { className: "copy", textContent: "Copy link to this board", onclick: () => copy(query) }),
-      ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : [])),
+      ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : []), overlapToggle()),
     el("div", { className: "tiles" }, ...[...new Set(found.map(x => x.u))].map(u =>
       el("div", { className: "tile" }, portrait(u), el("div", {},
         el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
@@ -283,18 +296,43 @@ $("#favourites").addEventListener("click", () => showBoard(favourites));
 
 const link = (u, l) => `?unit=${u.code}&sound=${l.file}`;
 
-function play(u, l) {
-  if (audio) audio.pause();
+function overlapToggle() {
+  const box = el("input", { type: "checkbox", checked: overlap, onchange: () => {
+    overlap = box.checked;
+    store("overlap", overlap);
+    if (!overlap) stopSounds();
+  } });
+  return el("label", { className: "overlap" }, box, "Let sounds overlap");
+}
+
+function stopSounds() {
+  for (const a of playing) a.pause();
+  playing.clear();
+  markPlaying();
+}
+function markPlaying() {
+  const files = new Set([...playing].map(a => a.file));
+  document.querySelectorAll(".quote").forEach(b => b.classList.toggle("playing", files.has(b.dataset.file)));
+}
+
+// part plays only the start of the clip: 0.4 is the first 40%
+function play(u, l, part = 1) {
+  if (!overlap || quiz) stopSounds();
+  if (playing.size >= MAX_AT_ONCE) { const [oldest] = playing; oldest.pause(); playing.delete(oldest); }
   $(".toast").hidden = true;
-  const a = audio = new Audio(`sounds/${l.file}.wav`);
+  lastPlayed = { u, l };
+  const a = new Audio(`sounds/${l.file}.wav`);
+  a.file = l.file;
   a.volume = Math.min(l.volume / MAX_VOLUME, 1);
-  const mark = on => document.querySelectorAll(".quote").forEach(b => b.classList.toggle("playing", on && b.dataset.file === l.file));
-  mark(true);
-  a.onended = () => { if (audio === a) mark(false); };
+  playing.add(a);
+  markPlaying();
+  const done = () => { playing.delete(a); markPlaying(); };
+  a.onended = done;
+  if (part < 1) a.onplaying = () => setTimeout(() => { a.pause(); done(); }, (a.duration || 1) * part * 1000);
   a.play().catch(e => {
-    if (e.name === "AbortError" || audio !== a) return;
-    mark(false);
-    if (e.name === "NotAllowedError") toast(el("button", { textContent: "Play sound", onclick: () => play(u, l) }), 30000);
+    if (e.name === "AbortError" || !playing.has(a)) return;
+    done();
+    if (e.name === "NotAllowedError") toast(el("button", { textContent: "Play sound", onclick: () => play(u, l, part) }), 30000);
     else toast("That sound didn't load.");
   });
   if ($("#line")) {
@@ -373,11 +411,52 @@ function toast(content, ms = 2500) {
   toastTimer = setTimeout(() => $(".toast").hidden = true, ms);
 }
 
-// --- Quiz: hear a line, pick the unit from the command bar ---
+// --- Keyboard ---
+
+const barOrder = f => KINDS.flatMap(k => units.filter(u => u.faction === f && k.includes(u.kind)));
+
+function stepUnit(by) {
+  if (!quiz) {
+    const all = FACTIONS.flatMap(barOrder);
+    return showUnit(all[(all.indexOf(current) + by + all.length) % all.length], true);
+  }
+  if (quiz.phase !== "ask" || quiz.mode !== "who") return;
+  const list = barOrder(faction).filter(inQuiz), at = list.indexOf(quiz.choice);
+  chooseAnswer(list[at < 0 ? (by > 0 ? 0 : list.length - 1) : (at + by + list.length) % list.length]);
+  $("#quiz .go").focus({ preventScroll: true });
+}
+
+function pressNumber(n) {
+  if (quizRunning()) return quiz.mode === "who" && quiz.phase === "ask" && FACTIONS[n - 1] && chooseFaction(FACTIONS[n - 1]);
+  const orders = document.querySelectorAll(".random button");
+  (orders.length ? orders : document.querySelectorAll("#content .quote"))[n - 1]?.click();
+}
+
+document.addEventListener("keydown", e => {
+  if (!current || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches("input:not([type=checkbox])")) {
+    if (e.key === "Escape" && e.target.id === "search") { e.target.value = ""; search(); e.target.blur(); }
+    return;
+  }
+  if (e.key === "/" && !quizRunning()) $("#search").select();
+  else if (e.key === "ArrowLeft") stepUnit(-1);
+  else if (e.key === "ArrowRight") stepUnit(1);
+  else if (/^[0-9]$/.test(e.key)) { if (!e.repeat) pressNumber(+e.key || 10); }
+  else if (e.key.toLowerCase() === "r" && !e.repeat) {
+    if (quizRunning()) $("#quiz .replay").click();
+    else if (lastPlayed) play(lastPlayed.u, lastPlayed.l);
+  }
+  else return;
+  e.preventDefault();
+});
+
+// --- Quiz: name the unit that said a line, or finish the line ---
 
 const QUIZ_LENGTH = 10;
 const quizRunning = () => quiz && quiz.phase !== "intro" && quiz.phase !== "done";
 const wordsOf = text => text.toLowerCase().match(/[a-z0-9']+/g) || [];
+
+const inQuiz = u => !NOT_IN_QUIZ.includes(u.kind);
 
 // Lines that can be answered fairly: clear speech, said by one unit only, and not naming it
 function quizPool() {
@@ -409,34 +488,93 @@ function hash(text) {
   return (h ^ h >>> 16) >>> 0;
 }
 
+// Lines long enough to guess the last word of
+function finishPool() {
+  return units.flatMap(u => {
+    const seen = new Set();
+    return [u, ...u.variants].flatMap(x => linesIn(x.groups).map(l => ({ u, l, as: x.name }))).flatMap(q => {
+      if (!spoken(q.l) || transcripts[q.l.file].check || seen.has(q.l.file)) return [];
+      seen.add(q.l.file);
+      const [, start, word, end] = label(q.l).match(/^(.*\s)([A-Za-z]{3,})([^A-Za-z]*)$/) || [];
+      return word && start.trim().split(/\s+/).length > 2 ? [{ ...q, start, word, end }] : [];
+    });
+  });
+}
+
 // The same code always gives the same ten units and lines. Each is ranked on its own,
 // so editing one transcript doesn't reshuffle quizzes people have already shared.
-function questionsFor(code) {
+function questionsFor(code, mode = "who") {
   const rank = (a, b) => a.rank - b.rank;
-  const pool = quizPool().map(q => ({ ...q, rank: hash(code + q.l.file) })).sort(rank);
-  return units.map(u => ({ u, rank: hash(code + u.code) })).sort(rank)
+  const seed = mode === "who" ? code : mode + code;
+  const pool = (mode === "who" ? quizPool() : finishPool()).map(q => ({ ...q, rank: hash(seed + q.l.file) })).sort(rank);
+  return units.filter(inQuiz).map(u => ({ u, rank: hash(seed + u.code) })).sort(rank)
     .map(({ u }) => pool.find(q => q.u === u)).filter(Boolean).slice(0, QUIZ_LENGTH);
 }
 
-// A challenge is a round's code and the score to beat, such as "k7f3q-7"
-function showQuiz(challenge = "") {
+function today() {
+  const d = new Date();
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+}
+const isDate = code => code.includes("-");
+const dateName = code => new Date(code + "T12:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
+const quizName = () => quiz.mode === "finish" ? "finish the quote quiz" : isDate(quiz.code) ? `quiz for ${dateName(quiz.code)}` : "quiz";
+const bestKey = mode => mode === "finish" ? "quizBestFinish" : "quizBest";
+
+function setUpQuiz(mode, code) {
   endQuiz();
-  const [, shared, beat] = challenge.toLowerCase().match(/^([a-z0-9]{5})(?:-(10|[0-9]))?$/) || [];
-  const code = shared || newCode();
-  const questions = questionsFor(code);
-  quiz = { phase: "intro", code, questions, answers: [], index: 0, choice: null };
-  if (audio) audio.pause();
-  $(".toast").hidden = true;
-  $("#search").value = "";
-  history.replaceState(null, "", shared ? "?quiz=" + challenge : "?quiz");
+  quiz = { phase: "intro", mode, code, questions: questionsFor(code, mode), answers: [], index: 0, choice: null, hints: 0 };
   // Load every portrait now, so switching faction mid-question is instant
   quiz.portraits = units.map(u => img(u.image));
-  const best = readBest();
-  quizScreen([mainButton("Start quiz", askQuestion)],
-    el("h2", { textContent: "Who said it?" }),
-    el("p", { textContent: `You'll hear ${questions.length} lines. Pick the unit that said each one from the bar below.` }),
-    ...(beat ? [el("p", { className: "quiz-note", textContent: `Score to beat on these lines: ${beat} out of ${questions.length}` })] : []),
-    ...(best !== null ? [el("p", { className: "quiz-note", textContent: `Your best: ${best} out of ${QUIZ_LENGTH}` })] : []));
+  stopSounds();
+  $(".toast").hidden = true;
+  $("#search").value = "";
+}
+function startQuiz(mode, code = newCode()) {
+  setUpQuiz(mode, code);
+  history.replaceState(null, "", isDate(code) ? "?quiz=" + code : "?quiz");
+  askQuestion();
+}
+
+// A challenge is a round's code and the score to beat, such as "k7f3q-7". Daily quizzes use
+// the date as the code, and "finish-" at the front means finish the quote.
+function showQuiz(challenge = "") {
+  if (challenge === "daily") challenge = today();
+  const [, finish, code, beat] = challenge.toLowerCase().match(/^(finish-)?(\d{4}-\d\d-\d\d|[a-z0-9]{5})(?:-(10|[0-9]))?$/) || [];
+  if (!code) return showQuizMenu();
+  setUpQuiz(finish ? "finish" : "who", code);
+  history.replaceState(null, "", "?quiz=" + challenge);
+  quizScreen([mainButton("Start quiz", askQuestion), menuButton()],
+    el("h2", { textContent: finish ? "Finish the quote" : "Who said it?" }),
+    el("p", { textContent: finish
+      ? "You'll see 10 lines with the last word missing, and hear how each one starts. Type the missing word."
+      : "You'll hear 10 lines. Pick the unit that said each one from the bar below." }),
+    ...(isDate(code) ? [el("p", { className: "quiz-note", textContent: `The quiz for ${dateName(code)}` })] : []),
+    ...(beat ? [el("p", { className: "quiz-note", textContent: `Score to beat on these lines: ${beat} out of ${QUIZ_LENGTH}` })] : []));
+}
+
+function showQuizMenu() {
+  endQuiz();
+  quiz = { phase: "intro" };
+  stopSounds();
+  $("#search").value = "";
+  history.replaceState(null, "", "?quiz");
+  const daily = readStored("quizDaily"), best = mode => {
+    const n = readStored(bestKey(mode));
+    return n === null ? "" : ` Your best is ${n} out of ${QUIZ_LENGTH}.`;
+  };
+  quizScreen([
+      mainButton("Today's quiz", () => startQuiz("who", today())),
+      el("button", { className: "replay", textContent: "Random quiz", onclick: () => startQuiz("who") }),
+      el("button", { className: "replay", textContent: "Finish the quote", onclick: () => startQuiz("finish") })],
+    el("h2", { textContent: "Quiz" }),
+    el("dl", { className: "modes" },
+      el("dt", { textContent: "Today's quiz" }),
+      el("dd", { textContent: "Hear 10 lines and pick the unit that said each one. Everyone gets the same lines today."
+        + (daily?.date === today() ? ` You got ${daily.score} out of ${QUIZ_LENGTH}.` : "") }),
+      el("dt", { textContent: "Random quiz" }),
+      el("dd", { textContent: "The same, with 10 new lines every time." + best("who") }),
+      el("dt", { textContent: "Finish the quote" }),
+      el("dd", { textContent: "Hear how a line starts, then type its last word." + best("finish") })));
 }
 
 // Every screen keeps its buttons in one row above the command bar, with the main one first
@@ -454,6 +592,16 @@ function mainButton(textContent, action) {
   return el("button", { className: "go", textContent, onclick: () => { if (Date.now() - shown > 400) action(); } });
 }
 const replayButton = (u, l) => el("button", { className: "replay", textContent: "Play it again", onclick: () => play(u, l) });
+const menuButton = () => el("button", { className: "replay", textContent: "All quizzes", onclick: showQuizMenu });
+// A hint answers in its own button, so nothing on the page moves
+function hintButton(textContent, hint) {
+  const b = el("button", { className: "replay", textContent, onclick: () => {
+    quiz.hints++;
+    b.textContent = hint();
+    b.disabled = true;
+  } });
+  return b;
+}
 
 function endQuiz() {
   if (!quiz) return;
@@ -462,21 +610,26 @@ function endQuiz() {
   $("#quiz-button").textContent = "Quiz";
 }
 
-const score = () => quiz.answers.filter((a, i) => a === quiz.questions[i].u).length;
+const score = () => quiz.answers.filter(a => a.right).length;
+const hintsUsed = () => quiz.hints ? ` with ${quiz.hints} hint${quiz.hints > 1 ? "s" : ""}` : "";
 const progress = () => el("p", { className: "quiz-note", textContent:
   `Question ${quiz.index + 1} of ${quiz.questions.length}, ${score()} right so far` });
 
 function askQuestion() {
-  const { u, l } = quiz.questions[quiz.index];
+  const question = quiz.questions[quiz.index];
   quiz.phase = "ask";
   quiz.choice = null;
+  if (quiz.mode === "finish") return askWord(question);
+  const { u, l } = question;
   markUnit(null);
-  const lock = mainButton("Lock in", lockIn);
+  const lock = mainButton("Lock in", () => reveal(quiz.choice === u, quiz.choice.name));
   lock.disabled = true;
-  quizScreen([lock, replayButton(u, l)],
+  quizScreen([lock, replayButton(u, l), hintButton("Faction hint", () => { chooseFaction(u.faction); return `${u.faction} unit`; })],
     progress(),
     el("h2", { textContent: "Who said it?" }),
-    el("div", { id: "answer" }, el("p", { className: "note", textContent: "Pick a unit from the bar below. The emblems switch faction." })));
+    el("div", { id: "answer" },
+      el("p", { className: "note", textContent: "Pick a unit from the bar below. The emblems switch faction." }),
+      el("p", { className: "note keys", textContent: "Keyboard: 1 to 3 pick a faction, ← and → pick a unit, Enter locks in and R plays it again." })));
   play(u, l);
 }
 
@@ -488,12 +641,51 @@ function chooseAnswer(u) {
   $("#quiz .go").disabled = false;
 }
 
-function lockIn() {
-  const { u, l, as } = quiz.questions[quiz.index], choice = quiz.choice;
-  quiz.answers.push(choice);
+const START = 0.4;
+function askWord({ u, l, start, word, end }) {
+  setFaction(u.faction);
+  markUnit(u);
+  const input = el("input", { id: "word", type: "text", autocomplete: "off", spellcheck: false, placeholder: "Missing word", enterKeyHint: "done" });
+  input.setAttribute("aria-label", "Missing word");
+  input.setAttribute("autocapitalize", "none");
+  input.setAttribute("autocorrect", "off");
+  const lock = mainButton("Skip", () => reveal(sameWord(input.value, word), input.value.trim()));
+  input.oninput = () => lock.textContent = input.value.trim() ? "Lock in" : "Skip";
+  input.onkeydown = e => { if (e.key === "Enter" && input.value.trim()) { e.preventDefault(); lock.click(); } };
+  const gap = el("span");
+  gap.style.width = word.length * 0.45 + "em";
+  gap.setAttribute("role", "img");
+  gap.setAttribute("aria-label", "blank");
+  quizScreen([lock,
+      el("button", { className: "replay", textContent: "Hear the start", onclick: () => play(u, l, START) }),
+      hintButton("First letter", () => `Starts with ${word[0].toUpperCase()}`)],
+    progress(),
+    el("p", { textContent: `${u.name}. The missing word has ${word.length} letters.` }),
+    el("p", { className: "blank" }, start, gap, end),
+    input);
+  // Keep the phone keyboard open when a hint is tapped
+  document.querySelectorAll(".controls .replay").forEach(b => b.onmousedown = e => e.preventDefault());
+  play(u, l, START);
+  input.focus({ preventScroll: true });
+}
+
+// Forgive one wrong, missing or extra letter in longer words
+function sameWord(a, b) {
+  const clean = s => s.toLowerCase().replace(/[^a-z]/g, "");
+  a = clean(a); b = clean(b);
+  if (a === b) return true;
+  if (b.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (a[i] === b[i]) i++;
+  const rest = (s, skip) => s.slice(i + skip);
+  return rest(a, 1) === rest(b, 1) || rest(a, 1) === rest(b, 0) || rest(a, 0) === rest(b, 1);
+}
+
+function reveal(right, said) {
+  const { u, l, as, word } = quiz.questions[quiz.index];
+  quiz.answers.push({ right, said });
   quiz.phase = "reveal";
   const last = quiz.answers.length === quiz.questions.length;
-  const right = choice === u;
   setFaction(u.faction);
   markUnit(u);
   const next = mainButton(last ? "See your score" : "Next", () => {
@@ -503,37 +695,44 @@ function lockIn() {
   });
   quizScreen([next, replayButton(u, l)],
     progress(),
-    el("h2", { className: right ? "right" : "wrong", textContent: right ? "Correct!" : `Not the ${choice.name}` }),
+    el("h2", { className: right ? "right" : "wrong", textContent: right ? "Correct!" : quiz.mode === "finish" ? `It was “${word}”` : `Not the ${said}` }),
     el("div", { className: "hero" }, portrait(u), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: as === u.name ? u.name : `${u.name} (${as})` }),
         star(l)),
       el("p", { className: "line", textContent: label(l) }))));
+  if (quiz.mode === "finish") play(u, l);
 }
 
 function finishQuiz() {
-  const { questions, answers } = quiz, right = score(), total = questions.length;
-  const query = `?quiz=${quiz.code}-${right}`;
-  const best = readBest();
-  const newBest = total === QUIZ_LENGTH && (best === null || right > best);
-  if (newBest) try { localStorage.setItem("quizBest", right); } catch {}
-  if (audio) audio.pause();
+  const { mode, code, questions, answers } = quiz, right = score(), total = questions.length;
+  const query = `?quiz=${mode === "finish" ? "finish-" : ""}${code}-${right}`;
+  const message = `I got ${right} out of ${total}${hintsUsed()} on the ZH Soundboard ${quizName()}. Beat me: `;
+  const best = readStored(bestKey(mode)), newBest = best === null || right > best;
+  if (newBest) store(bestKey(mode), right);
+  // Only the first go at today's quiz counts, since after that you know the answers
+  if (mode === "who" && code === today() && readStored("quizDaily")?.date !== code) store("quizDaily", { date: code, score: right });
+  stopSounds();
   quiz.phase = "done";
   quizScreen([
-      mainButton("Play another", () => showQuiz()),
-      el("button", { className: "replay", textContent: "Copy challenge link", onclick: () => copy(query, `I got ${right} out of ${total} on the ZH Soundboard quiz. Beat me: `) })],
+      mainButton("Play another", () => startQuiz(mode)),
+      el("button", { className: "replay", textContent: "Copy challenge link", onclick: () => copy(query, message) }),
+      menuButton()],
     el("h2", { textContent: `${right} out of ${total}` }),
+    ...(quiz.hints ? [el("p", { className: "quiz-note", textContent: `You used ${quiz.hints} hint${quiz.hints > 1 ? "s" : ""}.` })] : []),
     ...(newBest && best !== null ? [el("p", { className: "quiz-note", textContent: "That's your best score yet." })] : []),
     el("div", { className: "tiles" }, ...questions.map(({ u, l }, i) =>
       el("div", { className: "tile" }, portrait(u), el("div", {},
         el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
         row(l, quote(u, l)),
-        el("p", { className: answers[i] === u ? "right" : "wrong", textContent: answers[i] === u ? "You got it" : `You said ${answers[i].name}` }))))));
+        el("p", { className: answers[i].right ? "right" : "wrong", textContent: answers[i].right ? "You got it" : answers[i].said ? `You said ${answers[i].said}` : "Skipped" }))))));
 }
 
-function readBest() {
-  try {
-    const best = localStorage.getItem("quizBest");
-    return best === null ? null : +best;
-  } catch { return null; }
-}
-$("#quiz-button").addEventListener("click", () => quizRunning() ? showUnit(current) : showQuiz());
+$("#quiz-button").addEventListener("click", () => quizRunning() ? showUnit(current) : showQuizMenu());
+
+// A phone's keyboard covers the bottom of the page, so fit the quiz above it while typing
+window.visualViewport?.addEventListener("resize", () => {
+  const typing = document.activeElement?.id === "word" && visualViewport.height < innerHeight - 120;
+  document.body.classList.toggle("typing", typing);
+  document.body.style.height = typing ? visualViewport.height + "px" : "";
+  if (typing) scrollTo(0, 0);
+});

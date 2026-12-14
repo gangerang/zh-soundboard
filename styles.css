@@ -40,6 +40,17 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .random .variant { background: var(--panel); color: var(--text); }
 .random .variant:hover { background: var(--lift); }
 
+.overlap { display: flex; gap: 7px; align-items: center; padding: 8px 6px; color: var(--soft); cursor: pointer; }
+.overlap input { width: 17px; height: 17px; margin: 0; accent-color: var(--gold); }
+.who .overlap { padding: 0; }
+.keys { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .keys { display: revert; }
+  .random { counter-reset: key; }
+  .random button { counter-increment: key; }
+  .random button:nth-child(-n+9)::after { content: counter(key) / ""; margin-left: 8px; font-size: 12px; font-weight: 600; opacity: .6; }
+}
+
 .section { padding-bottom: 28px; }
 .section h3 { margin: 0 0 12px; font: 700 28px/1 var(--display); }
 .section h3 img { width: 50px; height: 40px; margin-right: 10px; vertical-align: middle; }
@@ -57,10 +68,11 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 #quiz > p { margin: 0 0 10px; max-width: 60ch; }
 #quiz .quiz-note { margin-top: 12px; color: var(--soft); }
 .controls { position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: auto; padding: 12px 0; background: var(--field); }
-.controls button { min-width: 150px; padding: 12px 18px; border-radius: 3px; text-align: center; font-weight: 700; }
+.controls button { min-width: 176px; padding: 12px 18px; border-radius: 3px; text-align: center; font-weight: 700; }
 .controls .go { background: var(--gold); color: #2b2108; }
 .controls .go:hover { background: #ffe08a; }
 .controls .go:disabled { background: var(--panel); color: var(--soft); opacity: .6; cursor: default; }
+.controls button:disabled { cursor: default; opacity: .75; }
 .controls .replay { background: var(--panel); }
 .controls .replay:hover { background: var(--lift); }
 .quiz-open #stage { display: flex; flex-direction: column; }
@@ -68,6 +80,15 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .quiz-open footer { display: none; }
 #quiz { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .quizzing .toast { bottom: 250px; }
+#quiz .blank { margin: 4px 0 16px; font: 800 clamp(30px, 5vw, 48px)/1.1 var(--display); max-width: 24em; }
+#quiz .blank span { display: inline-block; border-bottom: 4px solid var(--gold); color: var(--gold); }
+#word { width: min(320px, 100%); padding: 11px 14px; border: 2px solid var(--lift); border-radius: 3px; background: var(--panel); font-size: 20px; }
+.typing .bar { display: none; }
+.quizzing .extra { display: none; }
+#word::placeholder { color: var(--soft); opacity: 1; }
+.modes { margin: 8px 0 20px; }
+.modes dt { margin-top: 14px; font-weight: 700; color: var(--gold); }
+.modes dd { margin: 0; max-width: 60ch; }
 #quiz .star { width: auto; background: none; font-size: 20px; line-height: 1; }
 #quiz .tile .star { width: 36px; background: var(--panel); font-size: inherit; }
 .right::before { content: "✓ "; }
@@ -130,6 +151,8 @@ footer a { color: inherit; }
   .top .wrap { flex-wrap: wrap; gap: 8px 12px; }
   #search { order: 1; width: 100%; }
   #quiz-button { margin-left: auto; }
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .controls button { min-width: 0; height: 52px; padding: 4px 6px; font-size: 15px; line-height: 1.2; }
   .hero { grid-template-columns: 84px 1fr; gap: 14px; padding: 8px 0 18px; }
   .hero img { width: 84px; height: 67px; }
   .unit img { width: 60px; height: 48px; }

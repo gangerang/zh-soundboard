@@ -15,7 +15,7 @@ A web-based soundboard for Command & Conquer Generals Zero Hour units. Pick a un
 
 It is plain HTML, CSS and JavaScript with no build step. To run it locally, serve the folder (for example `python3 -m http.server`) and open it in a browser. The data lives in three JSON files:
 
-- units.json - Unit name, code, faction and type. Manually created. `Variant Of` folds a variant (such as Laser Ranger) into its main unit's page. `Image` and `Tag` let a unit without its own portrait use another image with a label, and the `Bonus` type holds extras found in the game files.
+- units.json - Unit name, code, faction and type. Manually created. `Variant Of` folds a variant (such as Laser Ranger) into its main unit's page. `Image` and `Tag` let a unit without its own portrait use another image with a label, and the `Bonus` type holds extras found in the game files. `Special` and `Bonus` units are left out of the quizzes.
 - voices.json - The sounds and volume for each unit's actions. Based on the original voice.ini file.
 - transcripts.json - The words spoken in each sound file. Mostly machine-transcribed: `"check": true` marks lines that still need checking by ear, and labels such as `(laughs)` mark sounds without words.
 
@@ -28,9 +28,14 @@ Right-click or long-press a line to copy a link to it. "Share sound" sends the c
 - `?sound=iangu1c` plays an exact line
 - `?q=general` searches
 - `?board=iangu1c,vbussea` opens a shared set of favourites
-- `?quiz` opens the quiz, and `?quiz=k7f3q-7` sets a challenge: the code picks the ten lines and 7 is the score to beat
+- `?quiz` opens the quizzes, and `?quiz=daily` opens today's
+- `?quiz=k7f3q-7` sets a challenge: the code picks the ten lines and 7 is the score to beat. A date such as `2026-12-15-7` does the same for a daily quiz, and `finish-k7f3q-7` for finish the quote
 
-Favourites and the best quiz score are kept in the browser (localStorage).
+### Keyboard
+
+`1` to `9` play the unit's orders, `←` and `→` change unit, `R` repeats the last line and `/` searches. In the quiz, `1` to `3` pick a faction, the arrows pick a unit and Enter locks it in.
+
+Favourites, quiz scores and the overlap setting are kept in the browser (localStorage).
 
 ## Acknowledgements
 

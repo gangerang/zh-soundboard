@@ -9,6 +9,9 @@ document.addEventListener("DOMContentLoaded", function() {
     let selectedUnitTypes = new Set();
     // Toggle mode: "all", "actions", or "quotes"
     let toggleMode = "all";
+    // Volumes in voices.json go up to 120, but browsers cap playback at 1.0
+    const MAX_VOLUME = 120;
+    const DEFAULT_VOLUME = 100;
 
     // Load voices.json, units.json, and quotes.json concurrently
     Promise.all([
@@ -390,41 +393,17 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function autoPlayQuoteSound(fileName) {
-        const audio = new Audio("sounds/" + fileName + ".wav");
-        audio.volume = 1.0;
-        audio.play().then(() => {
-            highlightSoundButton(fileName);
-        }).catch(() => {
-            showPlayPrompt(audio);
-            highlightSoundButton(fileName);
-        });
+        autoPlay(createAudio(fileName), () => highlightSoundButton(fileName));
     }
 
     function autoPlayActionSound(unitCode, action) {
-        const unitData = combinedData[unitCode];
-        if (!unitData) return;
-        const attributes = unitData.voices[action];
-        if (!attributes) return;
-        let sounds = attributes["Sounds"];
-        if (!Array.isArray(sounds)) return;
-        sounds = sounds.filter(s => s.trim() !== "");
-        if (sounds.length === 0) return;
+        const audio = createActionAudio(unitCode, action);
+        if (!audio) return;
+        autoPlay(audio, () => highlightActionButton(unitCode, action));
+    }
 
-        const randomIndex = Math.floor(Math.random() * sounds.length);
-        const soundFile = sounds[randomIndex] + ".wav";
-        const audio = new Audio("sounds/" + soundFile);
-        if (attributes["Volume"]) {
-            const vol = parseFloat(attributes["Volume"]);
-            audio.volume = isNaN(vol) ? 1.0 : Math.min(Math.max(vol / 100, 0), 1);
-        } else {
-            audio.volume = 1.0;
-        }
-        audio.play().then(() => {
-            highlightActionButton(unitCode, action);
-        }).catch(() => {
-            showPlayPrompt(audio);
-            highlightActionButton(unitCode, action);
-        });
+    function autoPlay(audio, highlight) {
+        audio.play().catch(() => showPlayPrompt(audio)).then(highlight);
     }
 
     // --- Highlight helpers ---
@@ -465,43 +444,33 @@ document.addEventListener("DOMContentLoaded", function() {
         document.body.appendChild(overlay);
     }
 
-    function playRandomSound(unitCode, action) {
+    // --- Playback ---
+
+    function createAudio(fileName, volume = DEFAULT_VOLUME) {
+        const audio = new Audio("sounds/" + fileName + ".wav");
+        audio.volume = Math.min(Math.max(volume / MAX_VOLUME, 0), 1);
+        return audio;
+    }
+
+    // Pick a random sound for a unit's action, or null if it has none
+    function createActionAudio(unitCode, action) {
         const unitData = combinedData[unitCode];
-        if (!unitData) {
-            console.error(`Unit "${unitCode}" not found in combined data.`);
-            return;
+        const attributes = unitData && unitData.voices[action];
+        if (!attributes || !attributes["Sounds"] || attributes["Sounds"].length === 0) {
+            console.error(`No sounds for ${unitCode} - ${action}`);
+            return null;
         }
-        const voices = unitData.voices;
-        const attributes = voices[action];
-        if (!attributes) {
-            console.error(`Action "${action}" not found for unit "${unitCode}".`);
-            return;
-        }
-        let sounds = attributes["Sounds"];
-        if (!Array.isArray(sounds)) {
-            console.error(`Sounds attribute is not an array for ${unitCode} - ${action}`);
-            return;
-        }
-        sounds = sounds.filter(sound => sound.trim() !== "");
-        if (sounds.length === 0) {
-            console.error(`No valid sound files for ${unitCode} - ${action}`);
-            return;
-        }
-        const randomIndex = Math.floor(Math.random() * sounds.length);
-        const soundFile = sounds[randomIndex] + ".wav";
-        const audio = new Audio("sounds/" + soundFile);
-        if (attributes["Volume"]) {
-            const vol = parseFloat(attributes["Volume"]);
-            audio.volume = isNaN(vol) ? 1.0 : Math.min(Math.max(vol / 100, 0), 1);
-        } else {
-            audio.volume = 1.0;
-        }
-        audio.play().catch(err => console.error("Error playing sound:", err));
+        const sounds = attributes["Sounds"];
+        const fileName = sounds[Math.floor(Math.random() * sounds.length)];
+        return createAudio(fileName, parseFloat(attributes["Volume"]) || DEFAULT_VOLUME);
+    }
+
+    function playRandomSound(unitCode, action) {
+        const audio = createActionAudio(unitCode, action);
+        if (audio) audio.play().catch(err => console.error("Error playing sound:", err));
     }
 
     function playQuoteSound(fileName) {
-        const audio = new Audio("sounds/" + fileName + ".wav");
-        audio.volume = 1.0;
-        audio.play().catch(err => console.error("Error playing quote sound:", err));
+        createAudio(fileName).play().catch(err => console.error("Error playing quote sound:", err));
     }
 });

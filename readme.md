@@ -21,7 +21,7 @@ It is plain HTML, CSS and JavaScript with no build step. To run it locally, serv
 
 ### Links
 
-Right-click or long-press a line to copy a link to it.
+Right-click or long-press a line to copy a link to it. "Share sound" sends the clip itself, or saves it where the browser can't share files.
 
 - `?unit=Ranger` opens a unit
 - `?unit=Ranger&action=Attack` plays a random line for an action

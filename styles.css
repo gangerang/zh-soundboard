@@ -51,7 +51,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .star { flex: none; width: 36px; background: var(--panel); border-radius: 2px; text-align: center; color: var(--soft); }
 .star:hover { background: var(--lift); }
 .star[aria-pressed="true"] { color: var(--gold); }
-.copy[hidden] { display: none; }
+.copy[hidden] { display: inline-block; visibility: hidden; }
 #board h2 { margin: 12px 0 6px; font: 800 44px/1 var(--display); }
 #quiz > h2 { margin: 4px 0 10px; font: 800 clamp(40px, 6vw, 60px)/1 var(--display); }
 #quiz > p { margin: 0 0 10px; max-width: 60ch; }
@@ -116,6 +116,7 @@ footer a { color: inherit; }
 
 .toast { position: fixed; left: 50%; bottom: 190px; translate: -50% 0; padding: 10px 18px; background: var(--text); color: #221a0c; font-weight: 600; border-radius: 3px; }
 .toast button { margin: -10px -18px; padding: 10px 18px; text-decoration: underline; text-underline-offset: 3px; }
+.toast div { display: flex; gap: 44px; white-space: nowrap; }
 .toast[hidden] { display: none; }
 
 @media (max-width: 1080px) {

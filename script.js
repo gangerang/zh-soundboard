@@ -12,6 +12,7 @@ const DEFAULT_VOLUME = 100;
 const MAIN = ["Select", "Move", "Attack", "Create"];
 const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"], ["Bonus"]];
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const CAN_SHARE = !!navigator.canShare?.({ files: [new File([""], "sound.wav", { type: "audio/wav" })] });
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const img = name => el("img", { src: `images/${name}.webp`, alt: "" });
 const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u.tag } : {} }, img(u.image));
@@ -156,8 +157,9 @@ function renderUnit(u) {
   $("#content").replaceChildren(
     el("div", { className: "hero" }, portrait(u), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
-        el("button", { className: "copy", id: "copy", textContent: "Copy link to this unit", onclick: () => copy("?unit=" + u.code) }),
-        el("button", { className: "copy star-line", id: "star-line", hidden: true })),
+        el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy("?unit=" + u.code) }),
+        el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
+        el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
       el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
@@ -191,19 +193,22 @@ function quote(u, l) {
     onclick: () => play(u, l),
     oncontextmenu: e => { e.preventDefault(); copy(link(u, l)); }
   }, el("span", { textContent: label(l) }));
-  if (IOS) addLongPress(b, () => copy(link(u, l)));
+  if (IOS) addLongPress(b, u, l);
   return b;
 }
 
 // iOS never fires contextmenu, and blocks copying after a long press, so offer a button to tap instead
-function addLongPress(b, action) {
+function addLongPress(b, u, l) {
   let timer, held;
   const cancel = () => clearTimeout(timer);
   b.addEventListener("touchstart", () => {
     held = false;
     timer = setTimeout(() => {
       held = true;
-      toast(el("button", { textContent: "Copy link to this line", onclick: action }), 5000);
+      if (CAN_SHARE) soundFile(u, l).catch(() => {});
+      toast(el("div", {},
+        el("button", { textContent: "Copy link", onclick: () => copy(link(u, l)) }),
+        ...(CAN_SHARE ? [el("button", { textContent: "Share sound", onclick: () => shareSound(u, l) })] : [])), 5000);
     }, 500);
   }, { passive: true });
   b.addEventListener("touchmove", cancel, { passive: true });
@@ -222,7 +227,7 @@ function star(l) {
 function paintStar(b) {
   const on = favourites.includes(b.dataset.star);
   b.setAttribute("aria-pressed", on);
-  b.textContent = b.id === "star-line" ? (on ? "★ In favourites" : "☆ Add to favourites") : on ? "★" : "☆";
+  b.textContent = b.id === "star-line" ? (on ? "★ Favourite" : "☆ Favourite") : on ? "★" : "☆";
 }
 function updateStars() {
   document.querySelectorAll("[data-star]").forEach(paintStar);
@@ -294,13 +299,43 @@ function play(u, l) {
   });
   if ($("#line")) {
     $("#line").textContent = label(l);
-    $("#copy").textContent = "Copy link to this line";
     $("#copy").onclick = () => copy(link(u, l));
     const s = $("#star-line");
     s.hidden = false;
     s.dataset.star = l.file;
     s.onclick = () => toggleFavourite(l.file);
     paintStar(s);
+    $("#share").hidden = false;
+    $("#share").onclick = () => shareSound(u, l);
+    if (CAN_SHARE) soundFile(u, l).catch(() => {});
+  }
+}
+
+// The clip is fetched when it plays, because phones only allow sharing straight after a tap
+let clip = {};
+function soundFile(u, l) {
+  if (clip.file !== l.file) {
+    const name = `${u.name} - ${label(l)}`.replace(/[^\w '!,-]/g, "").slice(0, 80).trim() + ".wav";
+    const ready = fetch(`sounds/${l.file}.wav`).then(r => {
+      if (!r.ok) throw new Error("Sound not found");
+      return r.blob();
+    }).then(b => new File([b], name, { type: "audio/wav" }));
+    clip = { file: l.file, ready };
+    ready.catch(() => { if (clip.ready === ready) clip = {}; });
+  }
+  return clip.ready;
+}
+async function shareSound(u, l) {
+  try {
+    const file = await soundFile(u, l);
+    if (CAN_SHARE) return await navigator.share({ files: [file] });
+    const url = URL.createObjectURL(file);
+    el("a", { href: url, download: file.name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    if (e.name === "NotAllowedError") toast(el("button", { textContent: "Share sound", onclick: () => shareSound(u, l) }), 10000);
+    else toast("Couldn't share that sound");
   }
 }
 

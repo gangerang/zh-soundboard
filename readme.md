@@ -11,17 +11,22 @@ I created this for my friends so we can play those iconic unit lines at each oth
 
 ## About
 
-A web-based soundboard for Command & Conquer Generals Zero Hour units. You can search and filter units by name, faction, and unit type, and then play voice lines by clicking on action buttons. The project uses two JSON files:
+A web-based soundboard for Command & Conquer Generals Zero Hour units. Pick a unit from the command bar, then play a random line for an action or choose an exact line. Search covers unit names and every spoken line.
 
-- voices.json - Contains voice configurations for each unit (actions, sound files, volume, etc.). Based on the original voice.ini file.
-- units.json - Contains unit classification data (Unit Name, Unit Code, Faction, and Unit Type). Manually created.
+It is plain HTML, CSS and JavaScript with no build step. To run it locally, serve the folder (for example `python3 -m http.server`) and open it in a browser. The data lives in three JSON files:
 
-The interface displays unit icons, voice action buttons, and toggleable filters (including faction icons and unit type buttons) with color schemes aligned to each faction.
-Features
+- units.json - Unit name, code, faction and type. Manually created.
+- voices.json - The sounds and volume for each unit's actions. Based on the original voice.ini file.
+- transcripts.json - The words spoken in each sound file. Mostly machine-transcribed: `"check": true` marks lines that still need checking by ear, and labels such as `(laughs)` mark sounds without words.
 
-- Voice Playback: Click action buttons to play a random sound from the available voice files.
-- Unit Filtering: Search units by name, faction, and unit type.
-- Factions & Icons: Units are classified into USA, GLA, and China, with color-coded action buttons and filter icons.
+### Links
+
+Right-click or long-press a line to copy a link to it.
+
+- `?unit=Ranger` opens a unit
+- `?unit=Ranger&action=Attack` plays a random line for an action
+- `?sound=iangu1c` plays an exact line
+- `?q=general` searches
 
 ## Acknowledgements
 

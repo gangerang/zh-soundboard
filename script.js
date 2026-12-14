@@ -1,476 +1,207 @@
-document.addEventListener("DOMContentLoaded", function() {
-    const soundboardContainer = document.getElementById("soundboard");
-    const searchInput = document.getElementById("searchInput");
-    const filtersContainer = document.getElementById("filters");
-    const modeToggleContainer = document.getElementById("modeToggle");
-    let combinedData = {}; // Keyed by unit code
-    let allUnits = [];    // List of unit codes
-    let selectedFactions = new Set();
-    let selectedUnitTypes = new Set();
-    // Toggle mode: "all", "actions", or "quotes"
-    let toggleMode = "all";
-    // Volumes in voices.json go up to 120, but browsers cap playback at 1.0
-    const MAX_VOLUME = 120;
-    const DEFAULT_VOLUME = 100;
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const { data, ...rest } = props, e = Object.assign(document.createElement(tag), rest);
+  Object.assign(e.dataset, data);
+  e.append(...kids);
+  return e;
+};
+const load = f => fetch(f + ".json").then(r => r.json());
+// Volumes in voices.json go up to 120, but browsers cap playback at 1.0
+const MAX_VOLUME = 120;
+const DEFAULT_VOLUME = 100;
+const MAIN = ["Select", "Move", "Attack", "Create"];
+const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"]];
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const img = code => el("img", { src: `images/${code}.webp`, alt: "" });
 
-    // Load voices.json, units.json, and quotes.json concurrently
-    Promise.all([
-        fetch("voices.json").then(res => res.json()),
-        fetch("units.json").then(res => res.json()),
-        fetch("quotes.json").then(res => res.json())
-    ])
-    .then(([voicesData, unitsData, quotesData]) => {
-        // Build combinedData from units.json joined with voices.json and quotes.json
-        unitsData.forEach(unitObj => {
-            const unitCode = unitObj["Unit Code"];
-            combinedData[unitCode] = {
-                unitName: unitObj["Unit Name"],
-                faction: unitObj["Faction"],
-                unitType: unitObj["Unit Type"],
-                voices: voicesData[unitCode] || {},
-                quotes: quotesData[unitCode] || []
-            };
-        });
-        // For any units in voices.json (or quotes.json) that are not in units.json, add with defaults
-        for (const unitCode in voicesData) {
-            if (!combinedData.hasOwnProperty(unitCode)) {
-                combinedData[unitCode] = {
-                    unitName: unitCode,
-                    faction: "unknown",
-                    unitType: "unknown",
-                    voices: voicesData[unitCode],
-                    quotes: quotesData[unitCode] || []
-                };
-            }
-        }
-        for (const unitCode in quotesData) {
-            if (!combinedData.hasOwnProperty(unitCode)) {
-                combinedData[unitCode] = {
-                    unitName: unitCode,
-                    faction: "unknown",
-                    unitType: "unknown",
-                    voices: voicesData[unitCode] || {},
-                    quotes: quotesData[unitCode]
-                };
-            }
-        }
-        allUnits = Object.keys(combinedData);
+let units, transcripts, current, faction, audio, toastTimer;
 
-        // Render mode toggles, filters, and the soundboard
-        renderModeToggle();
-        renderFilters();
-        renderSoundboard();
-        applyURLParams();
-    })
-    .catch(error => console.error("Error loading data:", error));
-
-    // Render mode toggle buttons ("All", "Actions", "Quotes")
-    function renderModeToggle() {
-        modeToggleContainer.innerHTML = "";
-        const modes = ["all", "actions", "quotes"];
-        modes.forEach(mode => {
-            const btn = document.createElement("button");
-            btn.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
-            btn.className = "filter-button mode-toggle";
-            if (toggleMode === mode) {
-                btn.classList.add("active");
-            }
-            btn.onclick = () => {
-                toggleMode = mode;
-                // Update active state of mode buttons
-                Array.from(modeToggleContainer.children).forEach(child => {
-                    child.classList.remove("active");
-                });
-                btn.classList.add("active");
-                renderSoundboard();
-            };
-            modeToggleContainer.appendChild(btn);
-        });
+Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
+  transcripts = t;
+  units = list.map(u => {
+    const groups = new Map();
+    for (const [action, a] of Object.entries(voices[u["Unit Code"]] || {})) {
+      const name = groupName(action);
+      const lines = groups.get(name) || [];
+      for (const file of a.Sounds) {
+        const same = lines.find(l => l.file === file);
+        if (same) same.actions.push(action);
+        else lines.push({ file, actions: [action], volume: +a.Volume || DEFAULT_VOLUME });
+      }
+      groups.set(name, lines);
     }
+    return { code: u["Unit Code"], name: u["Unit Name"].split(" - ").pop(), faction: u.Faction, kind: u["Unit Type"], groups };
+  });
 
-    // Render toggleable filter buttons for Faction and Unit Type
-    function renderFilters() {
-        const factions = new Set();
-        const unitTypes = new Set();
-        allUnits.forEach(unitCode => {
-            const unitInfo = combinedData[unitCode];
-            factions.add(unitInfo.faction);
-            unitTypes.add(unitInfo.unitType);
-        });
+  for (const f of ["USA", "China", "GLA"]) {
+    const b = el("button", { title: f, data: { faction: f }, onclick: () => showUnit(units.find(u => u.faction === f), true) }, img("faction_" + f.toLowerCase()));
+    b.setAttribute("aria-label", f);
+    $("#factions").append(b);
+  }
 
-        filtersContainer.innerHTML = "";
-
-        // Faction filters using icons
-        const factionDiv = document.createElement("div");
-        factionDiv.className = "filter-section";
-        factionDiv.innerHTML = "<strong>Faction:</strong> ";
-        factions.forEach(faction => {
-            const btn = document.createElement("button");
-            btn.className = "filter-button faction-filter";
-            // Add faction-specific class (e.g., faction-usa)
-            btn.classList.add("faction-" + faction.toLowerCase());
-            btn.onclick = () => toggleFilter("faction", faction, btn);
-
-            const img = document.createElement("img");
-            img.src = `images/faction_${faction.toLowerCase()}.webp`;
-            img.alt = faction;
-            img.className = "filter-icon";
-            btn.appendChild(img);
-
-            factionDiv.appendChild(btn);
-        });
-        filtersContainer.appendChild(factionDiv);
-
-        // Unit Type filters as text buttons
-        const unitTypeDiv = document.createElement("div");
-        unitTypeDiv.className = "filter-section";
-        unitTypeDiv.innerHTML = "<strong>Unit Type:</strong> ";
-        unitTypes.forEach(type => {
-            const btn = document.createElement("button");
-            btn.textContent = type;
-            btn.className = "filter-button unit-type-filter";
-            btn.onclick = () => toggleFilter("unitType", type, btn);
-            unitTypeDiv.appendChild(btn);
-        });
-        filtersContainer.appendChild(unitTypeDiv);
-    }
-
-    function toggleFilter(filterType, value, button) {
-        if (filterType === "faction") {
-            if (selectedFactions.has(value)) {
-                selectedFactions.delete(value);
-                button.classList.remove("active");
-            } else {
-                selectedFactions.add(value);
-                button.classList.add("active");
-            }
-        } else if (filterType === "unitType") {
-            if (selectedUnitTypes.has(value)) {
-                selectedUnitTypes.delete(value);
-                button.classList.remove("active");
-            } else {
-                selectedUnitTypes.add(value);
-                button.classList.add("active");
-            }
-        }
-        renderSoundboard();
-    }
-
-    // Render the soundboard based on current filters, search query, and mode toggle
-    function renderSoundboard() {
-        soundboardContainer.innerHTML = "";
-        const searchQuery = searchInput.value.toLowerCase();
-
-        // Sort unit codes alphabetically by unitName
-        const sortedUnitCodes = allUnits.slice().sort((a, b) => {
-            const nameA = combinedData[a].unitName.toLowerCase();
-            const nameB = combinedData[b].unitName.toLowerCase();
-            return nameA.localeCompare(nameB);
-        });
-
-        sortedUnitCodes.forEach(unitCode => {
-            const unitInfo = combinedData[unitCode];
-            let quotesCombined = "";
-            if (unitInfo.quotes && unitInfo.quotes.length > 0) {
-                quotesCombined = unitInfo.quotes.map(q => q.quote).join(" ");
-            }
-            const combinedStr = (
-                unitInfo.unitName + " " +
-                unitInfo.faction + " " +
-                unitInfo.unitType + " " +
-                quotesCombined
-            ).toLowerCase();
-        
-            // Filter by search query and toggle filters
-            if (searchQuery && !combinedStr.includes(searchQuery)) return;
-            if (selectedFactions.size > 0 && !selectedFactions.has(unitInfo.faction)) return;
-            if (selectedUnitTypes.size > 0 && !selectedUnitTypes.has(unitInfo.unitType)) return;
-
-            // If mode is "quotes", only show units that have quotes
-            if (toggleMode === "quotes" && (!unitInfo.quotes || unitInfo.quotes.length === 0)) {
-                return;
-            }
-
-            // Create unit container
-            const unitContainer = document.createElement("div");
-            unitContainer.className = "unit";
-            unitContainer.classList.add("unit-" + unitInfo.faction.toLowerCase());
-
-            // Add unit icon (from images folder using Unit Code)
-            const unitIcon = document.createElement("img");
-            unitIcon.src = `images/${unitCode}.webp`;
-            unitIcon.alt = unitInfo.unitName;
-            unitIcon.className = "unit-icon";
-            unitContainer.appendChild(unitIcon);
-
-            // Unit title
-            const unitTitle = document.createElement("h2");
-            unitTitle.textContent = unitInfo.unitName;
-            unitContainer.appendChild(unitTitle);
-
-            // Classification info
-            const classificationInfo = document.createElement("p");
-            classificationInfo.className = "classification-info";
-            classificationInfo.textContent = `Faction: ${unitInfo.faction}, Unit Type: ${unitInfo.unitType}`;
-            unitContainer.appendChild(classificationInfo);
-
-            // Render voice actions if mode is "all" or "actions"
-            if (toggleMode === "all" || toggleMode === "actions") {
-                const voices = unitInfo.voices;
-                const mainActions = ["create", "select", "move", "attack"];
-                const mainActionsRow = document.createElement("div");
-                mainActionsRow.className = "actions-row main-actions-row";
-                mainActions.forEach(actionName => {
-                    let foundActionKey = null;
-                    for (const action in voices) {
-                        if (action.toLowerCase() === actionName) {
-                            foundActionKey = action;
-                            break;
-                        }
-                    }
-                    if (foundActionKey) {
-                        const btn = document.createElement("button");
-                        btn.className = "action-button";
-                        btn.textContent = foundActionKey;
-                        btn.setAttribute("data-unit", unitCode);
-                        btn.setAttribute("data-action", foundActionKey);
-                        btn.addEventListener("click", () =>
-                            playRandomSound(unitCode, foundActionKey)
-                        );
-                        addCopyLinkEvents(btn, () => generateActionLink(unitCode, foundActionKey));
-                        mainActionsRow.appendChild(btn);
-                    }
-                });
-                unitContainer.appendChild(mainActionsRow);
-
-                const otherActionsRow = document.createElement("div");
-                otherActionsRow.className = "actions-row other-actions-row";
-                for (const action in voices) {
-                    if (!mainActions.includes(action.toLowerCase())) {
-                        const btn = document.createElement("button");
-                        btn.className = "action-button";
-                        btn.textContent = action;
-                        btn.setAttribute("data-unit", unitCode);
-                        btn.setAttribute("data-action", action);
-                        btn.addEventListener("click", () =>
-                            playRandomSound(unitCode, action)
-                        );
-                        addCopyLinkEvents(btn, () => generateActionLink(unitCode, action));
-                        otherActionsRow.appendChild(btn);
-                    }
-                }
-                unitContainer.appendChild(otherActionsRow);
-            }
-
-            // Render quotes in one row if mode is "all" or "quotes"
-            if (toggleMode === "all" || toggleMode === "quotes") {
-                const quotes = unitInfo.quotes;
-                if (quotes && quotes.length > 0) {
-                    const quotesRow = document.createElement("div");
-                    quotesRow.className = "actions-row quotes-row";
-                    // Removed quotesRow.style.flexWrap = "nowrap";
-                    quotes.forEach(quoteObj => {
-                        const btn = document.createElement("button");
-                        btn.className = "action-button quote-button";
-                        btn.textContent = quoteObj.quote;
-                        btn.setAttribute("data-sound-file", quoteObj.file);
-                        btn.addEventListener("click", () =>
-                            playQuoteSound(quoteObj.file)
-                        );
-                        addCopyLinkEvents(btn, () => generateQuoteLink(quoteObj.file));
-                        quotesRow.appendChild(btn);
-                    });
-                    unitContainer.appendChild(quotesRow);
-                }
-            }
-
-
-            soundboardContainer.appendChild(unitContainer);
-        });
-    }
-
-    searchInput.addEventListener("input", function() {
-        renderSoundboard();
-    });
-
-    // --- Link generation ---
-
-    function generateSearchLink() {
-        const base = window.location.origin + window.location.pathname;
-        const query = searchInput.value.trim();
-        if (!query) return base;
-        return base + "?q=" + encodeURIComponent(query);
-    }
-
-    function generateActionLink(unitCode, action) {
-        const base = window.location.origin + window.location.pathname;
-        return base + "?unit=" + encodeURIComponent(unitCode)
-                   + "&action=" + encodeURIComponent(action);
-    }
-
-    function generateQuoteLink(fileName) {
-        const base = window.location.origin + window.location.pathname;
-        return base + "?sound=" + encodeURIComponent(fileName);
-    }
-
-    // --- Clipboard and toast ---
-
-    function copyToClipboard(text) {
-        navigator.clipboard.writeText(text).then(() => {
-            showToast("Link copied!");
-        }).catch(() => {
-            showToast("Failed to copy link");
-        });
-    }
-
-    function showToast(message) {
-        const existing = document.querySelector(".toast");
-        if (existing) existing.remove();
-
-        const toast = document.createElement("div");
-        toast.className = "toast";
-        toast.textContent = message;
-        document.body.appendChild(toast);
-
-        requestAnimationFrame(() => {
-            toast.classList.add("toast-visible");
-        });
-
-        setTimeout(() => {
-            toast.classList.remove("toast-visible");
-            toast.addEventListener("transitionend", () => toast.remove());
-        }, 2000);
-    }
-
-    // --- Copy-link event binding (right-click + long-press) ---
-
-    function addCopyLinkEvents(button, linkGenerator) {
-        button.addEventListener("contextmenu", (e) => {
-            e.preventDefault();
-            copyToClipboard(linkGenerator());
-        });
-        let pressTimer = null;
-        button.addEventListener("touchstart", () => {
-            pressTimer = setTimeout(() => {
-                copyToClipboard(linkGenerator());
-            }, 600);
-        }, { passive: true });
-        button.addEventListener("touchend", () => clearTimeout(pressTimer));
-        button.addEventListener("touchmove", () => clearTimeout(pressTimer));
-    }
-
-    // --- Search copy-link button ---
-
-    const copySearchBtn = document.getElementById("copySearchLink");
-    if (copySearchBtn) {
-        copySearchBtn.addEventListener("click", () => {
-            copyToClipboard(generateSearchLink());
-        });
-    }
-
-    // --- URL parameter handling (auto-play + search pre-fill) ---
-
-    function applyURLParams() {
-        const params = new URLSearchParams(window.location.search);
-
-        const query = params.get("q");
-        if (query) {
-            searchInput.value = query;
-            renderSoundboard();
-        }
-
-        const soundFile = params.get("sound");
-        if (soundFile) {
-            autoPlayQuoteSound(soundFile);
-            return;
-        }
-
-        const unitCode = params.get("unit");
-        const action = params.get("action");
-        if (unitCode && action) {
-            autoPlayActionSound(unitCode, action);
-        }
-    }
-
-    function autoPlayQuoteSound(fileName) {
-        autoPlay(createAudio(fileName), () => highlightSoundButton(fileName));
-    }
-
-    function autoPlayActionSound(unitCode, action) {
-        const audio = createActionAudio(unitCode, action);
-        if (!audio) return;
-        autoPlay(audio, () => highlightActionButton(unitCode, action));
-    }
-
-    function autoPlay(audio, highlight) {
-        audio.play().catch(() => showPlayPrompt(audio)).then(highlight);
-    }
-
-    // --- Highlight helpers ---
-
-    function highlightSoundButton(fileName) {
-        const btn = document.querySelector('[data-sound-file="' + fileName + '"]');
-        if (btn) {
-            btn.classList.add("highlight");
-            btn.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(() => btn.classList.remove("highlight"), 2000);
-        }
-    }
-
-    function highlightActionButton(unitCode, action) {
-        const btn = document.querySelector(
-            '[data-unit="' + unitCode + '"][data-action="' + action + '"]'
-        );
-        if (btn) {
-            btn.classList.add("highlight");
-            btn.scrollIntoView({ behavior: "smooth", block: "center" });
-            setTimeout(() => btn.classList.remove("highlight"), 2000);
-        }
-    }
-
-    // --- Autoplay-blocked fallback ---
-
-    function showPlayPrompt(audio) {
-        const existing = document.querySelector(".play-prompt");
-        if (existing) existing.remove();
-
-        const overlay = document.createElement("div");
-        overlay.className = "play-prompt";
-        overlay.textContent = "Tap to play sound";
-        overlay.addEventListener("click", () => {
-            audio.play();
-            overlay.remove();
-        });
-        document.body.appendChild(overlay);
-    }
-
-    // --- Playback ---
-
-    function createAudio(fileName, volume = DEFAULT_VOLUME) {
-        const audio = new Audio("sounds/" + fileName + ".wav");
-        audio.volume = Math.min(Math.max(volume / MAX_VOLUME, 0), 1);
-        return audio;
-    }
-
-    // Pick a random sound for a unit's action, or null if it has none
-    function createActionAudio(unitCode, action) {
-        const unitData = combinedData[unitCode];
-        const attributes = unitData && unitData.voices[action];
-        if (!attributes || !attributes["Sounds"] || attributes["Sounds"].length === 0) {
-            console.error(`No sounds for ${unitCode} - ${action}`);
-            return null;
-        }
-        const sounds = attributes["Sounds"];
-        const fileName = sounds[Math.floor(Math.random() * sounds.length)];
-        return createAudio(fileName, parseFloat(attributes["Volume"]) || DEFAULT_VOLUME);
-    }
-
-    function playRandomSound(unitCode, action) {
-        const audio = createActionAudio(unitCode, action);
-        if (audio) audio.play().catch(err => console.error("Error playing sound:", err));
-    }
-
-    function playQuoteSound(fileName) {
-        createAudio(fileName).play().catch(err => console.error("Error playing quote sound:", err));
-    }
+  const p = new URLSearchParams(location.search);
+  const sound = p.get("sound");
+  const unit = units.find(u => u.code === p.get("unit"))
+    || units.find(u => sound && allLines(u).some(l => l.file === sound))
+    || units.find(u => u.code === "AngryMob");
+  showUnit(unit);
+  const linked = allLines(unit).filter(l => sound ? l.file === sound : l.actions.includes(p.get("action")));
+  if (linked.length) play(unit, pick(linked));
+  if (p.get("q")) { $("#search").value = p.get("q"); search(); }
+}).catch(e => {
+  console.error(e);
+  $("#content").textContent = "The soundboard didn't load. Refresh the page to try again.";
 });
+
+function groupName(action) {
+  if (/^Upgrade/.test(action)) return "Upgrades";
+  if (/^Mode/.test(action)) return "Switch mode";
+  if (action === "UnDeploy") return "Undeploy";
+  const words = action.replace(/([a-z])([A-Z])/g, "$1 $2").split(" ");
+  return words.map((w, i) => i && w !== w.toUpperCase() ? w.toLowerCase() : w).join(" ");
+}
+const allLines = u => [...u.groups.values()].flat();
+const spoken = l => !transcripts[l.file].text.startsWith("(");
+const label = l => {
+  const t = transcripts[l.file].text;
+  return spoken(l) ? t : t[1].toUpperCase() + t.slice(2, -1);
+};
+
+function showUnit(u, speak) {
+  current = u;
+  $("#search").value = "";
+  if (faction !== u.faction) {
+    faction = document.body.dataset.faction = u.faction;
+    $("#strip").replaceChildren(...KINDS.map(k => units.filter(x => x.faction === faction && k.includes(x.kind)))
+      .filter(g => g.length)
+      .map(g => el("div", { className: "kind" }, ...g.map(x => {
+        const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => showUnit(x, true) }, img(x.code));
+        b.setAttribute("aria-label", x.name);
+        return b;
+      }))));
+    $("#strip").scrollLeft = 0;
+  }
+  document.querySelectorAll(".factions button").forEach(b => b.setAttribute("aria-pressed", b.dataset.faction === faction));
+  document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === u.code));
+  const active = $('.unit[aria-pressed="true"]').getBoundingClientRect(), strip = $("#strip").getBoundingClientRect();
+  if (active.left < strip.left || active.right > strip.right) $("#strip").scrollLeft += active.left - strip.left - strip.width / 2;
+  renderUnit(u);
+  $("#stage").scrollTop = 0;
+  history.replaceState(null, "", "?unit=" + u.code);
+  const select = u.groups.get("Select");
+  if (speak && select) play(u, pick(select));
+}
+
+function renderUnit(u) {
+  const names = [...MAIN.filter(n => u.groups.has(n)), ...[...u.groups.keys()].filter(n => !MAIN.includes(n))];
+  const section = (title, list) => list.length ? [el("section", { className: "section" },
+    el("h3", { textContent: title }),
+    el("div", { className: "groups" }, ...list.map(n => group(u, n))))] : [];
+  const hasMain = MAIN.some(n => u.groups.has(n));
+  $("#content").replaceChildren(
+    el("div", { className: "hero" }, img(u.code), el("div", {},
+      el("div", { className: "who" }, el("h2", { textContent: u.name }),
+        el("button", { className: "copy", id: "copy", textContent: "Copy link to this unit", onclick: () => copy("?unit=" + u.code) })),
+      el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
+    el("div", { className: "random" }, ...names.map(n =>
+      el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) }))),
+    ...section("Main orders", names.filter(n => MAIN.includes(n))),
+    ...section("Everything else", names.filter(n => !MAIN.includes(n))));
+}
+
+function group(u, name) {
+  const lines = u.groups.get(name), wordless = lines.every(l => !spoken(l));
+  const counts = {};
+  return el("div", { className: "group" },
+    el("h4", { textContent: name }),
+    el("div", { className: wordless ? "sounds" : "" }, ...lines.map((l, i) => {
+      const b = quote(u, l);
+      if (wordless) { b.setAttribute("aria-label", `${label(l)} ${i + 1}`); b.firstChild.textContent = i + 1; }
+      else if (!spoken(l)) b.firstChild.textContent += " " + (counts[label(l)] = (counts[label(l)] || 0) + 1);
+      return b;
+    })));
+}
+
+function quote(u, l) {
+  const check = transcripts[l.file].check;
+  const b = el("button", {
+    className: "quote" + (check ? " check" : ""),
+    title: check ? "Transcript not checked yet" : "",
+    data: { file: l.file },
+    onclick: () => play(u, l),
+    oncontextmenu: e => { e.preventDefault(); copy(link(u, l)); }
+  }, el("span", { textContent: label(l) }));
+  if (IOS) addLongPress(b, () => copy(link(u, l)));
+  return b;
+}
+
+// iOS never fires contextmenu, and blocks copying after a long press, so offer a button to tap instead
+function addLongPress(b, action) {
+  let timer, held;
+  const cancel = () => clearTimeout(timer);
+  b.addEventListener("touchstart", () => {
+    held = false;
+    timer = setTimeout(() => {
+      held = true;
+      toast(el("button", { textContent: "Copy link to this line", onclick: action }), 5000);
+    }, 500);
+  }, { passive: true });
+  b.addEventListener("touchmove", cancel, { passive: true });
+  b.addEventListener("touchcancel", cancel);
+  b.addEventListener("touchend", e => { cancel(); if (held) e.preventDefault(); });
+}
+
+const link = (u, l) => `?unit=${u.code}&sound=${l.file}`;
+
+function play(u, l) {
+  if (audio) audio.pause();
+  $(".toast").hidden = true;
+  const a = audio = new Audio(`sounds/${l.file}.wav`);
+  a.volume = Math.min(l.volume / MAX_VOLUME, 1);
+  const mark = on => document.querySelectorAll(".quote").forEach(b => b.classList.toggle("playing", on && b.dataset.file === l.file));
+  mark(true);
+  a.onended = () => { if (audio === a) mark(false); };
+  a.play().catch(e => {
+    if (e.name === "AbortError" || audio !== a) return;
+    mark(false);
+    if (e.name === "NotAllowedError") toast(el("button", { textContent: "Play sound", onclick: () => play(u, l) }), 30000);
+    else toast("That sound didn't load.");
+  });
+  if ($("#line")) {
+    $("#line").textContent = label(l);
+    $("#copy").textContent = "Copy link to this line";
+    $("#copy").onclick = () => copy(link(u, l));
+  }
+}
+
+function search() {
+  const q = $("#search").value.trim().toLowerCase();
+  history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : "?unit=" + current.code);
+  if (!q) return renderUnit(current);
+  const plain = s => s.toLowerCase().replace(/[’']/g, "");
+  const results = units.map(u => {
+    const lines = [...new Map(allLines(u).filter(spoken).map(l => [l.file, l])).values()];
+    const named = plain(u.name).includes(plain(q));
+    const hits = lines.filter(l => plain(label(l)).includes(plain(q)));
+    return { u, named, hits: hits.length ? hits : named ? lines.slice(0, 6) : [] };
+  }).filter(r => r.named || r.hits.length).sort((a, b) => b.named - a.named);
+  $("#content").replaceChildren(...(results.length ? results.map(({ u, hits }) =>
+    el("div", { className: "result" }, img(u.code), el("div", {},
+      el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u, true) }),
+      el("div", { className: "hits" }, ...hits.map(l => quote(u, l))))))
+    : [el("p", { className: "note", textContent: `No unit or line matches “${$("#search").value.trim()}”. Try one word from the quote.` })]));
+  $("#stage").scrollTop = 0;
+}
+$("#search").addEventListener("input", search);
+
+function copy(query) {
+  navigator.clipboard.writeText(location.origin + location.pathname + query)
+    .then(() => toast("Link copied"), () => toast("Couldn't copy the link"));
+}
+function toast(content, ms = 2500) {
+  clearTimeout(toastTimer);
+  $(".toast").replaceChildren(content);
+  $(".toast").hidden = false;
+  toastTimer = setTimeout(() => $(".toast").hidden = true, ms);
+}

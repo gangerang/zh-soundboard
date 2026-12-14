@@ -1,33 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZH Soundboard</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZH Soundboard</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header>
-    <h1>ZH Soundboard</h1>
-    <div id="modeToggle" class="mode-toggle-container"></div>
-    <div class="search-container">
-      <input type="text" id="searchInput" placeholder="Search by unit name..." />
-      <button id="copySearchLink" title="Copy search as link">Copy Link</button>
-    </div>
-    <!-- Filters for Faction and Unit Type -->
-    <div id="filters"></div>
-  </header>
-  <main id="soundboard"></main>
-  <script src="script.js"></script>
-</body>
-<footer>
+<body data-faction="GLA">
+<header class="top"><div class="wrap">
+  <h1>ZH Soundboard</h1>
+  <input id="search" type="search" placeholder="Search every line, e.g. AK-47" aria-label="Search units and lines">
+</div></header>
+<main id="stage">
+  <div class="wrap" id="content"></div>
+  <footer class="wrap">
     <p>For the boys!</p>
-    <p>
-        This website uses sounds and images sourced from the 
-        <a href="https://github.com/electronicarts/CnC_Generals_Zero_Hour" target="_blank">
-            CnC_Generals_Zero_Hour repository
-        </a> 
-        by Electronic Arts, which is licensed under the GNU General Public License, version 3.
-    </p>
-</footer>
+    <p>This website uses sounds and images sourced from the
+      <a href="https://github.com/electronicarts/CnC_Generals_Zero_Hour" target="_blank">CnC_Generals_Zero_Hour repository</a>
+      by Electronic Arts, which is licensed under the GNU General Public License, version 3.</p>
+  </footer>
+</main>
+<nav class="bar" aria-label="Units"><div class="bar-in">
+  <div class="factions" id="factions"></div>
+  <div class="strip" id="strip"></div>
+</div></nav>
+<div class="toast" role="status" hidden></div>
+<script src="script.js"></script>
+</body>
 </html>

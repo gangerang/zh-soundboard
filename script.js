@@ -10,12 +10,14 @@ const load = f => fetch(f + ".json").then(r => r.json());
 const MAX_VOLUME = 120;
 const DEFAULT_VOLUME = 100;
 const MAIN = ["Select", "Move", "Attack", "Create"];
-const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"]];
+const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"], ["Bonus"]];
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const img = code => el("img", { src: `images/${code}.webp`, alt: "" });
+const img = name => el("img", { src: `images/${name}.webp`, alt: "" });
+const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u.tag } : {} }, img(u.image));
 
 let units, transcripts, current, faction, audio, toastTimer;
+let favourites = readFavourites();
 
 Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
   transcripts = t;
@@ -31,7 +33,7 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
       }
       groups.set(name, lines);
     }
-    return { code: u["Unit Code"], name: u["Unit Name"].split(" - ").pop(), faction: u.Faction, kind: u["Unit Type"], groups };
+    return { code: u["Unit Code"], name: u["Unit Name"].split(" - ").pop(), faction: u.Faction, kind: u["Unit Type"], image: u.Image || u["Unit Code"], tag: u.Tag, groups };
   });
 
   for (const f of ["USA", "China", "GLA"]) {
@@ -48,6 +50,9 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   showUnit(unit);
   const linked = allLines(unit).filter(l => sound ? l.file === sound : l.actions.includes(p.get("action")));
   if (linked.length) play(unit, pick(linked));
+  favourites = favourites.filter(f => transcripts[f]);
+  updateStars();
+  if (p.has("board")) showBoard(p.get("board").split(","));
   if (p.get("q")) { $("#search").value = p.get("q"); search(); }
 }).catch(e => {
   console.error(e);
@@ -76,7 +81,7 @@ function showUnit(u, speak) {
     $("#strip").replaceChildren(...KINDS.map(k => units.filter(x => x.faction === faction && k.includes(x.kind)))
       .filter(g => g.length)
       .map(g => el("div", { className: "kind" }, ...g.map(x => {
-        const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => showUnit(x, true) }, img(x.code));
+        const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => showUnit(x, true) }, portrait(x));
         b.setAttribute("aria-label", x.name);
         return b;
       }))));
@@ -100,9 +105,10 @@ function renderUnit(u) {
     el("div", { className: "groups" }, ...list.map(n => group(u, n))))] : [];
   const hasMain = MAIN.some(n => u.groups.has(n));
   $("#content").replaceChildren(
-    el("div", { className: "hero" }, img(u.code), el("div", {},
+    el("div", { className: "hero" }, portrait(u), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
-        el("button", { className: "copy", id: "copy", textContent: "Copy link to this unit", onclick: () => copy("?unit=" + u.code) })),
+        el("button", { className: "copy", id: "copy", textContent: "Copy link to this unit", onclick: () => copy("?unit=" + u.code) }),
+        el("button", { className: "copy star-line", id: "star-line", hidden: true })),
       el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) }))),
@@ -119,7 +125,7 @@ function group(u, name) {
       const b = quote(u, l);
       if (wordless) { b.setAttribute("aria-label", `${label(l)} ${i + 1}`); b.firstChild.textContent = i + 1; }
       else if (!spoken(l)) b.firstChild.textContent += " " + (counts[label(l)] = (counts[label(l)] || 0) + 1);
-      return b;
+      return wordless ? b : row(l, b);
     })));
 }
 
@@ -152,6 +158,70 @@ function addLongPress(b, action) {
   b.addEventListener("touchend", e => { cancel(); if (held) e.preventDefault(); });
 }
 
+const row = (l, button) => el("div", { className: "row" }, button, star(l));
+
+function star(l) {
+  const b = el("button", { className: "star", data: { star: l.file }, onclick: () => toggleFavourite(l.file) });
+  b.setAttribute("aria-label", `Favourite: ${label(l)}`);
+  paintStar(b);
+  return b;
+}
+function paintStar(b) {
+  const on = favourites.includes(b.dataset.star);
+  b.setAttribute("aria-pressed", on);
+  b.textContent = b.id === "star-line" ? (on ? "★ In favourites" : "☆ Add to favourites") : on ? "★" : "☆";
+}
+function updateStars() {
+  document.querySelectorAll("[data-star]").forEach(paintStar);
+  $("#favourites").textContent = "★ Favourites" + (favourites.length ? ` (${favourites.length})` : "");
+}
+
+function readFavourites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("favourites"));
+    return Array.isArray(saved) ? saved : [];
+  } catch { return []; }
+}
+function saveFavourites(files) {
+  favourites = files;
+  try { localStorage.setItem("favourites", JSON.stringify(files)); }
+  catch { toast("This browser won't keep your favourites after you close the page."); }
+  updateStars();
+}
+function toggleFavourite(file) {
+  const onOwnBoard = $("#board")?.dataset.own;
+  saveFavourites(favourites.includes(file) ? favourites.filter(f => f !== file) : [...favourites, file]);
+  if (onOwnBoard) showBoard(favourites);
+}
+
+// A board is a list of sound files: your own favourites, or someone else's from a link
+function showBoard(files) {
+  const found = [...new Set(files)].map(file => {
+    const u = units.find(u => allLines(u).some(l => l.file === file));
+    return u && { u, l: allLines(u).find(l => l.file === file) };
+  }).filter(Boolean);
+  const query = "?board=" + found.map(x => x.l.file).join(",");
+  const own = found.every(x => favourites.includes(x.l.file)) && found.length === favourites.length;
+  const missing = found.map(x => x.l.file).filter(f => !favourites.includes(f));
+  $("#search").value = "";
+  history.replaceState(null, "", query);
+  const board = el("div", { id: "board" },
+    el("h2", { textContent: own ? "Your favourites" : "Shared favourites" }));
+  if (own) board.dataset.own = "true";
+  if (!found.length) board.append(el("p", { className: "note", textContent: "Nothing here yet. Tap the ☆ next to a line to add it, then share the whole set with one link." }));
+  else board.append(
+    el("div", { className: "who" },
+      el("button", { className: "copy", textContent: "Copy link to this board", onclick: () => copy(query) }),
+      ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : [])),
+    el("div", { className: "tiles" }, ...found.map(({ u, l }) =>
+      el("div", { className: "tile" }, portrait(u), el("div", {},
+        el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
+        row(l, quote(u, l)))))));
+  $("#content").replaceChildren(board);
+  $("#stage").scrollTop = 0;
+}
+$("#favourites").addEventListener("click", () => showBoard(favourites));
+
 const link = (u, l) => `?unit=${u.code}&sound=${l.file}`;
 
 function play(u, l) {
@@ -172,6 +242,11 @@ function play(u, l) {
     $("#line").textContent = label(l);
     $("#copy").textContent = "Copy link to this line";
     $("#copy").onclick = () => copy(link(u, l));
+    const s = $("#star-line");
+    s.hidden = false;
+    s.dataset.star = l.file;
+    s.onclick = () => toggleFavourite(l.file);
+    paintStar(s);
   }
 }
 
@@ -187,9 +262,9 @@ function search() {
     return { u, named, hits: hits.length ? hits : named ? lines.slice(0, 6) : [] };
   }).filter(r => r.named || r.hits.length).sort((a, b) => b.named - a.named);
   $("#content").replaceChildren(...(results.length ? results.map(({ u, hits }) =>
-    el("div", { className: "result" }, img(u.code), el("div", {},
+    el("div", { className: "result" }, portrait(u), el("div", {},
       el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u, true) }),
-      el("div", { className: "hits" }, ...hits.map(l => quote(u, l))))))
+      el("div", { className: "hits" }, ...hits.map(l => row(l, quote(u, l)))))))
     : [el("p", { className: "note", textContent: `No unit or line matches “${$("#search").value.trim()}”. Try one word from the quote.` })]));
   $("#stage").scrollTop = 0;
 }

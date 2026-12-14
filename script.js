@@ -18,6 +18,7 @@ const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u
 
 let units, transcripts, current, faction, audio, toastTimer;
 let favourites = readFavourites();
+let quiz = null;
 
 Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
   transcripts = t;
@@ -41,7 +42,7 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   units = list.filter(u => !u["Variant Of"]).map(u => byCode.get(u["Unit Code"]));
 
   for (const f of ["USA", "China", "GLA"]) {
-    const b = el("button", { title: f, data: { faction: f }, onclick: () => showUnit(units.find(u => u.faction === f), true) }, img("faction_" + f.toLowerCase()));
+    const b = el("button", { title: f, data: { faction: f }, onclick: () => chooseFaction(f) }, img("faction_" + f.toLowerCase()));
     b.setAttribute("aria-label", f);
     $("#factions").append(b);
   }
@@ -64,6 +65,7 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   favourites = favourites.filter(f => transcripts[f]);
   updateStars();
   if (p.has("board")) showBoard(p.get("board").split(","));
+  if (p.has("quiz")) showQuiz(p.get("quiz"));
   if (p.get("q")) { $("#search").value = p.get("q"); search(); }
 }).catch(e => {
   console.error(e);
@@ -101,24 +103,43 @@ const label = l => {
   return spoken(l) ? t : t[1].toUpperCase() + t.slice(2, -1);
 };
 
+// During a quiz question the command bar is the answer sheet, so it doesn't open units
+function chooseFaction(f) {
+  if (!quizRunning()) return showUnit(units.find(u => u.faction === f), true);
+  setFaction(f);
+  markUnit(quiz.phase === "ask" ? quiz.choice : quiz.questions[quiz.index].u);
+}
+function chooseUnit(u) {
+  if (!quizRunning()) showUnit(u, true);
+  else if (quiz.phase === "ask") chooseAnswer(u);
+  else toast("Press Next to carry on.");
+}
+
+function setFaction(f) {
+  if (faction === f) return;
+  faction = document.body.dataset.faction = f;
+  $("#strip").replaceChildren(...KINDS.map(k => units.filter(x => x.faction === f && k.includes(x.kind)))
+    .filter(g => g.length)
+    .map(g => el("div", { className: "kind" }, ...g.map(x => {
+      const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => chooseUnit(x) }, portrait(x));
+      b.setAttribute("aria-label", x.name);
+      return b;
+    }))));
+  $("#strip").scrollLeft = 0;
+  document.querySelectorAll(".factions button").forEach(b => b.setAttribute("aria-pressed", b.dataset.faction === f));
+}
+function markUnit(u) {
+  document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === u?.code));
+  const active = $('.unit[aria-pressed="true"]')?.getBoundingClientRect(), strip = $("#strip").getBoundingClientRect();
+  if (active && (active.left < strip.left || active.right > strip.right)) $("#strip").scrollLeft += active.left - strip.left - strip.width / 2;
+}
+
 function showUnit(u, speak) {
+  endQuiz();
   current = u;
   $("#search").value = "";
-  if (faction !== u.faction) {
-    faction = document.body.dataset.faction = u.faction;
-    $("#strip").replaceChildren(...KINDS.map(k => units.filter(x => x.faction === faction && k.includes(x.kind)))
-      .filter(g => g.length)
-      .map(g => el("div", { className: "kind" }, ...g.map(x => {
-        const b = el("button", { className: "unit", title: x.name, data: { code: x.code }, onclick: () => showUnit(x, true) }, portrait(x));
-        b.setAttribute("aria-label", x.name);
-        return b;
-      }))));
-    $("#strip").scrollLeft = 0;
-  }
-  document.querySelectorAll(".factions button").forEach(b => b.setAttribute("aria-pressed", b.dataset.faction === faction));
-  document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === u.code));
-  const active = $('.unit[aria-pressed="true"]').getBoundingClientRect(), strip = $("#strip").getBoundingClientRect();
-  if (active.left < strip.left || active.right > strip.right) $("#strip").scrollLeft += active.left - strip.left - strip.width / 2;
+  setFaction(u.faction);
+  markUnit(u);
   renderUnit(u);
   $("#stage").scrollTop = 0;
   history.replaceState(null, "", "?unit=" + u.code);
@@ -228,6 +249,7 @@ function toggleFavourite(file) {
 
 // A board is a list of sound files: your own favourites, or someone else's from a link
 function showBoard(files) {
+  endQuiz();
   const found = [...new Set(files)].map(file => {
     const u = units.find(u => allLines(u).some(l => l.file === file));
     return u && { u, l: allLines(u).find(l => l.file === file) };
@@ -283,6 +305,7 @@ function play(u, l) {
 }
 
 function search() {
+  endQuiz();
   const q = $("#search").value.trim().toLowerCase();
   history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : "?unit=" + current.code);
   if (!q) return renderUnit(current);
@@ -304,8 +327,8 @@ function search() {
 }
 $("#search").addEventListener("input", search);
 
-function copy(query) {
-  navigator.clipboard.writeText(location.origin + location.pathname + query)
+function copy(query, message = "") {
+  navigator.clipboard.writeText(message + location.origin + location.pathname + query)
     .then(() => toast("Link copied"), () => toast("Couldn't copy the link"));
 }
 function toast(content, ms = 2500) {
@@ -314,3 +337,168 @@ function toast(content, ms = 2500) {
   $(".toast").hidden = false;
   toastTimer = setTimeout(() => $(".toast").hidden = true, ms);
 }
+
+// --- Quiz: hear a line, pick the unit from the command bar ---
+
+const QUIZ_LENGTH = 10;
+const quizRunning = () => quiz && quiz.phase !== "intro" && quiz.phase !== "done";
+const wordsOf = text => text.toLowerCase().match(/[a-z0-9']+/g) || [];
+
+// Lines that can be answered fairly: clear speech, said by one unit only, and not naming it
+function quizPool() {
+  const speakers = new Map();
+  for (const u of units) for (const l of allLines(u).filter(spoken))
+    for (const key of [l.file, wordsOf(label(l)).join(" ")])
+      speakers.set(key, (speakers.get(key) || new Set()).add(u));
+  return units.flatMap(u => {
+    const names = [u, ...u.variants].flatMap(x => wordsOf(x.name)).filter(w => w.length > 2);
+    const seen = new Set();
+    return [u, ...u.variants].flatMap(x => linesIn(x.groups).map(l => ({ u, l, as: x.name }))).filter(({ l }) => {
+      const words = spoken(l) ? wordsOf(label(l)) : [];
+      const fair = words.length > 2 && !transcripts[l.file].check && !seen.has(l.file)
+        && speakers.get(l.file).size === 1 && speakers.get(words.join(" ")).size === 1
+        && !names.some(n => words.join("").includes(n));
+      seen.add(l.file);
+      return fair;
+    });
+  });
+}
+
+const newCode = () => Array.from({ length: 5 }, () => pick([..."abcdefghjkmnpqrstuvwxyz23456789"])).join("");
+
+function hash(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ h >>> 16, 2246822507);
+  h = Math.imul(h ^ h >>> 13, 3266489909);
+  return (h ^ h >>> 16) >>> 0;
+}
+
+// The same code always gives the same ten units and lines. Each is ranked on its own,
+// so editing one transcript doesn't reshuffle quizzes people have already shared.
+function questionsFor(code) {
+  const rank = (a, b) => a.rank - b.rank;
+  const pool = quizPool().map(q => ({ ...q, rank: hash(code + q.l.file) })).sort(rank);
+  return units.map(u => ({ u, rank: hash(code + u.code) })).sort(rank)
+    .map(({ u }) => pool.find(q => q.u === u)).filter(Boolean).slice(0, QUIZ_LENGTH);
+}
+
+// A challenge is a round's code and the score to beat, such as "k7f3q-7"
+function showQuiz(challenge = "") {
+  endQuiz();
+  const [, shared, beat] = challenge.toLowerCase().match(/^([a-z0-9]{5})(?:-(10|[0-9]))?$/) || [];
+  const code = shared || newCode();
+  const questions = questionsFor(code);
+  quiz = { phase: "intro", code, questions, answers: [], index: 0, choice: null };
+  if (audio) audio.pause();
+  $(".toast").hidden = true;
+  $("#search").value = "";
+  history.replaceState(null, "", shared ? "?quiz=" + challenge : "?quiz");
+  // Load every portrait now, so switching faction mid-question is instant
+  quiz.portraits = units.map(u => img(u.image));
+  const best = readBest();
+  quizScreen([mainButton("Start quiz", askQuestion)],
+    el("h2", { textContent: "Who said it?" }),
+    el("p", { textContent: `You'll hear ${questions.length} lines. Pick the unit that said each one from the bar below.` }),
+    ...(beat ? [el("p", { className: "quiz-note", textContent: `Score to beat on these lines: ${beat} out of ${questions.length}` })] : []),
+    ...(best !== null ? [el("p", { className: "quiz-note", textContent: `Your best: ${best} out of ${QUIZ_LENGTH}` })] : []));
+}
+
+// Every screen keeps its buttons in one row above the command bar, with the main one first
+function quizScreen(buttons, ...kids) {
+  $("#content").replaceChildren(el("div", { id: "quiz" }, ...kids, el("div", { className: "controls" }, ...buttons)));
+  $("#stage").scrollTop = 0;
+  document.body.classList.add("quiz-open");
+  document.body.classList.toggle("quizzing", quizRunning());
+  $("#quiz-button").textContent = quizRunning() ? "Leave quiz" : "Quiz";
+  if (quiz.phase !== "intro") $("#quiz .go").focus({ preventScroll: true });
+}
+// The main button changes meaning in place, so ignore the second half of a double click
+function mainButton(textContent, action) {
+  const shown = Date.now();
+  return el("button", { className: "go", textContent, onclick: () => { if (Date.now() - shown > 400) action(); } });
+}
+const replayButton = (u, l) => el("button", { className: "replay", textContent: "Play it again", onclick: () => play(u, l) });
+
+function endQuiz() {
+  if (!quiz) return;
+  quiz = null;
+  document.body.classList.remove("quizzing", "quiz-open");
+  $("#quiz-button").textContent = "Quiz";
+}
+
+const score = () => quiz.answers.filter((a, i) => a === quiz.questions[i].u).length;
+const progress = () => el("p", { className: "quiz-note", textContent:
+  `Question ${quiz.index + 1} of ${quiz.questions.length}, ${score()} right so far` });
+
+function askQuestion() {
+  const { u, l } = quiz.questions[quiz.index];
+  quiz.phase = "ask";
+  quiz.choice = null;
+  markUnit(null);
+  const lock = mainButton("Lock in", lockIn);
+  lock.disabled = true;
+  quizScreen([lock, replayButton(u, l)],
+    progress(),
+    el("h2", { textContent: "Who said it?" }),
+    el("div", { id: "answer" }, el("p", { className: "note", textContent: "Pick a unit from the bar below. The emblems switch faction." })));
+  play(u, l);
+}
+
+function chooseAnswer(u) {
+  quiz.choice = u;
+  markUnit(u);
+  $("#answer").replaceChildren(el("div", { className: "hero" }, portrait(u),
+    el("div", { className: "who" }, el("h2", { textContent: u.name }))));
+  $("#quiz .go").disabled = false;
+}
+
+function lockIn() {
+  const { u, l, as } = quiz.questions[quiz.index], choice = quiz.choice;
+  quiz.answers.push(choice);
+  quiz.phase = "reveal";
+  const last = quiz.answers.length === quiz.questions.length;
+  const right = choice === u;
+  setFaction(u.faction);
+  markUnit(u);
+  const next = mainButton(last ? "See your score" : "Next", () => {
+    if (last) return finishQuiz();
+    quiz.index++;
+    askQuestion();
+  });
+  quizScreen([next, replayButton(u, l)],
+    progress(),
+    el("h2", { className: right ? "right" : "wrong", textContent: right ? "Correct!" : `Not the ${choice.name}` }),
+    el("div", { className: "hero" }, portrait(u), el("div", {},
+      el("div", { className: "who" }, el("h2", { textContent: as === u.name ? u.name : `${u.name} (${as})` }),
+        star(l)),
+      el("p", { className: "line", textContent: label(l) }))));
+}
+
+function finishQuiz() {
+  const { questions, answers } = quiz, right = score(), total = questions.length;
+  const query = `?quiz=${quiz.code}-${right}`;
+  const best = readBest();
+  const newBest = total === QUIZ_LENGTH && (best === null || right > best);
+  if (newBest) try { localStorage.setItem("quizBest", right); } catch {}
+  if (audio) audio.pause();
+  quiz.phase = "done";
+  quizScreen([
+      mainButton("Play another", () => showQuiz()),
+      el("button", { className: "replay", textContent: "Copy challenge link", onclick: () => copy(query, `I got ${right} out of ${total} on the ZH Soundboard quiz. Beat me: `) })],
+    el("h2", { textContent: `${right} out of ${total}` }),
+    ...(newBest && best !== null ? [el("p", { className: "quiz-note", textContent: "That's your best score yet." })] : []),
+    el("div", { className: "tiles" }, ...questions.map(({ u, l }, i) =>
+      el("div", { className: "tile" }, portrait(u), el("div", {},
+        el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
+        row(l, quote(u, l)),
+        el("p", { className: answers[i] === u ? "right" : "wrong", textContent: answers[i] === u ? "You got it" : `You said ${answers[i].name}` }))))));
+}
+
+function readBest() {
+  try {
+    const best = localStorage.getItem("quizBest");
+    return best === null ? null : +best;
+  } catch { return null; }
+}
+$("#quiz-button").addEventListener("click", () => quizRunning() ? showUnit(current) : showQuiz());

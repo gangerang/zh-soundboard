@@ -28,8 +28,9 @@ Right-click or long-press a line to copy a link to it.
 - `?sound=iangu1c` plays an exact line
 - `?q=general` searches
 - `?board=iangu1c,vbussea` opens a shared set of favourites
+- `?quiz` opens the quiz, and `?quiz=k7f3q-7` sets a challenge: the code picks the ten lines and 7 is the score to beat
 
-Favourites are kept in the browser (localStorage).
+Favourites and the best quiz score are kept in the browser (localStorage).
 
 ## Acknowledgements
 

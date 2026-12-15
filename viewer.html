@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D units · ZH Soundboard</title>
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body class="viewer">
+<header class="top"><div class="wrap">
+  <h1><a href="./" id="back">ZH Soundboard</a></h1>
+  <button id="sounds">Unit sounds</button>
+</div></header>
+<main id="view">
+  <div class="wrap caption"><h2 id="name"></h2><p class="line" id="line" aria-live="polite"></p></div>
+</main>
+<section class="panel" aria-label="Controls"><div class="wrap">
+  <div class="set orders" id="orders"></div>
+  <div class="set upgrades" id="upgrades" hidden><span>Upgrades</span><div class="set"></div></div>
+  <div class="set">
+    <label><input type="checkbox" id="spin"> Spin</label>
+    <label><input type="checkbox" id="wires"> Wireframe</label>
+    <label>Turret <input type="range" id="turret" min="-180" max="180" value="0"></label>
+    <button id="reset">Reset view</button>
+  </div>
+</div></section>
+<nav class="bar" aria-label="Units"><div class="bar-in">
+  <div class="factions" id="factions"></div>
+  <div class="strip" id="strip"></div>
+</div></nav>
+<div class="toast" role="status" hidden></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

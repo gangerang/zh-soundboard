@@ -1,0 +1,5509 @@
+{
+ "units": [
+  {
+   "Unit Name": "General Granger",
+   "Unit Code": "GeneralGranger",
+   "Faction": "USA",
+   "Unit Type": "General",
+   "Image": "generals/granger"
+  },
+  {
+   "Unit Name": "Dr. Thrax",
+   "Unit Code": "GeneralThrax",
+   "Faction": "GLA",
+   "Unit Type": "General",
+   "Image": "generals/thrax"
+  },
+  {
+   "Unit Name": "General Tao",
+   "Unit Code": "GeneralTao",
+   "Faction": "China",
+   "Unit Type": "General",
+   "Image": "generals/tao"
+  },
+  {
+   "Unit Name": "General Alexander",
+   "Unit Code": "GeneralAlexander",
+   "Faction": "USA",
+   "Unit Type": "General",
+   "Image": "generals/alexander"
+  },
+  {
+   "Unit Name": "General Kwai",
+   "Unit Code": "GeneralKwai",
+   "Faction": "China",
+   "Unit Type": "General",
+   "Image": "generals/kwai"
+  },
+  {
+   "Unit Name": "General Townes",
+   "Unit Code": "GeneralTownes",
+   "Faction": "USA",
+   "Unit Type": "General",
+   "Image": "generals/townes"
+  },
+  {
+   "Unit Name": "Prince Kassad",
+   "Unit Code": "GeneralKassad",
+   "Faction": "GLA",
+   "Unit Type": "General",
+   "Image": "generals/kassad"
+  },
+  {
+   "Unit Name": "General Fai",
+   "Unit Code": "GeneralFai",
+   "Faction": "China",
+   "Unit Type": "General",
+   "Image": "generals/fai"
+  },
+  {
+   "Unit Name": "General Juhziz",
+   "Unit Code": "GeneralJuhziz",
+   "Faction": "GLA",
+   "Unit Type": "General",
+   "Image": "generals/juhziz"
+  },
+  {
+   "Unit Name": "General Leang",
+   "Unit Code": "GeneralLeang",
+   "Faction": "China",
+   "Unit Type": "General",
+   "Image": "generals/leang"
+  },
+  {
+   "Unit Name": "USA boss",
+   "Unit Code": "GeneralBossUSA",
+   "Faction": "USA",
+   "Unit Type": "Bonus",
+   "Image": "faction_usa",
+   "Tag": "Cut"
+  },
+  {
+   "Unit Name": "GLA boss",
+   "Unit Code": "GeneralBossGLA",
+   "Faction": "GLA",
+   "Unit Type": "Bonus",
+   "Image": "faction_gla",
+   "Tag": "Cut"
+  }
+ ],
+ "voices": {
+  "GeneralGranger": {
+   "Introduction": {
+    "Sounds": [
+     "tairf009"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tairf061",
+     "tairf062",
+     "tairf063"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tairf065"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tairf064"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tairf001",
+     "tairf002",
+     "tairf003",
+     "tairf004",
+     "tairf005",
+     "tairf006",
+     "tairf007",
+     "tairf008",
+     "tairf010",
+     "tairf011",
+     "tairf012",
+     "tairf013",
+     "tairf014",
+     "tairf015",
+     "tairf016",
+     "tairf017",
+     "tairf018",
+     "tairf019",
+     "tairf020",
+     "tairf021",
+     "tairf022",
+     "tairf023",
+     "tairf024",
+     "tairf025",
+     "tairf026",
+     "tairf027",
+     "tairf028",
+     "tairf029",
+     "tairf030",
+     "tairf031",
+     "tairf032",
+     "tairf033",
+     "tairf034",
+     "tairf035",
+     "tairf036",
+     "tairf037",
+     "tairf038",
+     "tairf039",
+     "tairf040",
+     "tairf041",
+     "tairf042",
+     "tairf043",
+     "tairf044",
+     "tairf045",
+     "tairf046",
+     "tairf047",
+     "tairf048",
+     "tairf049",
+     "tairf050",
+     "tairf051",
+     "tairf052",
+     "tairf053",
+     "tairf054",
+     "tairf055",
+     "tairf056",
+     "tairf057",
+     "tairf058",
+     "tairf059",
+     "tairf060",
+     "tairf066",
+     "tairf067",
+     "tairf068",
+     "tairf069",
+     "tairf070",
+     "tairf071",
+     "tairf072",
+     "tairf073",
+     "tairf074",
+     "tairf075",
+     "tairf076",
+     "tairf077",
+     "tairf078",
+     "tairf079",
+     "tairf080",
+     "tairf081",
+     "tairf082",
+     "tairf083",
+     "tairf084",
+     "tairf085",
+     "tairf086",
+     "tairf087",
+     "tairf088",
+     "tairf089",
+     "tairf090",
+     "tairf091",
+     "tairf092",
+     "tairf093"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralThrax": {
+   "Introduction": {
+    "Sounds": [
+     "ttoxi015"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "ttoxi097",
+     "ttoxi098",
+     "ttoxi099"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "ttoxi101"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "ttoxi100"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "ttoxi001",
+     "ttoxi002",
+     "ttoxi003",
+     "ttoxi004",
+     "ttoxi005",
+     "ttoxi006",
+     "ttoxi007",
+     "ttoxi008",
+     "ttoxi009",
+     "ttoxi010",
+     "ttoxi011",
+     "ttoxi012",
+     "ttoxi013",
+     "ttoxi014",
+     "ttoxi016",
+     "ttoxi017",
+     "ttoxi018",
+     "ttoxi019",
+     "ttoxi020",
+     "ttoxi021",
+     "ttoxi022",
+     "ttoxi023",
+     "ttoxi024",
+     "ttoxi025",
+     "ttoxi026",
+     "ttoxi027",
+     "ttoxi028",
+     "ttoxi029",
+     "ttoxi030",
+     "ttoxi031",
+     "ttoxi032",
+     "ttoxi033",
+     "ttoxi034",
+     "ttoxi035",
+     "ttoxi036",
+     "ttoxi037",
+     "ttoxi038",
+     "ttoxi039",
+     "ttoxi040",
+     "ttoxi041",
+     "ttoxi042",
+     "ttoxi043",
+     "ttoxi044",
+     "ttoxi045",
+     "ttoxi046",
+     "ttoxi047",
+     "ttoxi048",
+     "ttoxi049",
+     "ttoxi050",
+     "ttoxi051",
+     "ttoxi052",
+     "ttoxi053",
+     "ttoxi054",
+     "ttoxi055",
+     "ttoxi056",
+     "ttoxi057",
+     "ttoxi058",
+     "ttoxi059",
+     "ttoxi060",
+     "ttoxi061",
+     "ttoxi062",
+     "ttoxi063",
+     "ttoxi064",
+     "ttoxi065",
+     "ttoxi066",
+     "ttoxi067",
+     "ttoxi068",
+     "ttoxi069",
+     "ttoxi070",
+     "ttoxi071",
+     "ttoxi072",
+     "ttoxi073",
+     "ttoxi074",
+     "ttoxi075",
+     "ttoxi076",
+     "ttoxi077",
+     "ttoxi078",
+     "ttoxi079",
+     "ttoxi080",
+     "ttoxi081",
+     "ttoxi082",
+     "ttoxi083",
+     "ttoxi084",
+     "ttoxi085",
+     "ttoxi086",
+     "ttoxi087",
+     "ttoxi088",
+     "ttoxi089",
+     "ttoxi090",
+     "ttoxi091",
+     "ttoxi092",
+     "ttoxi093",
+     "ttoxi094",
+     "ttoxi095",
+     "ttoxi096",
+     "ttoxi102",
+     "ttoxi103",
+     "ttoxi104",
+     "ttoxi105",
+     "ttoxi106",
+     "ttoxi107",
+     "ttoxi108",
+     "ttoxi109",
+     "ttoxi110",
+     "ttoxi111",
+     "ttoxi112",
+     "ttoxi113",
+     "ttoxi114",
+     "ttoxi115",
+     "ttoxi116",
+     "ttoxi117",
+     "ttoxi118"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralTao": {
+   "Introduction": {
+    "Sounds": [
+     "tnuke059"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tnuke060",
+     "tnuke061",
+     "tnuke061"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tnuke063"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tnuke062"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tnuke001",
+     "tnuke002",
+     "tnuke003",
+     "tnuke004",
+     "tnuke005",
+     "tnuke006",
+     "tnuke007",
+     "tnuke008",
+     "tnuke009",
+     "tnuke010",
+     "tnuke011",
+     "tnuke012",
+     "tnuke013",
+     "tnuke014",
+     "tnuke015",
+     "tnuke016",
+     "tnuke017",
+     "tnuke018",
+     "tnuke019",
+     "tnuke020",
+     "tnuke021",
+     "tnuke022",
+     "tnuke023",
+     "tnuke024",
+     "tnuke025",
+     "tnuke026",
+     "tnuke027",
+     "tnuke028",
+     "tnuke029",
+     "tnuke030",
+     "tnuke031",
+     "tnuke032",
+     "tnuke033",
+     "tnuke034",
+     "tnuke035",
+     "tnuke036",
+     "tnuke037",
+     "tnuke038",
+     "tnuke039",
+     "tnuke040",
+     "tnuke041",
+     "tnuke042",
+     "tnuke043",
+     "tnuke044",
+     "tnuke045",
+     "tnuke046",
+     "tnuke047",
+     "tnuke048",
+     "tnuke049",
+     "tnuke050",
+     "tnuke051",
+     "tnuke052",
+     "tnuke053",
+     "tnuke054",
+     "tnuke055",
+     "tnuke056",
+     "tnuke057",
+     "tnuke058",
+     "tnuke064",
+     "tnuke065",
+     "tnuke066",
+     "tnuke067",
+     "tnuke068",
+     "tnuke069",
+     "tnuke070",
+     "tnuke071",
+     "tnuke072",
+     "tnuke073",
+     "tnuke074",
+     "tnuke075",
+     "tnuke076",
+     "tnuke077",
+     "tnuke078",
+     "tnuke079",
+     "tnuke080",
+     "tnuke081",
+     "tnuke082",
+     "tnuke083",
+     "tnuke084",
+     "tnuke085",
+     "tnuke086",
+     "tnuke087",
+     "tnuke088",
+     "tnuke089",
+     "tnuke090",
+     "tnuke091",
+     "tnuke092",
+     "tnuke093",
+     "tnuke094",
+     "tnuke095",
+     "tnuke096",
+     "tnuke097",
+     "tnuke098",
+     "tnuke099",
+     "tnuke100",
+     "tnuke101"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralAlexander": {
+   "Introduction": {
+    "Sounds": [
+     "tturt004"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tturt097",
+     "tturt098",
+     "tturt099"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tturt101"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tturt100"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tturt001",
+     "tturt002",
+     "tturt003",
+     "tturt005",
+     "tturt006",
+     "tturt007",
+     "tturt008",
+     "tturt009",
+     "tturt010",
+     "tturt011",
+     "tturt012",
+     "tturt013",
+     "tturt014",
+     "tturt015",
+     "tturt016",
+     "tturt017",
+     "tturt018",
+     "tturt019",
+     "tturt020",
+     "tturt021",
+     "tturt022",
+     "tturt023",
+     "tturt024",
+     "tturt025",
+     "tturt026",
+     "tturt027",
+     "tturt028",
+     "tturt029",
+     "tturt030",
+     "tturt031",
+     "tturt032",
+     "tturt033",
+     "tturt034",
+     "tturt035",
+     "tturt036",
+     "tturt037",
+     "tturt038",
+     "tturt039",
+     "tturt040",
+     "tturt041",
+     "tturt042",
+     "tturt043",
+     "tturt044",
+     "tturt045",
+     "tturt046",
+     "tturt047",
+     "tturt048",
+     "tturt049",
+     "tturt050",
+     "tturt051",
+     "tturt052",
+     "tturt053",
+     "tturt054",
+     "tturt055",
+     "tturt056",
+     "tturt057",
+     "tturt058",
+     "tturt059",
+     "tturt060",
+     "tturt061",
+     "tturt062",
+     "tturt063",
+     "tturt064",
+     "tturt065",
+     "tturt066",
+     "tturt067",
+     "tturt068",
+     "tturt069",
+     "tturt070",
+     "tturt071",
+     "tturt072",
+     "tturt073",
+     "tturt074",
+     "tturt075",
+     "tturt076",
+     "tturt077",
+     "tturt078",
+     "tturt079",
+     "tturt080",
+     "tturt081",
+     "tturt082",
+     "tturt083",
+     "tturt084",
+     "tturt085",
+     "tturt086",
+     "tturt088",
+     "tturt088",
+     "tturt089",
+     "tturt090",
+     "tturt091",
+     "tturt092",
+     "tturt093",
+     "tturt094",
+     "tturt095",
+     "tturt096",
+     "tturt102",
+     "tturt103",
+     "tturt104",
+     "tturt105",
+     "tturt106",
+     "tturt107"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralKwai": {
+   "Introduction": {
+    "Sounds": [
+     "ttank092"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "ttank093",
+     "ttank094",
+     "ttank095"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "ttank097"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "ttank096"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "ttank001",
+     "ttank002",
+     "ttank003",
+     "ttank004",
+     "ttank005",
+     "ttank006",
+     "ttank007",
+     "ttank008",
+     "ttank009",
+     "ttank010",
+     "ttank011",
+     "ttank012",
+     "ttank013",
+     "ttank014",
+     "ttank015",
+     "ttank016",
+     "ttank017",
+     "ttank018",
+     "ttank019",
+     "ttank020",
+     "ttank021",
+     "ttank022",
+     "ttank023",
+     "ttank024",
+     "ttank025",
+     "ttank026",
+     "ttank027",
+     "ttank028",
+     "ttank029",
+     "ttank030",
+     "ttank031",
+     "ttank032",
+     "ttank033",
+     "ttank034",
+     "ttank035",
+     "ttank036",
+     "ttank037",
+     "ttank038",
+     "ttank039",
+     "ttank040",
+     "ttank041",
+     "ttank042",
+     "ttank043",
+     "ttank044",
+     "ttank045",
+     "ttank046",
+     "ttank047",
+     "ttank048",
+     "ttank049",
+     "ttank050",
+     "ttank051",
+     "ttank052",
+     "ttank053",
+     "ttank054",
+     "ttank055",
+     "ttank056",
+     "ttank057",
+     "ttank058",
+     "ttank059",
+     "ttank060",
+     "ttank061",
+     "ttank062",
+     "ttank063",
+     "ttank064",
+     "ttank065",
+     "ttank066",
+     "ttank067",
+     "ttank068",
+     "ttank069",
+     "ttank070",
+     "ttank071",
+     "ttank072",
+     "ttank073",
+     "ttank074",
+     "ttank075",
+     "ttank076",
+     "ttank077",
+     "ttank078",
+     "ttank079",
+     "ttank080",
+     "ttank081",
+     "ttank082",
+     "ttank083",
+     "ttank084",
+     "ttank085",
+     "ttank086",
+     "ttank087",
+     "ttank088",
+     "ttank089",
+     "ttank090",
+     "ttank091",
+     "ttank098",
+     "ttank099",
+     "ttank100",
+     "ttank101"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralTownes": {
+   "Introduction": {
+    "Sounds": [
+     "tlase091"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tlase092",
+     "tlase093",
+     "tlase094"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tlase096"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tlase095"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tlase001",
+     "tlase002",
+     "tlase003",
+     "tlase004",
+     "tlase005",
+     "tlase006",
+     "tlase007",
+     "tlase008",
+     "tlase009",
+     "tlase010",
+     "tlase011",
+     "tlase012",
+     "tlase013",
+     "tlase014",
+     "tlase015",
+     "tlase016",
+     "tlase017",
+     "tlase018",
+     "tlase019",
+     "tlase020",
+     "tlase021",
+     "tlase022",
+     "tlase023",
+     "tlase024",
+     "tlase025",
+     "tlase026",
+     "tlase027",
+     "tlase028",
+     "tlase029",
+     "tlase030",
+     "tlase031",
+     "tlase032",
+     "tlase033",
+     "tlase034",
+     "tlase035",
+     "tlase036",
+     "tlase037",
+     "tlase038",
+     "tlase039",
+     "tlase040",
+     "tlase041",
+     "tlase042",
+     "tlase043",
+     "tlase044",
+     "tlase045",
+     "tlase046",
+     "tlase047",
+     "tlase048",
+     "tlase049",
+     "tlase050",
+     "tlase051",
+     "tlase052",
+     "tlase053",
+     "tlase054",
+     "tlase055",
+     "tlase056",
+     "tlase057",
+     "tlase058",
+     "tlase059",
+     "tlase060",
+     "tlase061",
+     "tlase062",
+     "tlase063",
+     "tlase064",
+     "tlase065",
+     "tlase066",
+     "tlase067",
+     "tlase068",
+     "tlase069",
+     "tlase070",
+     "tlase071",
+     "tlase072",
+     "tlase073",
+     "tlase074",
+     "tlase075",
+     "tlase076",
+     "tlase077",
+     "tlase078",
+     "tlase079",
+     "tlase080",
+     "tlase081",
+     "tlase082",
+     "tlase083",
+     "tlase084",
+     "tlase085",
+     "tlase086",
+     "tlase087",
+     "tlase088",
+     "tlase089",
+     "tlase090",
+     "tlase097",
+     "tlase098"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralKassad": {
+   "Introduction": {
+    "Sounds": [
+     "tstea096"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tstea097",
+     "tstea098",
+     "tstea099"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tstea101"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tstea100"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tstea001",
+     "tstea002",
+     "tstea003",
+     "tstea004",
+     "tstea005",
+     "tstea006",
+     "tstea007",
+     "tstea008",
+     "tstea009",
+     "tstea010",
+     "tstea011",
+     "tstea012",
+     "tstea013",
+     "tstea014",
+     "tstea015",
+     "tstea016",
+     "tstea017",
+     "tstea018",
+     "tstea019",
+     "tstea020",
+     "tstea021",
+     "tstea022",
+     "tstea023",
+     "tstea024",
+     "tstea025",
+     "tstea026",
+     "tstea027",
+     "tstea028",
+     "tstea029",
+     "tstea030",
+     "tstea031",
+     "tstea032",
+     "tstea033",
+     "tstea034",
+     "tstea035",
+     "tstea036",
+     "tstea037",
+     "tstea038",
+     "tstea039",
+     "tstea040",
+     "tstea041",
+     "tstea042",
+     "tstea043",
+     "tstea044",
+     "tstea045",
+     "tstea046",
+     "tstea047",
+     "tstea048",
+     "tstea049",
+     "tstea050",
+     "tstea051",
+     "tstea052",
+     "tstea053",
+     "tstea054",
+     "tstea055",
+     "tstea056",
+     "tstea057",
+     "tstea058",
+     "tstea059",
+     "tstea060",
+     "tstea061",
+     "tstea062",
+     "tstea063",
+     "tstea064",
+     "tstea065",
+     "tstea066",
+     "tstea067",
+     "tstea068",
+     "tstea069",
+     "tstea070",
+     "tstea071",
+     "tstea072",
+     "tstea073",
+     "tstea074",
+     "tstea075",
+     "tstea076",
+     "tstea077",
+     "tstea078",
+     "tstea079",
+     "tstea080",
+     "tstea081",
+     "tstea082",
+     "tstea083",
+     "tstea084",
+     "tstea085",
+     "tstea086",
+     "tstea087",
+     "tstea088",
+     "tstea089",
+     "tstea090",
+     "tstea091",
+     "tstea092",
+     "tstea093",
+     "tstea094",
+     "tstea095",
+     "tstea102",
+     "tstea103",
+     "tstea104",
+     "tstea105",
+     "tstea106",
+     "tstea107"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralFai": {
+   "Introduction": {
+    "Sounds": [
+     "tinfa091"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tinfa092",
+     "tinfa093",
+     "tinfa094"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tinfa096"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tinfa095"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tinfa001",
+     "tinfa002",
+     "tinfa003",
+     "tinfa004",
+     "tinfa005",
+     "tinfa006",
+     "tinfa007",
+     "tinfa008",
+     "tinfa009",
+     "tinfa010",
+     "tinfa011",
+     "tinfa012",
+     "tinfa013",
+     "tinfa014",
+     "tinfa015",
+     "tinfa016",
+     "tinfa017",
+     "tinfa018",
+     "tinfa019",
+     "tinfa020",
+     "tinfa021",
+     "tinfa022",
+     "tinfa023",
+     "tinfa024",
+     "tinfa025",
+     "tinfa026",
+     "tinfa027",
+     "tinfa028",
+     "tinfa029",
+     "tinfa030",
+     "tinfa031",
+     "tinfa032",
+     "tinfa033",
+     "tinfa034",
+     "tinfa035",
+     "tinfa036",
+     "tinfa037",
+     "tinfa038",
+     "tinfa039",
+     "tinfa040",
+     "tinfa041",
+     "tinfa042",
+     "tinfa043",
+     "tinfa044",
+     "tinfa045",
+     "tinfa046",
+     "tinfa047",
+     "tinfa048",
+     "tinfa049",
+     "tinfa050",
+     "tinfa051",
+     "tinfa052",
+     "tinfa053",
+     "tinfa054",
+     "tinfa055",
+     "tinfa056",
+     "tinfa057",
+     "tinfa058",
+     "tinfa059",
+     "tinfa060",
+     "tinfa061",
+     "tinfa062",
+     "tinfa063",
+     "tinfa064",
+     "tinfa065",
+     "tinfa066",
+     "tinfa067",
+     "tinfa068",
+     "tinfa069",
+     "tinfa070",
+     "tinfa071",
+     "tinfa072",
+     "tinfa073",
+     "tinfa074",
+     "tinfa075",
+     "tinfa076",
+     "tinfa077",
+     "tinfa078",
+     "tinfa079",
+     "tinfa080",
+     "tinfa081",
+     "tinfa082",
+     "tinfa083",
+     "tinfa084",
+     "tinfa085",
+     "tinfa086",
+     "tinfa087",
+     "tinfa088",
+     "tinfa089",
+     "tinfa090",
+     "tinfa097",
+     "tinfa098",
+     "tinfa099",
+     "tinfa100",
+     "tinfa101",
+     "tinfa102"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralJuhziz": {
+   "Introduction": {
+    "Sounds": [
+     "tdemo089"
+    ],
+    "Volume": "100"
+   },
+   "Taunts": {
+    "Sounds": [
+     "tdemo090",
+     "tdemo091",
+     "tdemo092"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tdemo094"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tdemo093"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tdemo001",
+     "tdemo002",
+     "tdemo003",
+     "tdemo004",
+     "tdemo005",
+     "tdemo006",
+     "tdemo007",
+     "tdemo008",
+     "tdemo009",
+     "tdemo010",
+     "tdemo011",
+     "tdemo012",
+     "tdemo013",
+     "tdemo014",
+     "tdemo015",
+     "tdemo016",
+     "tdemo017",
+     "tdemo018",
+     "tdemo019",
+     "tdemo020",
+     "tdemo021",
+     "tdemo022",
+     "tdemo023",
+     "tdemo024",
+     "tdemo025",
+     "tdemo026",
+     "tdemo027",
+     "tdemo028",
+     "tdemo029",
+     "tdemo030",
+     "tdemo031",
+     "tdemo032",
+     "tdemo033",
+     "tdemo034",
+     "tdemo035",
+     "tdemo036",
+     "tdemo037",
+     "tdemo038",
+     "tdemo039",
+     "tdemo040",
+     "tdemo041",
+     "tdemo042",
+     "tdemo043",
+     "tdemo044",
+     "tdemo045",
+     "tdemo046",
+     "tdemo047",
+     "tdemo048",
+     "tdemo049",
+     "tdemo050",
+     "tdemo051",
+     "tdemo052",
+     "tdemo053",
+     "tdemo054",
+     "tdemo055",
+     "tdemo056",
+     "tdemo057",
+     "tdemo058",
+     "tdemo059",
+     "tdemo060",
+     "tdemo061",
+     "tdemo062",
+     "tdemo063",
+     "tdemo064",
+     "tdemo065",
+     "tdemo066",
+     "tdemo067",
+     "tdemo068",
+     "tdemo069",
+     "tdemo070",
+     "tdemo071",
+     "tdemo072",
+     "tdemo073",
+     "tdemo074",
+     "tdemo075",
+     "tdemo076",
+     "tdemo077",
+     "tdemo078",
+     "tdemo079",
+     "tdemo080",
+     "tdemo081",
+     "tdemo082",
+     "tdemo083",
+     "tdemo084",
+     "tdemo085",
+     "tdemo086",
+     "tdemo087",
+     "tdemo088",
+     "tdemo095",
+     "tdemo096",
+     "tdemo097",
+     "tdemo098",
+     "tdemo099",
+     "tdemo100",
+     "tdemo101"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralLeang": {
+   "Taunts": {
+    "Sounds": [
+     "tchib105",
+     "tchib106",
+     "tchib107"
+    ],
+    "Volume": "100"
+   },
+   "Victory": {
+    "Sounds": [
+     "tchib109"
+    ],
+    "Volume": "100"
+   },
+   "Defeat": {
+    "Sounds": [
+     "tchib108"
+    ],
+    "Volume": "100"
+   },
+   "In battle": {
+    "Sounds": [
+     "tchib001",
+     "tchib002",
+     "tchib003",
+     "tchib004",
+     "tchib005",
+     "tchib006",
+     "tchib007",
+     "tchib008",
+     "tchib009",
+     "tchib010",
+     "tchib011",
+     "tchib012",
+     "tchib013",
+     "tchib014",
+     "tchib015",
+     "tchib016",
+     "tchib017",
+     "tchib018",
+     "tchib019",
+     "tchib020",
+     "tchib021",
+     "tchib022",
+     "tchib023",
+     "tchib024",
+     "tchib025",
+     "tchib026",
+     "tchib027",
+     "tchib028",
+     "tchib029",
+     "tchib030",
+     "tchib031",
+     "tchib032",
+     "tchib033",
+     "tchib034",
+     "tchib035",
+     "tchib036",
+     "tchib037",
+     "tchib038",
+     "tchib039",
+     "tchib040",
+     "tchib041",
+     "tchib042",
+     "tchib043",
+     "tchib044",
+     "tchib045",
+     "tchib046",
+     "tchib047",
+     "tchib048",
+     "tchib049",
+     "tchib050",
+     "tchib051",
+     "tchib052",
+     "tchib053",
+     "tchib054",
+     "tchib055",
+     "tchib056",
+     "tchib057",
+     "tchib058",
+     "tchib059",
+     "tchib060",
+     "tchib061",
+     "tchib062",
+     "tchib063",
+     "tchib064",
+     "tchib065",
+     "tchib066",
+     "tchib067",
+     "tchib068",
+     "tchib069",
+     "tchib070",
+     "tchib071",
+     "tchib072",
+     "tchib073",
+     "tchib074",
+     "tchib075",
+     "tchib076",
+     "tchib077",
+     "tchib078",
+     "tchib079",
+     "tchib080",
+     "tchib081",
+     "tchib082",
+     "tchib083",
+     "tchib084",
+     "tchib085",
+     "tchib086",
+     "tchib087",
+     "tchib088",
+     "tchib089",
+     "tchib090",
+     "tchib091",
+     "tchib092",
+     "tchib093",
+     "tchib094",
+     "tchib095",
+     "tchib096",
+     "tchib097",
+     "tchib098",
+     "tchib099",
+     "tchib100",
+     "tchib101",
+     "tchib102",
+     "tchib103",
+     "tchib104",
+     "tchib110",
+     "tchib111",
+     "tchib112"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralBossUSA": {
+   "In battle": {
+    "Sounds": [
+     "tusab001",
+     "tusab002",
+     "tusab003",
+     "tusab004",
+     "tusab005",
+     "tusab006",
+     "tusab007",
+     "tusab008",
+     "tusab009",
+     "tusab010",
+     "tusab011",
+     "tusab012",
+     "tusab013",
+     "tusab014",
+     "tusab015",
+     "tusab016",
+     "tusab017",
+     "tusab018",
+     "tusab019",
+     "tusab020",
+     "tusab021",
+     "tusab022",
+     "tusab023",
+     "tusab024",
+     "tusab025",
+     "tusab026",
+     "tusab027",
+     "tusab028",
+     "tusab029",
+     "tusab030",
+     "tusab031",
+     "tusab032",
+     "tusab033",
+     "tusab034",
+     "tusab035",
+     "tusab036",
+     "tusab037",
+     "tusab038",
+     "tusab039",
+     "tusab040",
+     "tusab041",
+     "tusab042",
+     "tusab043",
+     "tusab044",
+     "tusab045",
+     "tusab046",
+     "tusab047",
+     "tusab048",
+     "tusab049",
+     "tusab050",
+     "tusab051",
+     "tusab052",
+     "tusab053",
+     "tusab054",
+     "tusab055",
+     "tusab056",
+     "tusab057",
+     "tusab058",
+     "tusab059",
+     "tusab060",
+     "tusab061",
+     "tusab062",
+     "tusab063",
+     "tusab064",
+     "tusab065",
+     "tusab066",
+     "tusab067",
+     "tusab068",
+     "tusab069",
+     "tusab070",
+     "tusab071",
+     "tusab072",
+     "tusab073",
+     "tusab074",
+     "tusab075",
+     "tusab076",
+     "tusab077",
+     "tusab078",
+     "tusab079",
+     "tusab080",
+     "tusab081",
+     "tusab082",
+     "tusab083",
+     "tusab084",
+     "tusab085",
+     "tusab086",
+     "tusab087",
+     "tusab088",
+     "tusab089",
+     "tusab090",
+     "tusab091",
+     "tusab092",
+     "tusab093",
+     "tusab094",
+     "tusab095",
+     "tusab096",
+     "tusab097",
+     "tusab098",
+     "tusab099",
+     "tusab100",
+     "tusab101",
+     "tusab102",
+     "tusab103",
+     "tusab104",
+     "tusab105",
+     "tusab106",
+     "tusab107",
+     "tusab108",
+     "tusab109",
+     "tusab110",
+     "tusab111",
+     "tusab112",
+     "tusab113"
+    ],
+    "Volume": "100"
+   }
+  },
+  "GeneralBossGLA": {
+   "In battle": {
+    "Sounds": [
+     "tglab001",
+     "tglab002",
+     "tglab003",
+     "tglab004",
+     "tglab005",
+     "tglab006",
+     "tglab007",
+     "tglab008",
+     "tglab009",
+     "tglab010",
+     "tglab011",
+     "tglab012",
+     "tglab013",
+     "tglab014",
+     "tglab015",
+     "tglab016",
+     "tglab017",
+     "tglab018",
+     "tglab019",
+     "tglab020",
+     "tglab021",
+     "tglab022",
+     "tglab023",
+     "tglab024",
+     "tglab025",
+     "tglab026",
+     "tglab027",
+     "tglab028",
+     "tglab029",
+     "tglab030",
+     "tglab031",
+     "tglab032",
+     "tglab033",
+     "tglab034",
+     "tglab035",
+     "tglab036",
+     "tglab037",
+     "tglab038",
+     "tglab039",
+     "tglab040",
+     "tglab041",
+     "tglab042",
+     "tglab043",
+     "tglab044",
+     "tglab045",
+     "tglab046",
+     "tglab047",
+     "tglab048",
+     "tglab049",
+     "tglab050",
+     "tglab051",
+     "tglab052",
+     "tglab053",
+     "tglab054",
+     "tglab055",
+     "tglab056",
+     "tglab057",
+     "tglab058",
+     "tglab059",
+     "tglab060",
+     "tglab061",
+     "tglab062",
+     "tglab063",
+     "tglab064",
+     "tglab065",
+     "tglab066",
+     "tglab067",
+     "tglab068",
+     "tglab069",
+     "tglab070",
+     "tglab071",
+     "tglab072",
+     "tglab073",
+     "tglab074",
+     "tglab075",
+     "tglab076",
+     "tglab077",
+     "tglab078",
+     "tglab079",
+     "tglab080",
+     "tglab081",
+     "tglab082",
+     "tglab083",
+     "tglab084",
+     "tglab085",
+     "tglab086",
+     "tglab087",
+     "tglab088",
+     "tglab089",
+     "tglab090",
+     "tglab091",
+     "tglab092",
+     "tglab093",
+     "tglab094",
+     "tglab095",
+     "tglab096",
+     "tglab097",
+     "tglab098",
+     "tglab099",
+     "tglab100",
+     "tglab101",
+     "tglab102",
+     "tglab103",
+     "tglab104",
+     "tglab105"
+    ],
+    "Volume": "100"
+   }
+  }
+ },
+ "transcripts": {
+  "tairf001": {
+   "text": "Hey, General, you ever seen a Raptor up close?"
+  },
+  "tairf002": {
+   "text": "Hey, General, did you see that Stealth Fighter?"
+  },
+  "tairf003": {
+   "text": "Birds' away! Let's go hunt some dozers!"
+  },
+  "tairf004": {
+   "text": "I'm done playing with you, General. Everyone attack!"
+  },
+  "tairf005": {
+   "text": "Will you look at that… US military spending at its best."
+  },
+  "tairf006": {
+   "text": "… and the rockets' red glare, the bombs bursting in air…"
+  },
+  "tairf007": {
+   "text": "Here comes the rain of terror, General."
+  },
+  "tairf008": {
+   "text": "How are you enjoying the Shock-and-Awe, General?"
+  },
+  "tairf009": {
+   "text": "Death from above!"
+  },
+  "tairf010": {
+   "text": "It doesn't seem fair, does it, General."
+  },
+  "tairf011": {
+   "text": "It's time to pull the goalies. Everyone attack!"
+  },
+  "tairf012": {
+   "text": "Bombs away!"
+  },
+  "tairf013": {
+   "text": "It's awfully quiet out there… you didn't leave did you, General?"
+  },
+  "tairf014": {
+   "text": "Don't worry, General, this is just the quiet before the storm."
+  },
+  "tairf015": {
+   "text": "I'd take this break to rebuild your defenses, General."
+  },
+  "tairf016": {
+   "text": "Shh… did you hear that? I wouldn't worry, it's probably nothing."
+  },
+  "tairf017": {
+   "text": "Sorry, General, we're just taking a lunch-break-be with you in a minute."
+  },
+  "tairf018": {
+   "text": "You've forced me to use tanks… I hate using tanks."
+  },
+  "tairf019": {
+   "text": "Having trouble crossing the river, General? Wanna lift?"
+  },
+  "tairf020": {
+   "text": "Cowards! Stop hiding and fight!"
+  },
+  "tairf021": {
+   "text": "Stealth won't save you, General; we'll find you."
+  },
+  "tairf022": {
+   "text": "Ouch, that must have been expensive."
+  },
+  "tairf023": {
+   "text": "Huh, where are you going to train your troops now?"
+  },
+  "tairf024": {
+   "text": "Having trouble keeping up those defenses, General?"
+  },
+  "tairf025": {
+   "text": "You've lost a lot of buildings, General; were you planning on using harsh language now?"
+  },
+  "tairf026": {
+   "text": "Dozers, start repairing our buildings!"
+  },
+  "tairf027": {
+   "text": "I'll get you for this, General."
+  },
+  "tairf028": {
+   "text": "You'll regret destroying that airfield, General."
+  },
+  "tairf029": {
+   "text": "Dozers, rebuild our defenses!"
+  },
+  "tairf030": {
+   "text": "This is General Granger to Aircraft Carrier Olympia: Send reinforcements… repeat: send reinforcements."
+  },
+  "tairf031": {
+   "text": "They're attacking the Command Center! All forces, regroup!"
+  },
+  "tairf032": {
+   "text": "I don't appreciate you shooting down my planes, General."
+  },
+  "tairf033": {
+   "text": "They're taking over our Oil Derricks! Rangers, get out there and take them back!"
+  },
+  "tairf034": {
+   "text": "Get out of our base!"
+  },
+  "tairf035": {
+   "text": "Get out of my airspace, General!"
+  },
+  "tairf036": {
+   "text": "The enemy's in our perimeter! All planes return to base!"
+  },
+  "tairf037": {
+   "text": "Ground forces, defend the airfields!"
+  },
+  "tairf038": {
+   "text": "You're not stealing my supplies, are you, General?"
+  },
+  "tairf039": {
+   "text": "They're coming in the back-door!"
+  },
+  "tairf040": {
+   "text": "Hiding in the village, huh. That's a coward's tactic, General."
+  },
+  "tairf041": {
+   "text": "Stop hiding, General. Don't make me come and get you."
+  },
+  "tairf042": {
+   "text": "They're at the East gate!"
+  },
+  "tairf043": {
+   "text": "Defend the East side!"
+  },
+  "tairf044": {
+   "text": "Enemy forces approaching the West gate!"
+  },
+  "tairf045": {
+   "text": "All forces to the West gate!"
+  },
+  "tairf046": {
+   "text": "Having trouble keeping your power up, General?"
+  },
+  "tairf047": {
+   "text": "Oops, your power's down - here come the bombs!"
+  },
+  "tairf048": {
+   "text": "Out of resources, General? Want to borrow some?"
+  },
+  "tairf049": {
+   "text": "Hey, General, how 'bout we call this one a draw?"
+  },
+  "tairf050": {
+   "text": "You may have won the battle, General, but the war is far from over."
+  },
+  "tairf051": {
+   "text": "So, you built a Scud Storm. Think you can defend it?"
+  },
+  "tairf052": {
+   "text": "Hmm, that's a lot of anti-air, General Think it will be enough to calm the fear?"
+  },
+  "tairf053": {
+   "text": "Your tanks are no match for my planes, General."
+  },
+  "tairf054": {
+   "text": "Anthrax! Everyone find cover!"
+  },
+  "tairf055": {
+   "text": "Garrison all the buildings you want, General-it won't help."
+  },
+  "tairf056": {
+   "text": "How much more of this can you take, General?"
+  },
+  "tairf057": {
+   "text": "Ready to surrender yet?"
+  },
+  "tairf058": {
+   "text": "Haven't you lost enough troops, General?"
+  },
+  "tairf059": {
+   "text": "This battle is over, General-surrender or prepare to die!"
+  },
+  "tairf060": {
+   "text": "Not going to surrender, huh? Too bad."
+  },
+  "tairf061": {
+   "text": "Bombs away, punk."
+  },
+  "tairf062": {
+   "text": "Come on, General—I'll show you the meaning of \"Death from Above.\""
+  },
+  "tairf063": {
+   "text": "Sonic-boom, baby. Let's do this thing."
+  },
+  "tairf064": {
+   "text": "I guess it's time for me to go find a good airline job."
+  },
+  "tairf065": {
+   "text": "I win—you lose. What more is there to say?"
+  },
+  "tairf066": {
+   "text": "Be advised: This area is under the control of Air Force General Malcolm Granger. Withdraw now or prepare to be bombed back to the stone-age."
+  },
+  "tairf067": {
+   "text": "General, you're no match for me—I own the skies!"
+  },
+  "tairf068": {
+   "text": "Watch the skies, General; we're going to put on an air-show."
+  },
+  "tairf069": {
+   "text": "Wanna see it again?"
+  },
+  "tairf070": {
+   "text": "Ready-or-not, here I come!"
+  },
+  "tairf071": {
+   "text": "You don't mind if we drop-in, do ya General?"
+  },
+  "tairf072": {
+   "text": "That's two of my airfields you've hit, General. I'm starting to get annoyed."
+  },
+  "tairf073": {
+   "text": "Curse you, General. If you hit another airfield I'll come for you personally."
+  },
+  "tairf074": {
+   "text": "That's the last airfield you destroy today. Forces, target their Command Center."
+  },
+  "tairf075": {
+   "text": "I can't believe you beat me, General. I salute your superior tactics."
+  },
+  "tairf076": {
+   "text": "It looks like you defeated me this time, General, but we'll meet again someday and I won't be so merciful because-."
+  },
+  "tairf077": {
+   "text": "I thought he'd never shut up."
+  },
+  "tairf078": {
+   "text": "You don't think I'm going to let you keep that Scud Storm, do you?"
+  },
+  "tairf079": {
+   "text": "Another Scud Storm? I guess it's time to take the up a notch."
+  },
+  "tairf080": {
+   "text": "Pilots, watch-out for those Stinger Sites."
+  },
+  "tairf081": {
+   "text": "So many Rangers-so few buildings to capture."
+  },
+  "tairf082": {
+   "text": "General, do ya know how a Fuel-Air Bomb works? How 'bout a demonstration?"
+  },
+  "tairf083": {
+   "text": "Welcome to the party, Colonel Burton. You're in for it now, General."
+  },
+  "tairf084": {
+   "text": "Do you know how to stop an A-10, General? Me neither."
+  },
+  "tairf085": {
+   "text": "Hey, wanna see our new Bunker Buster?"
+  },
+  "tairf086": {
+   "text": "Artillery! You think you can attack me with artillery?"
+  },
+  "tairf087": {
+   "text": "You know that Scud Launcher is never going to make it to my base, right?"
+  },
+  "tairf088": {
+   "text": "Wait, that's a Bomb Truck! Everyone look out!"
+  },
+  "tairf089": {
+   "text": "You've forced me to use tanks… I hate using tanks."
+  },
+  "tairf090": {
+   "text": "Having trouble crossing the river, General? Wanna lift?"
+  },
+  "tairf091": {
+   "text": "Cowards! Stop hiding and fight!"
+  },
+  "tairf092": {
+   "text": "Stealth won't save you, General; we'll find you."
+  },
+  "tairf093": {
+   "text": "Hmm, that's a lot of anti-air, General."
+  },
+  "ttoxi001": {
+   "text": "I see you!"
+  },
+  "ttoxi002": {
+   "text": "One taste, and you'll never go back—even if you wanted to!"
+  },
+  "ttoxi003": {
+   "text": "Have a taste of my own medicine!"
+  },
+  "ttoxi004": {
+   "text": "How long can you hold your breath?"
+  },
+  "ttoxi005": {
+   "text": "Ready for another chemistry lesson?"
+  },
+  "ttoxi006": {
+   "text": "It's not so bad. You should only feel a long and painful burning after this!"
+  },
+  "ttoxi007": {
+   "text": "Toxin troopers, attack!"
+  },
+  "ttoxi008": {
+   "text": "Here we come, General, like a chemical spill."
+  },
+  "ttoxi009": {
+   "text": "It's so hard to find a doctor that makes housecalls, but Dr. Thrax does."
+  },
+  "ttoxi010": {
+   "text": "Spill on isle one!"
+  },
+  "ttoxi011": {
+   "text": "Like acid rain, we decend upon your base, General."
+  },
+  "ttoxi012": {
+   "text": "Go forth, my toxic warriors! Bring our message to the masses!"
+  },
+  "ttoxi013": {
+   "text": "Oh, you're going to like this, General. No, wait… no you won't."
+  },
+  "ttoxi014": {
+   "text": "You've brought this on yourself, General. Now watch your men pay for your mistake."
+  },
+  "ttoxi015": {
+   "text": "Silent… but deadly…"
+  },
+  "ttoxi016": {
+   "text": "That's right—sit back and relax! Give my toxins more time to work!"
+  },
+  "ttoxi017": {
+   "text": "The suspense… it's killing you!"
+  },
+  "ttoxi018": {
+   "text": "Time to brew another batch!"
+  },
+  "ttoxi019": {
+   "text": "Every moment you delay, you die a little bit more!"
+  },
+  "ttoxi020": {
+   "text": "You can tell they're just right when the flesh falls off the bone!"
+  },
+  "ttoxi021": {
+   "text": "Anthrax… it does a body bad."
+  },
+  "ttoxi022": {
+   "text": "Smell that? No?"
+  },
+  "ttoxi023": {
+   "text": "And breathe in… out… and again… feel better?"
+  },
+  "ttoxi024": {
+   "text": "Good to the last drop!"
+  },
+  "ttoxi025": {
+   "text": "I'll give you a \"breather\" before our next attack."
+  },
+  "ttoxi026": {
+   "text": "We have a clogged toxin nozzle, General… give me a second to fix it."
+  },
+  "ttoxi027": {
+   "text": "You'll come for the toxin, but you'll stay… because you're dead!"
+  },
+  "ttoxi028": {
+   "text": "You will regret intruding on my experiments, General."
+  },
+  "ttoxi029": {
+   "text": "Are you going to attack me, or are you afraid of what you might find at my base, General?"
+  },
+  "ttoxi030": {
+   "text": "Nothing can live beneath my toxic cloud, General."
+  },
+  "ttoxi031": {
+   "text": "You didn't really need that anyway."
+  },
+  "ttoxi032": {
+   "text": "Your troops appear intoxicated, General!"
+  },
+  "ttoxi033": {
+   "text": "Ohh general, looks like your troops can't hold their toxin."
+  },
+  "ttoxi034": {
+   "text": "Your Air Field is destroyed, General. Now you'll have to walk through my clouds of death."
+  },
+  "ttoxi035": {
+   "text": "Notice how the toxins tear everything apart?"
+  },
+  "ttoxi036": {
+   "text": "Argh! I had my wine collection in there!"
+  },
+  "ttoxi037": {
+   "text": "My toxins and your troops certainly have chemistry!"
+  },
+  "ttoxi038": {
+   "text": "I didn't need that anyway!"
+  },
+  "ttoxi039": {
+   "text": "Now where will my chemical soldiers come from?"
+  },
+  "ttoxi040": {
+   "text": "My toxin trucks will roll again!"
+  },
+  "ttoxi041": {
+   "text": "See, people don't belong in the air."
+  },
+  "ttoxi042": {
+   "text": "You inconvenience me, General!"
+  },
+  "ttoxi043": {
+   "text": "Stop destroying my buildings, General, or I will make things… unpleasant for you."
+  },
+  "ttoxi044": {
+   "text": "You've destroyed my Command Center! Ah well, I always hated my commanders anyway… now it's just you and me, General."
+  },
+  "ttoxi045": {
+   "text": "General, if you keep destroying my vehicles, how can I bring you your medicine?"
+  },
+  "ttoxi046": {
+   "text": "My brave warriors! How can you do this to them? What did they ever do to— oh wait, never mind."
+  },
+  "ttoxi047": {
+   "text": "Give that Oil Derrick back! Don't you know petroleum is a key ingredient in my toxins?!"
+  },
+  "ttoxi048": {
+   "text": "That Artillery Platform will not stop me, General."
+  },
+  "ttoxi049": {
+   "text": "General, I need that Refinery to purify my toxins. What could you possibly need it for?"
+  },
+  "ttoxi050": {
+   "text": "Did I give you permission to come in?"
+  },
+  "ttoxi051": {
+   "text": "What are you doing in here? The recipes are mine!"
+  },
+  "ttoxi052": {
+   "text": "You are a fool to come into my base, General!"
+  },
+  "ttoxi053": {
+   "text": "You are too close to my precious toxins, General. Now you must die."
+  },
+  "ttoxi054": {
+   "text": "Stay away from my scud missiles! I'll give them to you when I'm ready!"
+  },
+  "ttoxi055": {
+   "text": "I don't think you want those supplies, they aren't … ready yet."
+  },
+  "ttoxi056": {
+   "text": "I see you're building another base. Soon it will be abandoned."
+  },
+  "ttoxi057": {
+   "text": "Get out of my village, General. There's not much left of it, but it is mine!"
+  },
+  "ttoxi058": {
+   "text": "Be careful as you cross that bridge, General—the water below isn't safe for swimming."
+  },
+  "ttoxi059": {
+   "text": "Watch out, General, that bridge might not be safe… but then, what is around here?"
+  },
+  "ttoxi060": {
+   "text": "Do you think you're being clever, sneaking in my backdoor?"
+  },
+  "ttoxi061": {
+   "text": "So, you've made it across the river. Now the battle gets interesting."
+  },
+  "ttoxi062": {
+   "text": "It looks like you're out of power, General. Perhaps I should attack now."
+  },
+  "ttoxi063": {
+   "text": "You're out of power, General. It's time for me to come and play."
+  },
+  "ttoxi064": {
+   "text": "Your resource pile has grown small,General. I don't think you have enough left to stop my next attack… excellent…"
+  },
+  "ttoxi065": {
+   "text": "Budget?! I don't want to hear about the budget!"
+  },
+  "ttoxi066": {
+   "text": "You dare to build a Scud Storm in my presence! You know, of course, that we are all immune to its toxins, right, General?"
+  },
+  "ttoxi067": {
+   "text": "A Nuke Silo? I would not have expected you to use toxic radiation… perhaps we could work together sometime."
+  },
+  "ttoxi068": {
+   "text": "So, a Particle Cannon to counter my toxins, eh? Your technology is no match for my toxins, General."
+  },
+  "ttoxi069": {
+   "text": "So many defenses, General. ALL USELESS!!!"
+  },
+  "ttoxi070": {
+   "text": "Metal is only a temporary barrier to my toxins!"
+  },
+  "ttoxi071": {
+   "text": "Ah—coward! Your pilots still need to breathe!"
+  },
+  "ttoxi072": {
+   "text": "Do you enjoy seeing your men glow in the dark? Build more, then!"
+  },
+  "ttoxi073": {
+   "text": "Your base has grown large, General… a perfect target for my Scud Storm…"
+  },
+  "ttoxi074": {
+   "text": "Yes, fire your Scud Storm… visit your useless toxins upon my base."
+  },
+  "ttoxi075": {
+   "text": "Your nuclear missile will only mutate us and make us stronger, General."
+  },
+  "ttoxi076": {
+   "text": "You cannot hope to clear my toxins with that particle beam, General."
+  },
+  "ttoxi077": {
+   "text": "Yes, garrison that building—I'm sure my Toxin Tractors will love that."
+  },
+  "ttoxi078": {
+   "text": "If you bring Colonel Burton into this I'll have to release Jarmen Kell."
+  },
+  "ttoxi079": {
+   "text": "Black Lotus? You know, of course, that the black lotus is a poisonous flower… I think that's in one of my toxins… but I digress…"
+  },
+  "ttoxi080": {
+   "text": "I see Jarmen Kell has joined our little war. Perhaps mine would enjoy a sniper duel."
+  },
+  "ttoxi081": {
+   "text": "Now what do you want with that Air Field, General?"
+  },
+  "ttoxi082": {
+   "text": "So our General builds a War Factory. How predictable of you."
+  },
+  "ttoxi083": {
+   "text": "Yeeesss, build a Barracks—send you men to me."
+  },
+  "ttoxi084": {
+   "text": "Sell off allyour buildings, General… and send your men to me."
+  },
+  "ttoxi085": {
+   "text": "Give up now, and I guarantee you'll breathe easy."
+  },
+  "ttoxi086": {
+   "text": "Your troops are short of breath, General. Give up!"
+  },
+  "ttoxi087": {
+   "text": "My second wind spells your doom, General!"
+  },
+  "ttoxi088": {
+   "text": "Let me drown your sorrows with a nice toxin!"
+  },
+  "ttoxi089": {
+   "text": "Toxic Fatality."
+  },
+  "ttoxi090": {
+   "text": "You are defeated, General. Perhaps this will teach you to defy Dr. Thrax."
+  },
+  "ttoxi091": {
+   "text": "Would you consider a peace offering? An antidote, perhaps?"
+  },
+  "ttoxi092": {
+   "text": "Perhaps I've inhaled too many of my own toxins—You can't possibly be defeating me."
+  },
+  "ttoxi093": {
+   "text": "Get away from me! You will not defeat me, General. Do you hear me!"
+  },
+  "ttoxi094": {
+   "text": "What do you have against toxins? Have you seen what they put in food these days?"
+  },
+  "ttoxi095": {
+   "text": "Even if you defeat me, my toxins will get to you—eventually!"
+  },
+  "ttoxi096": {
+   "text": "No! No. I am defeated. Now where is that cyanide capsule…"
+  },
+  "ttoxi097": {
+   "text": "That button was covered with poison… you're already dead."
+  },
+  "ttoxi098": {
+   "text": "You dare select Dr. Thrax? You should reconsider, General."
+  },
+  "ttoxi099": {
+   "text": "You cannot defeat my toxins, General."
+  },
+  "ttoxi100": {
+   "text": "Perhaps I shouldn't have gotten my degree from a mail-order college."
+  },
+  "ttoxi101": {
+   "text": "You thought my toxins were ineffective and now look what has happened to you, General."
+  },
+  "ttoxi102": {
+   "text": "Hello, General. Do not think I cannot see your spies flying over my base. Please, look all you wish, because this may be the last time you ever see my stronghold."
+  },
+  "ttoxi103": {
+   "text": "As you can see, my defenses are impenetrable...and my toxic weapon systems will poison your troops long before they can reach me."
+  },
+  "ttoxi104": {
+   "text": "And do not worry about hurting the civilian population, General; they have long since fled this valley of toxic death. Our little war will play-out uninterrupted… and your delicate sensibilities will not be taxed."
+  },
+  "ttoxi105": {
+   "text": "Ah yes, and here is where you've placed your pathetic base. Now make your stand against me—Dr. Thrax—and once your forces have breathed their last breath of my toxic air, I can return to my experiments."
+  },
+  "ttoxi106": {
+   "text": "Do you trust your senses, General? By engaging me, you have doomed yourself to a long and painful death, for I am Dr. Thrax, and my weapons strike unseen!"
+  },
+  "ttoxi107": {
+   "text": "Breathe easy, General, for I am Dr. Thrax, and with every breath you take, you are on your way to defeat!"
+  },
+  "ttoxi108": {
+   "text": "The first sample is free!"
+  },
+  "ttoxi109": {
+   "text": "Would you like the green or the blue? Both are equally satisfying!"
+  },
+  "ttoxi110": {
+   "text": "Prepare to tell your 3-eyed grandchildren of your defeat this day!"
+  },
+  "ttoxi111": {
+   "text": "My precious chemicals! Do you know how long it takes to mix those?"
+  },
+  "ttoxi112": {
+   "text": "More victi- ah- volunteers for my experiments!"
+  },
+  "ttoxi113": {
+   "text": "Now I have more vehicles to ferry my toxins! So generous of you!"
+  },
+  "ttoxi114": {
+   "text": "Oh, did I forget to tell you about those? Watch the mines, General!"
+  },
+  "ttoxi115": {
+   "text": "Now where did I put those chemical troops?"
+  },
+  "ttoxi117": {
+   "text": "Bah! You!"
+  },
+  "ttoxi118": {
+   "text": "Ah yes, and here is where you've placed your pathetic base."
+  },
+  "tnuke001": {
+   "text": "At least it's a dry heat, General."
+  },
+  "tnuke002": {
+   "text": "Soon your base will glow like the sun."
+  },
+  "tnuke003": {
+   "text": "How do you expect to fight this, General?"
+  },
+  "tnuke004": {
+   "text": "Your weapons are no match for my power!"
+  },
+  "tnuke005": {
+   "text": "Melt! Everything must melt!"
+  },
+  "tnuke006": {
+   "text": "The glow! The wonderful glow! Can't you see it, General?"
+  },
+  "tnuke007": {
+   "text": "It looks like a nuclear winter this year, General."
+  },
+  "tnuke008": {
+   "text": "The end is near, General."
+  },
+  "tnuke009": {
+   "text": "This is only the beginning, General. The beginning of the end."
+  },
+  "tnuke010": {
+   "text": "Don't worry, General, the warheads are on their way."
+  },
+  "tnuke011": {
+   "text": "Sorry for the delay, General; just gathering my forces."
+  },
+  "tnuke012": {
+   "text": "Is the heat getting to you, General?"
+  },
+  "tnuke013": {
+   "text": "Having a meltdown, General?"
+  },
+  "tnuke014": {
+   "text": "All forces, prepare for the next assault."
+  },
+  "tnuke015": {
+   "text": "Now where did I put those launch codes?"
+  },
+  "tnuke016": {
+   "text": "Are you ready for more, General?"
+  },
+  "tnuke017": {
+   "text": "I think this is your half-life, General."
+  },
+  "tnuke018": {
+   "text": "I hope your radar isn't down, General; I'd hate for you to miss what's coming next."
+  },
+  "tnuke019": {
+   "text": "I know your weaknesses now, General. The next attack will be unstoppable."
+  },
+  "tnuke020": {
+   "text": "Soon you will know the glory of my nuclear arsenal."
+  },
+  "tnuke021": {
+   "text": "I'd stock up on sun-block if I were you, General."
+  },
+  "tnuke023": {
+   "text": "Eventually someone must win the arms race, or what's the point of racing?"
+  },
+  "tnuke024": {
+   "text": "Time to put on the lead underwear."
+  },
+  "tnuke025": {
+   "text": "Remember: Don't look directly at the blast, General."
+  },
+  "tnuke026": {
+   "text": "It appears you have only trained your men to die, General."
+  },
+  "tnuke027": {
+   "text": "Now your War Factory is a glow crater. Wonderful."
+  },
+  "tnuke028": {
+   "text": "Your defenses crack like so many eggshells, General."
+  },
+  "tnuke029": {
+   "text": "Oh, you weren't in that Command Center, were you, General?"
+  },
+  "tnuke030": {
+   "text": "Why do you destroy my barracks, General? It isn't my men you should fear."
+  },
+  "tnuke031": {
+   "text": "My War Factory! What have you done?! My precious tanks… gone..."
+  },
+  "tnuke032": {
+   "text": "Leave me alone! What have I ever done to you?"
+  },
+  "tnuke033": {
+   "text": "My Command Center! No!!! I won't lose command! I won't!"
+  },
+  "tnuke034": {
+   "text": "I can't believe you are beating me! Perhaps you would give me a moment to rebuild?"
+  },
+  "tnuke035": {
+   "text": "We have suffered great loses at your hands, General, but this isn't over yet."
+  },
+  "tnuke036": {
+   "text": "General, you can have that oil derrick, but it won't help you stop me."
+  },
+  "tnuke037": {
+   "text": "Get out of my base, General! I won't ask twice."
+  },
+  "tnuke038": {
+   "text": "How long were you planning on stay in my base, General? Should I prepare a bunk for you?"
+  },
+  "tnuke039": {
+   "text": "Leave my base, General, or I will be forced detonate my warheads."
+  },
+  "tnuke040": {
+   "text": "Do you like my village, General? Please, make yourself at home."
+  },
+  "tnuke041": {
+   "text": "Coming to inspect the nukes, General? You can look, but don't touch."
+  },
+  "tnuke042": {
+   "text": "I'd be careful, General; these nuclear depots tend to leak."
+  },
+  "tnuke043": {
+   "text": "Get away from my supplies, General!"
+  },
+  "tnuke044": {
+   "text": "General, I wouldn't capture that oil derrick if I were you—I'll only destroy it."
+  },
+  "tnuke045": {
+   "text": "Get away from my silos, General!"
+  },
+  "tnuke046": {
+   "text": "I see your power is down, General. Should I send you some nuclear energy?"
+  },
+  "tnuke047": {
+   "text": "Out of funds already? Don't you know war is expensive, General?"
+  },
+  "tnuke048": {
+   "text": "Please, build more tanks, General; even they will melt… eventually."
+  },
+  "tnuke049": {
+   "text": "Keep those planes away from my silos!"
+  },
+  "tnuke050": {
+   "text": "So many soldiers, General. Do they have their radiation suits on?"
+  },
+  "tnuke051": {
+   "text": "How many nukes do you think it will take me to destroy that new weapon, General?"
+  },
+  "tnuke052": {
+   "text": "How many nukes do you think it will take me to destroy that new weapon, General?"
+  },
+  "tnuke053": {
+   "text": "Selling off buildings? General, if you wanted to clear that area I could have done it for you."
+  },
+  "tnuke054": {
+   "text": "You cannot stand against my might, General."
+  },
+  "tnuke055": {
+   "text": "Surrender! Or do you want the bombing will continue?"
+  },
+  "tnuke056": {
+   "text": "You are losing this war, General. A few more bombs and your base will fall!"
+  },
+  "tnuke057": {
+   "text": "Might makes right. Wouldn't you agree, General."
+  },
+  "tnuke058": {
+   "text": "And now for my final attack. Hold on, General, you're going to like this… wait, no you won't."
+  },
+  "tnuke059": {
+   "text": "None will stand against our nuclear arsenal."
+  },
+  "tnuke060": {
+   "text": "Challenge me and your base will glow like the sun."
+  },
+  "tnuke061": {
+   "text": "Soon you'll be nothing more than nuclear waste."
+  },
+  "tnuke062": {
+   "text": "Another moment and I would have reduced you to dust."
+  },
+  "tnuke063": {
+   "text": "You are lucky to have survived this battle intact. Challenge me again if you dare."
+  },
+  "tnuke064": {
+   "text": "Welcome to the party, General. Please excuse the mess."
+  },
+  "tnuke065": {
+   "text": "Now, General, I think you understand why I am known as Mao the Nuke."
+  },
+  "tnuke066": {
+   "text": "We've been waiting for you, General. Please accept our gifts."
+  },
+  "tnuke067": {
+   "text": "More gifts, General. Our generosity is limitless."
+  },
+  "tnuke068": {
+   "text": "Now the battle begins in earnest. Prepare yourself, General."
+  },
+  "tnuke069": {
+   "text": "Cold fusion is no way to create power, General."
+  },
+  "tnuke070": {
+   "text": "It pains me to destroy your reactors, General."
+  },
+  "tnuke071": {
+   "text": "You call that a \"super weapon\", General? It breaks like a toy."
+  },
+  "tnuke072": {
+   "text": "No! My warheads! My beautiful warheads! You will pay, General."
+  },
+  "tnuke073": {
+   "text": "That's okay, General, I have more nukes for you."
+  },
+  "tnuke074": {
+   "text": "Hey, do you know how much that nuke silo costs?"
+  },
+  "tnuke075": {
+   "text": "Okay, General, that's enough—I'm running out of nukes!"
+  },
+  "tnuke076": {
+   "text": "Why do you want to blow-up my nukes anyway, General?"
+  },
+  "tnuke077": {
+   "text": "No! That was my last nuclear silo! Why, General..why?"
+  },
+  "tnuke078": {
+   "text": "You have destroyed all of my silos… why, General? Why?!"
+  },
+  "tnuke079": {
+   "text": "I've captured your barracks, General. Perhaps I will sell it."
+  },
+  "tnuke080": {
+   "text": "My men have captured your War Factory. You really should have guarded it better."
+  },
+  "tnuke081": {
+   "text": "Your defenses are weak, General; we have entered you base."
+  },
+  "tnuke082": {
+   "text": "My forces are in the field, General. Soon they will roll into your base."
+  },
+  "tnuke083": {
+   "text": "Ah, we've found some supplies. Soon we will control all of the resources!"
+  },
+  "tnuke084": {
+   "text": "More supplies for us. How are you funding your troops, General?"
+  },
+  "tnuke085": {
+   "text": "Red Guard—capture that oil derrick!"
+  },
+  "tnuke086": {
+   "text": "It appears we have used all the supplies in the area. I hope you've made other arrangements, General."
+  },
+  "tnuke087": {
+   "text": "What?! I'm out of power? How can I be out of power? Someone get me more power! Now!"
+  },
+  "tnuke088": {
+   "text": "That ambulance will not save your men from the radiation."
+  },
+  "tnuke089": {
+   "text": "A Strategy Center? What strategy could you possibly devise to fight me?"
+  },
+  "tnuke090": {
+   "text": "The Black Market won't sell you anything powerful enough to stop me, General."
+  },
+  "tnuke091": {
+   "text": "Your propaganda will not turn anyone against my nuclear power, General."
+  },
+  "tnuke092": {
+   "text": "Oh, look—I have a nuke ready for you."
+  },
+  "tnuke093": {
+   "text": "Wow, two nukes! I am pleased."
+  },
+  "tnuke094": {
+   "text": "Three nukes?!? That's three times the fun!"
+  },
+  "tnuke095": {
+   "text": "Four nukes? Incredible!"
+  },
+  "tnuke096": {
+   "text": "Five nukes? Maybe you want me to send you a clean pair of shorts now?"
+  },
+  "tnuke097": {
+   "text": "General, if you sell off any more buildings I'll win by default."
+  },
+  "tturt001": {
+   "text": "Oh, you're still here, General. I'm impressed by your determination. Let's dance."
+  },
+  "tturt002": {
+   "text": "That didn't hurt too much, did it?"
+  },
+  "tturt003": {
+   "text": "The battlefield is a rough place, General."
+  },
+  "tturt004": {
+   "text": "Another perfectly executed strike."
+  },
+  "tturt005": {
+   "text": "It's all going according to plan."
+  },
+  "tturt006": {
+   "text": "Everything seems to be going my way."
+  },
+  "tturt007": {
+   "text": "How does that feel, General?"
+  },
+  "tturt008": {
+   "text": "Tactical superiority is key, General. Here, let me show you."
+  },
+  "tturt009": {
+   "text": "I really don't think you're going to be able to stop this next attack… do you?"
+  },
+  "tturt010": {
+   "text": "Here comes another attack… oh, and almost all of my Generals Powers are ready to go… which one do you want to see first?"
+  },
+  "tturt011": {
+   "text": "Is that my Superweapon ready to go? Oh no, my attacks just feel like that."
+  },
+  "tturt012": {
+   "text": "All units: Attack pattern alpha! Just kidding… who would call something \"alpha\"?"
+  },
+  "tturt013": {
+   "text": "Here comes some of my units, General. Would you mind helping them gain some veterancy?"
+  },
+  "tturt014": {
+   "text": "I rarely send in the troops, but you deserve special attention, General."
+  },
+  "tturt015": {
+   "text": "I warn you not to underestimate me."
+  },
+  "tturt016": {
+   "text": "You may think I'm hiding, but I'm really just planning."
+  },
+  "tturt017": {
+   "text": "Fools rush in, General. I take my time."
+  },
+  "tturt018": {
+   "text": "You don't know what to expect from me, do you?"
+  },
+  "tturt019": {
+   "text": "If you fail to plan, you plan to fail, General. Think about it."
+  },
+  "tturt020": {
+   "text": "My greatest \"super weapon\" is my brain… wouldn't you agree, General?"
+  },
+  "tturt021": {
+   "text": "Come on, General, take your best shot."
+  },
+  "tturt022": {
+   "text": "We're waiting for you, General. What's keeping you?"
+  },
+  "tturt023": {
+   "text": "I've been analyzing you tactics and I'm just amazed… do you even have any tactics, General?"
+  },
+  "tturt024": {
+   "text": "I'd attack if I were you, General. If you wait then I'll just have one more Superweapon to fire at you."
+  },
+  "tturt025": {
+   "text": "So, your over-all strategy is to bore me off the battlefield?"
+  },
+  "tturt026": {
+   "text": "Are you rethinking the wisdom of attacking me, General?"
+  },
+  "tturt027": {
+   "text": "I've been trying to go easy on you, General, but you're starting to annoy me."
+  },
+  "tturt028": {
+   "text": "This has been fun, General, but I think it's time to end this."
+  },
+  "tturt029": {
+   "text": "Maybe we should do this some other time… when you're not so distracted… at least, I hope that's what's wrong. You did say you were a \"general\", right?"
+  },
+  "tturt030": {
+   "text": "You weren't using that, were you?"
+  },
+  "tturt031": {
+   "text": "I didn't like the look of that Barracks, at all."
+  },
+  "tturt032": {
+   "text": "Your vehicles are getting on my nerves."
+  },
+  "tturt033": {
+   "text": "Stay out of the air, General—you'll be safer on the ground."
+  },
+  "tturt034": {
+   "text": "Was that supposed to keep me out of your base, General?"
+  },
+  "tturt035": {
+   "text": "Wow, you just lost your Command Center. That's not very good, is it."
+  },
+  "tturt036": {
+   "text": "Your base was much too cluttered before."
+  },
+  "tturt037": {
+   "text": "You have no respect for other people's property!"
+  },
+  "tturt038": {
+   "text": "People, who was supposed to be guarding the Barracks!"
+  },
+  "tturt039": {
+   "text": "I was using that War Factory!"
+  },
+  "tturt040": {
+   "text": "Is keeping my air field too much to ask."
+  },
+  "tturt041": {
+   "text": "I put that there for a reason!"
+  },
+  "tturt042": {
+   "text": "I had just gotten all of those buildings where I wanted them."
+  },
+  "tturt043": {
+   "text": "I don't appreciate that kind of disrespect!"
+  },
+  "tturt044": {
+   "text": "I built all of those planes for a reason!"
+  },
+  "tturt045": {
+   "text": "Destroy as many vehicles as you like. See if I care."
+  },
+  "tturt046": {
+   "text": "How dare you hurt my soldiers!"
+  },
+  "tturt047": {
+   "text": "I let you have that one."
+  },
+  "tturt048": {
+   "text": "I didn't need that anyway."
+  },
+  "tturt049": {
+   "text": "Capturing the Refinery? Why, General, I didn't know you were so efficiency conscious."
+  },
+  "tturt050": {
+   "text": "Who invited you here?"
+  },
+  "tturt051": {
+   "text": "I don't think you have the right security clearance to be here."
+  },
+  "tturt052": {
+   "text": "What gives you the right to be in my base?"
+  },
+  "tturt053": {
+   "text": "This is my base, get out now!"
+  },
+  "tturt054": {
+   "text": "Don't expect me to be a good hostess."
+  },
+  "tturt055": {
+   "text": "I don't like unexpected visitors, General."
+  },
+  "tturt056": {
+   "text": "What do you think you're doing here?"
+  },
+  "tturt057": {
+   "text": "Intruders!"
+  },
+  "tturt058": {
+   "text": "Your presence is starting to bother me, General."
+  },
+  "tturt059": {
+   "text": "Who was supposed to be guarding that area?!?"
+  },
+  "tturt060": {
+   "text": "So you've managed to crack my defenses… that won't happen again."
+  },
+  "tturt061": {
+   "text": "Get out of my base, General. Don't think I'm above dropping the Particle Cannon right here."
+  },
+  "tturt062": {
+   "text": "It's looking a little dark in your base, General."
+  },
+  "tturt063": {
+   "text": "Did someone forget to pay the electric bill?"
+  },
+  "tturt064": {
+   "text": "You didn't manage your resources very wisely, did you?"
+  },
+  "tturt065": {
+   "text": "You are pushing me over-budget, General."
+  },
+  "tturt066": {
+   "text": "How could this have happened! I had everything planned so perfectly!"
+  },
+  "tturt067": {
+   "text": "Do you think I'm scared of your little Scud Storm?"
+  },
+  "tturt068": {
+   "text": "That Nuke Silo doesn't frighten me."
+  },
+  "tturt069": {
+   "text": "I appreciate your choice in weaponry, but I'm the only one allowed to have a Particle Cannon on this battlefield."
+  },
+  "tturt070": {
+   "text": "Is that as secure as your base can be? Is it?"
+  },
+  "tturt071": {
+   "text": "That's a lot of tanks, General. Have you seen what a Particle Cannon can do to a lot of tanks?"
+  },
+  "tturt072": {
+   "text": "All these planes are just air pollution to me."
+  },
+  "tturt073": {
+   "text": "So many troops, General. You weren't actually planning to rush me with them were you?"
+  },
+  "tturt074": {
+   "text": "That's quite a base you have going there, General. You did remember to space out your buildings to avoid weapon strikes, right?"
+  },
+  "tturt075": {
+   "text": "Do you know how long it's going to take to clean that up?!?"
+  },
+  "tturt076": {
+   "text": "Get that disgusting radiation out of my base!"
+  },
+  "tturt077": {
+   "text": "Hey, that's my Particle Cannon! You're not authorized to use it!"
+  },
+  "tturt078": {
+   "text": "Is that a tactical move, or are you just hiding?"
+  },
+  "tturt079": {
+   "text": "Colonel Burton? Really? Do you think he's going to help you?"
+  },
+  "tturt080": {
+   "text": "Black Lotus? I guess it's just a girl-power showdown, isn't it?"
+  },
+  "tturt081": {
+   "text": "Jarmen Kell! He better stay away from my tanks!"
+  },
+  "tturt082": {
+   "text": "Nice Air Field, General—just keep those planes away from my Particle Cannon."
+  },
+  "tturt083": {
+   "text": "A War Factory? You're seriously going to attack me, aren't you? It's about time."
+  },
+  "tturt084": {
+   "text": "Good for you - you can build a barracks."
+  },
+  "tturt085": {
+   "text": "Selling your buildings? Is that part of your going out of business sale?"
+  },
+  "tturt086": {
+   "text": "Why don't you just give up? I have better things I could be doing today."
+  },
+  "tturt088": {
+   "text": "Looks like you're losing, General. Now what did I say about planning to fail?"
+  },
+  "tturt089": {
+   "text": "That's quite a beating you're taking, General. Are you ready for more?"
+  },
+  "tturt090": {
+   "text": "I'd like to say, \"good fight,\" but clearly your mind wasn't in it, General."
+  },
+  "tturt091": {
+   "text": "I can't believe you would beat-up on a girl like this."
+  },
+  "tturt092": {
+   "text": "I need time to think. Go away, General!"
+  },
+  "tturt093": {
+   "text": "Your tactics are hardly sporting, General. Play nice!"
+  },
+  "tturt094": {
+   "text": "General, look over there! Someone is capturing your buildings! Didn't buy it, huh?"
+  },
+  "tturt095": {
+   "text": "You know, if you were a gentleman, you'd give me five minutes to rebuild my defenses."
+  },
+  "tturt096": {
+   "text": "What?! It's over? Well, it was nice dancing with you, General. Maybe next time I'll lead."
+  },
+  "tturt097": {
+   "text": "My Super Weapons are ready... are you?"
+  },
+  "tturt098": {
+   "text": "You'll never crack my defenses, General."
+  },
+  "tturt099": {
+   "text": "Your rush tactics won't work on me."
+  },
+  "tturt100": {
+   "text": "It's not fair! One more Super Weapon and I would have beaten you, General. Challenge me again, I dare you."
+  },
+  "tturt101": {
+   "text": "I told you you'd never beat my Super Weapons, General. Care to try again?"
+  },
+  "tturt102": {
+   "text": "Welcome, General. Are you ready to begin?"
+  },
+  "tturt103": {
+   "text": "Oh, what's that sound? Now I see a light in the sky... Hmm…"
+  },
+  "tturt104": {
+   "text": "Oh my!"
+  },
+  "tturt106": {
+   "text": "… oh dear… I'm sorry, General, but that's just how I like to say, \"hello.\" Well, good luck, General."
+  },
+  "tturt107": {
+   "text": "Well, good luck, General."
+  },
+  "ttank001": {
+   "text": "I see you haven't run in fear, General. Soon you'll wish you had."
+  },
+  "ttank002": {
+   "text": "My forces are at your door, General."
+  },
+  "ttank003": {
+   "text": "The iron dragon marches through your puny defenses."
+  },
+  "ttank004": {
+   "text": "I fear this will end you, General."
+  },
+  "ttank005": {
+   "text": "Mmm… can you feel the thunderous song of approaching armor, General?"
+  },
+  "ttank006": {
+   "text": "Are you protecting your flanks, General? Why don't we have a look."
+  },
+  "ttank007": {
+   "text": "Are you impressed with the modifications to my tanks, General?"
+  },
+  "ttank008": {
+   "text": "Armor...crush them."
+  },
+  "ttank009": {
+   "text": "Soon, the field will fill with tanks… my tanks."
+  },
+  "ttank010": {
+   "text": "All units...attack."
+  },
+  "ttank011": {
+   "text": "Nice base, General… care to surrender it?"
+  },
+  "ttank012": {
+   "text": "This spells your doom, General."
+  },
+  "ttank013": {
+   "text": "We're in your base, General; your defenses were inadequate."
+  },
+  "ttank014": {
+   "text": "You dare attack my War Factory! All forces, remove this pest!"
+  },
+  "ttank015": {
+   "text": "Tanks… build more tanks…"
+  },
+  "ttank016": {
+   "text": "Another battalion is on its way, General, please make them feel welcome."
+  },
+  "ttank017": {
+   "text": "Ah, this is the part of the battle I enjoy the most… the part just before I finish off my enemy."
+  },
+  "ttank018": {
+   "text": "Tanks: move faster… before our opponent considers an actual attack."
+  },
+  "ttank019": {
+   "text": "It's quiet out there, General. There must be a lot of tanks rolling towards your base, don't you think?"
+  },
+  "ttank020": {
+   "text": "I'm going to take this time to construct more defenses… no, wait, I'll build more tanks instead."
+  },
+  "ttank021": {
+   "text": "This area was once fertile farm land. Soon your blood will make it fertile again."
+  },
+  "ttank022": {
+   "text": "Your tactics amuse me, General."
+  },
+  "ttank023": {
+   "text": "Enjoy the rest, General—soon the attacks will begin again."
+  },
+  "ttank024": {
+   "text": "We're awaiting your assault, General, but I'm beginning to wonder if it will ever come."
+  },
+  "ttank025": {
+   "text": "Our War Factories are working hard to make more tanks, just for you, General."
+  },
+  "ttank026": {
+   "text": "How much longer can you survive such loses, General? Perhaps it is time to consider surrender."
+  },
+  "ttank027": {
+   "text": "Tanks amass in our base, preparing for the final assault. Will your defenses hold this time?"
+  },
+  "ttank028": {
+   "text": "Soon we will remove you from our lands."
+  },
+  "ttank029": {
+   "text": "This will be your last chance to prove yourself, General. Soon my tanks will end your pitiful army."
+  },
+  "ttank030": {
+   "text": "You cannot believe your luck will hold out much longer… can you, General?"
+  },
+  "ttank031": {
+   "text": "You didn't want that Tech Building, did you?"
+  },
+  "ttank032": {
+   "text": "Your Barracks has fallen to my tanks, General."
+  },
+  "ttank033": {
+   "text": "There goes your factory, General. How will you match my armor now?"
+  },
+  "ttank034": {
+   "text": "Without your airfield you've lost your only chance against me, General."
+  },
+  "ttank035": {
+   "text": "Your defenses fall like toys before my armor."
+  },
+  "ttank036": {
+   "text": "You can't lost your Command Center and all hope to win against me, General. I await your surrender."
+  },
+  "ttank037": {
+   "text": "You've lost a lot of buildings, General… isn't it time to surrender?"
+  },
+  "ttank038": {
+   "text": "That tech building was mine, General; you will regret destroying it."
+  },
+  "ttank039": {
+   "text": "So, you've destroyed my Barracks—so be it. Now I will destroy yours."
+  },
+  "ttank040": {
+   "text": "We will rebuild that War Factory. Soon the tanks will again flow to your base like water."
+  },
+  "ttank041": {
+   "text": "Destroying my Airfield will not stop me, General."
+  },
+  "ttank042": {
+   "text": "Destroying my defenses only let's me know where you are, General."
+  },
+  "ttank043": {
+   "text": "General, you are destroying an unacceptable number of my buildings. This must stop."
+  },
+  "ttank044": {
+   "text": "You've destroyed my Command Center… I am impressed, General...few survive this long."
+  },
+  "ttank045": {
+   "text": "You're shooting at my planes?! Do you think this is the best tactic against me, General?"
+  },
+  "ttank046": {
+   "text": "Enough! Do not destroy any more of my tanks, General."
+  },
+  "ttank047": {
+   "text": "Stop targeting my infantry, you coward!"
+  },
+  "ttank048": {
+   "text": "General, I need that Oil Derrick for my tanks. Release it to me or pay."
+  },
+  "ttank049": {
+   "text": "That Artillery Platform is no match for my armor, General."
+  },
+  "ttank050": {
+   "text": "Ah, I see you captured an Oil Refinery. Perhaps I should take it from you."
+  },
+  "ttank051": {
+   "text": "We are approaching you base, General. Prepare yourself."
+  },
+  "ttank052": {
+   "text": "Ah, my tanks are almost in range of your base. This should be over soon."
+  },
+  "ttank053": {
+   "text": "We've breached your defenses, General. Now your factories will begin to fall."
+  },
+  "ttank054": {
+   "text": "Thank you for inviting us into your base, General."
+  },
+  "ttank055": {
+   "text": "I see your flank is exposed, General. I expected as much."
+  },
+  "ttank056": {
+   "text": "There are no guards at your backdoor—a fatal mistake on your part, General."
+  },
+  "ttank057": {
+   "text": "I see you've built a second base, General. It will soon be removed."
+  },
+  "ttank058": {
+   "text": "Ah, I've found your Tech Building. Now, should I destroy it or capture it?"
+  },
+  "ttank059": {
+   "text": "Your power is down—your forces are finished."
+  },
+  "ttank060": {
+   "text": "I would suggest restoring your power, General… before we turn it off permanently."
+  },
+  "ttank061": {
+   "text": "Your supply pile looks low… now nothing can stop us."
+  },
+  "ttank062": {
+   "text": "Supplies! I need more supplies!"
+  },
+  "ttank063": {
+   "text": "And what you plan to do with that Scud Storm, General?"
+  },
+  "ttank064": {
+   "text": "And now this war has gone nuclear… excellent."
+  },
+  "ttank065": {
+   "text": "That Particle Cannon will never live to fire on me."
+  },
+  "ttank066": {
+   "text": "So many base defenses, General… all so useless."
+  },
+  "ttank067": {
+   "text": "So, you're trying to match my tanks in the field. I question your tactics, General."
+  },
+  "ttank068": {
+   "text": "I see many planes, General—like gnats waiting to be swatted out of the sky."
+  },
+  "ttank069": {
+   "text": "You have trained too many men, General; they will all be crushed beneath my treads."
+  },
+  "ttank070": {
+   "text": "Your base has grown too large, General—my tanks will enjoy the target practice."
+  },
+  "ttank071": {
+   "text": "Your Scud Storm will harm us, but now you have made me angry, General."
+  },
+  "ttank072": {
+   "text": "Only a failed General would resort to nuclear missiles."
+  },
+  "ttank073": {
+   "text": "This particle beam will not defeat us, General."
+  },
+  "ttank074": {
+   "text": "Yes, garrison your buildings—you only delay the inevitable."
+  },
+  "ttank075": {
+   "text": "No one soldier can turn the tide, not even Colonel Burton."
+  },
+  "ttank076": {
+   "text": "Ah, Black Lotus, you grace us with your presence. Perhaps you would consider fighting for me."
+  },
+  "ttank077": {
+   "text": "All tanks beware: Jarmen Kell has entered the field."
+  },
+  "ttank078": {
+   "text": "An Air Field is a wise choice against me, but it won't save you from defeat, General."
+  },
+  "ttank079": {
+   "text": "Build your War Factories, General; they still will not produce tanks capable of stopping mine."
+  },
+  "ttank080": {
+   "text": "I see you've built a Barracks, General. Please, try to keep your men out from under my tanks."
+  },
+  "ttank081": {
+   "text": "Yes, sell all of your buildings and flee from the field, General. This battle is lost to you."
+  },
+  "ttank082": {
+   "text": "You are losing, General. This battle is mine."
+  },
+  "ttank083": {
+   "text": "All hope is gone now, General. Surrender or die."
+  },
+  "ttank084": {
+   "text": "General, my forces outnumber yours… it is only a matter to time now."
+  },
+  "ttank085": {
+   "text": "Your inferior strategy has lead you to this place, General. You can't win now."
+  },
+  "ttank086": {
+   "text": "My victory was assured from the beginning."
+  },
+  "ttank087": {
+   "text": "Your tactics have given you a momentary advantage,General, but you won't maintain it."
+  },
+  "ttank088": {
+   "text": "No! You will not win, General. We will build more tanks and defeat you."
+  },
+  "ttank089": {
+   "text": "Your cowardly tactics may have gotten you this far, but this foolishness ends now."
+  },
+  "ttank090": {
+   "text": "I think I've let you win long enough, General. Prepare for the end."
+  },
+  "ttank091": {
+   "text": "Arrrrrgh! This cannot be! How have you defeated my tanks?!"
+  },
+  "ttank092": {
+   "text": "Time to unleash the war machine."
+  },
+  "ttank093": {
+   "text": "Your tank rush is nothing compared to mine."
+  },
+  "ttank094": {
+   "text": "Don't challenge my tanks, General—you will lose."
+  },
+  "ttank095": {
+   "text": "My armor will crush your pathetic forces."
+  },
+  "ttank096": {
+   "text": "You may have defeated my tanks, General, but the Tigress will crush you like an insect."
+  },
+  "ttank097": {
+   "text": "Tanks are the key to any victory, as you well know."
+  },
+  "ttank098": {
+   "text": "I see you defeated my scouts, General. The next attack won't go so well for you, I think."
+  },
+  "ttank099": {
+   "text": "Here we come, General, I hope your defenses are up."
+  },
+  "ttank100": {
+   "text": "And these are just my Battlemasters, General… just wait until the Overlord join the battle."
+  },
+  "ttank101": {
+   "text": "I'd be careful, General, sometimes the Red Guard like to take over buildings while you're busy with my tanks."
+  },
+  "tlase001": {
+   "text": "I have you in my sights now, General."
+  },
+  "tlase002": {
+   "text": "Precision attack commencing."
+  },
+  "tlase003": {
+   "text": "Interesting choice of tactics, they didn't help my last opponent either."
+  },
+  "tlase004": {
+   "text": "I'm about to attack, I thought you could use the warning."
+  },
+  "tlase005": {
+   "text": "Maybe you should re-evaluate your strategies, they obviously don't work."
+  },
+  "tlase006": {
+   "text": "How do you like my new toys General?"
+  },
+  "tlase007": {
+   "text": "Prepare yourself General, you're about to be taught a lesson in war."
+  },
+  "tlase008": {
+   "text": "Easy come, easy go."
+  },
+  "tlase009": {
+   "text": "Maybe you're not cut out for this, try painting."
+  },
+  "tlase010": {
+   "text": "Beautiful aren't they General."
+  },
+  "tlase011": {
+   "text": "My lasers will cut through your defenses like a hot knife through butter."
+  },
+  "tlase012": {
+   "text": "Checkmate."
+  },
+  "tlase013": {
+   "text": "It's a whole new age of warfare, General, and it's coming to your doorstep."
+  },
+  "tlase014": {
+   "text": "Target is painted—all forces begin attack run."
+  },
+  "tlase015": {
+   "text": "Originally all my weapons also had laser targeting, but my enemies got confused."
+  },
+  "tlase016": {
+   "text": "Don't look directly at the laser—you could burn-out the back of your head."
+  },
+  "tlase017": {
+   "text": "Charging lasers… please wait, General."
+  },
+  "tlase018": {
+   "text": "Lasers must be calibrated precisely for maximum effect."
+  },
+  "tlase019": {
+   "text": "Dozers, build more Reactors—lasers take a lot of power."
+  },
+  "tlase020": {
+   "text": "Can you match fifty million mega-joules of lasing power, General?"
+  },
+  "tlase021": {
+   "text": "Looks like a big space battle, doesn't it."
+  },
+  "tlase022": {
+   "text": "My lasers are going to turn your armor to vapor."
+  },
+  "tlase023": {
+   "text": "General, you should really try to coordinate your attacks—this has been all to easy for me."
+  },
+  "tlase024": {
+   "text": "Don't get distracted by the pretty lights, General."
+  },
+  "tlase025": {
+   "text": "Would you like me to \"beam you up,\" General?"
+  },
+  "tlase026": {
+   "text": "Your weapons can't match my pinpoint accuracy, General. Why not just surrender?"
+  },
+  "tlase027": {
+   "text": "Why don't you build another Barracks, General? I'll enjoy destroying that one too."
+  },
+  "tlase028": {
+   "text": "If you can't protect your War Factory, how safe could your Command Center be?"
+  },
+  "tlase029": {
+   "text": "Your planes are not safe from my lasers, especially without your Air Field."
+  },
+  "tlase030": {
+   "text": "Your base defenses are worthless against me."
+  },
+  "tlase031": {
+   "text": "Ah, the Command Center—queen of this chessboard. This match is all but over now, General."
+  },
+  "tlase032": {
+   "text": "My lasers have destroyed so many of your buildings… how do you keep fighting?"
+  },
+  "tlase033": {
+   "text": "General, don't destroy my Tech Buildings, I need those."
+  },
+  "tlase034": {
+   "text": "Get away from my Barracks!"
+  },
+  "tlase035": {
+   "text": "My War Factory! Noooo!"
+  },
+  "tlase036": {
+   "text": "How dare you destroy my Air Field!"
+  },
+  "tlase037": {
+   "text": "They're destroying our defenses! All forces: defend the base!"
+  },
+  "tlase038": {
+   "text": "General, these losses are unacceptable. I'll repay you for destroying my buildings."
+  },
+  "tlase039": {
+   "text": "No! Quickly, Dozers rebuild the Command Center!"
+  },
+  "tlase040": {
+   "text": "General, if you bring down any more of my planes I'll use all my Super Weapons to destroy you!"
+  },
+  "tlase041": {
+   "text": "Leave my vehicles alone, General!"
+  },
+  "tlase042": {
+   "text": "You're hunting my men on purpose, aren't you, General."
+  },
+  "tlase043": {
+   "text": "Reap the rewards from that Oil Derrick while you can; we'll be there to take it soon."
+  },
+  "tlase044": {
+   "text": "That Artillery Platform is no match for my airborne lasers."
+  },
+  "tlase045": {
+   "text": "Did you know that that Oil Refinery will let you build vehicles faster and more efficiently? Oops, I probably shouldn't have told you that."
+  },
+  "tlase046": {
+   "text": "You've tripped our outer perimeter warning lasers, General. We know you're there now."
+  },
+  "tlase047": {
+   "text": "I see you approaching my base, General. I wouldn't advise coming any closer."
+  },
+  "tlase048": {
+   "text": "The enemy is in our base! All forces return and deploy lasers!"
+  },
+  "tlase049": {
+   "text": "Get away from my Reactors, General!"
+  },
+  "tlase050": {
+   "text": "General, those resources are for me—stay away from them."
+  },
+  "tlase051": {
+   "text": "Attacking from the flanks, eh? It will take more than tactical tricks to beat me."
+  },
+  "tlase052": {
+   "text": "Flanking attacks?! You are devious, General."
+  },
+  "tlase053": {
+   "text": "Yes, come straight through my front-door, General… if you dare."
+  },
+  "tlase054": {
+   "text": "Be careful, General—the back-door of my base isn't so undefended as it seems."
+  },
+  "tlase055": {
+   "text": "You are foolish to come here, General."
+  },
+  "tlase056": {
+   "text": "These resources are not enough to save your failed strategy, General."
+  },
+  "tlase057": {
+   "text": "No! Stay away! I need those reactors to power my lasers!"
+  },
+  "tlase058": {
+   "text": "Out of power?! How could you let your base run out of power?"
+  },
+  "tlase059": {
+   "text": "Running out of power is a fatal mistake, General."
+  },
+  "tlase060": {
+   "text": "You're out of resources, General. You'll never recover before we overrun you."
+  },
+  "tlase061": {
+   "text": "Out of resources?! This is unacceptable! Chinooks, gather faster!"
+  },
+  "tlase062": {
+   "text": "Sell that Scud Storm, General, or I'll destroy it for you."
+  },
+  "tlase063": {
+   "text": "That Nuke Silo won't stop me, General."
+  },
+  "tlase064": {
+   "text": "If you build a Particle Cannon and I destroy it with a Particle Beam… is that irony?"
+  },
+  "tlase065": {
+   "text": "That excessive amount of base defenses will only slow down my laser, General."
+  },
+  "tlase066": {
+   "text": "Your conventional tanks are no match for my laser based weapons platforms, General."
+  },
+  "tlase067": {
+   "text": "That's quite a lot of planes, General. Are you putting on an air show?"
+  },
+  "tlase068": {
+   "text": "Quite a few infantry you've trained there, General. I can't wait to see this crazy plan."
+  },
+  "tlase069": {
+   "text": "Your base is starting to look like a housing tract, General. Maybe I should play some connect-the-dots with the Particle Cannon to thin your numbers a bit."
+  },
+  "tlase070": {
+   "text": "I will shoot those scud missiles down, General. Then you will pay."
+  },
+  "tlase071": {
+   "text": "My lasers will bring that nuke down, General. The fallout will be on your hands."
+  },
+  "tlase072": {
+   "text": "Particle Cannon?! I wonder what would happen if we crossed the beams."
+  },
+  "tlase073": {
+   "text": "General, don't garrison that building; come out and play."
+  },
+  "tlase074": {
+   "text": "General, Colonel Burton is a bumbling fool."
+  },
+  "tlase075": {
+   "text": "Black Lotus is not invisible to my lasers, General."
+  },
+  "tlase076": {
+   "text": "I hope Jarmen Kell isn't using a laser scope on his rifle… it wouldn't work against me."
+  },
+  "tlase077": {
+   "text": "Building an Air Field only provides airborne targets for my lasers, General."
+  },
+  "tlase078": {
+   "text": "You're going to need a lot of tanks to get to me, General. Good luck."
+  },
+  "tlase079": {
+   "text": "Building a Barracks will only get your men hurt, General."
+  },
+  "tlase080": {
+   "text": "Selling off your structures eh? That the first mistake of a desperate general."
+  },
+  "tlase081": {
+   "text": "What?! You can't be beating me! Your lack of precision alone should ensure my victory."
+  },
+  "tlase082": {
+   "text": "I can't lose to you—you're a bumbling buffoon!"
+  },
+  "tlase083": {
+   "text": "How can you be winning? This isn't how it played out in the simulation."
+  },
+  "tlase084": {
+   "text": "I've calculated every variable, yet you're winning… how is this possible?"
+  },
+  "tlase085": {
+   "text": "No! This can't be the end! What trickery did you use to beat me?!"
+  },
+  "tlase086": {
+   "text": "My planning a preparation is leading me to a clear victory."
+  },
+  "tlase087": {
+   "text": "Precision will always defeat brute force, General."
+  },
+  "tlase088": {
+   "text": "This must be like a nightmare for you, General."
+  },
+  "tlase089": {
+   "text": "Have you decided how you are going to accept this defeat, General?"
+  },
+  "tlase090": {
+   "text": "You are defeated, General. But then that was never really in question, was it?"
+  },
+  "tlase091": {
+   "text": "Lasers charged—tracking targets now."
+  },
+  "tlase092": {
+   "text": "You're not in my class, General—try an easier opponent."
+  },
+  "tlase093": {
+   "text": "I calculate that you will lose this battle, General."
+  },
+  "tlase094": {
+   "text": "Lasers make superior weapons."
+  },
+  "tlase095": {
+   "text": "You defeated me, General, but I will scan your tactics and devise a superior strategy."
+  },
+  "tlase096": {
+   "text": "Your weaknesses became obvious when I scanned your tactics."
+  },
+  "tlase097": {
+   "text": "There you go, General—I've drawn the line in the sand."
+  },
+  "tlase098": {
+   "text": "Now I dare you to cross it. Come and get me, General."
+  },
+  "tstea001": {
+   "text": "Look at what I've found."
+  },
+  "tstea002": {
+   "text": "Here comes my next attack… try to be ready this time, General."
+  },
+  "tstea003": {
+   "text": "You can't kill what you can't see."
+  },
+  "tstea004": {
+   "text": "You didn't need those troops anyways."
+  },
+  "tstea005": {
+   "text": "Sleeping on the job again?"
+  },
+  "tstea006": {
+   "text": "Hanks for the new units. They'll prove useful in destroying you."
+  },
+  "tstea007": {
+   "text": "Watch this! Oh wait, you can't."
+  },
+  "tstea008": {
+   "text": "Did you bring your thermal goggles?"
+  },
+  "tstea009": {
+   "text": "I think it's time to acquire a new base."
+  },
+  "tstea010": {
+   "text": "It was never meant to be General. Good bye!"
+  },
+  "tstea011": {
+   "text": "Closing your eyes will not make the pain of defeat any easier."
+  },
+  "tstea012": {
+   "text": "My stealth assassins will make short work of your forces, General."
+  },
+  "tstea013": {
+   "text": "We will strike like the snake—quick and invisible."
+  },
+  "tstea014": {
+   "text": "You will not stand against this attack, General."
+  },
+  "tstea015": {
+   "text": "Handsome Generals always win battles."
+  },
+  "tstea016": {
+   "text": "You'll never see me until it is too late , General."
+  },
+  "tstea017": {
+   "text": "General, perhaps you could introduce me to Black Lotus. I'm a great admirer of her… uh, work."
+  },
+  "tstea018": {
+   "text": "When it is quiet you should fear me the most."
+  },
+  "tstea019": {
+   "text": "I can't wait for your next attack, General. Can we expect it today?"
+  },
+  "tstea020": {
+   "text": "Don't let your senses grow dull, General—you can expect my attack any moment now."
+  },
+  "tstea021": {
+   "text": "You can't defeat me, General."
+  },
+  "tstea022": {
+   "text": "I will attack when you least expect it, General."
+  },
+  "tstea023": {
+   "text": "My men are all over the battlefield, General...hidden from view… ready to strike."
+  },
+  "tstea024": {
+   "text": "Stealth is my ally… and your enemy."
+  },
+  "tstea025": {
+   "text": "You've lost your Tech Building, General. What shall you lose next?"
+  },
+  "tstea026": {
+   "text": "You could not stop me from destroying you Barracks, General. What do you value if not your men?"
+  },
+  "tstea027": {
+   "text": "Destroying you War Factory was child's-play. Your Command Center can't be far behind."
+  },
+  "tstea028": {
+   "text": "Your planes have lost their Air Field, and you have lost your advantage, General."
+  },
+  "tstea029": {
+   "text": "There is a hole in your defenses now, General. Who can say how many of my men are in your base now."
+  },
+  "tstea030": {
+   "text": "Your Command Center is gone, General. My victory is all but assured."
+  },
+  "tstea031": {
+   "text": "I don't relish destroying your buildings, General, but you leave me no choice."
+  },
+  "tstea032": {
+   "text": "You are targeting my Tech Buildings because you have no hope of reaching my base."
+  },
+  "tstea033": {
+   "text": "You have destroyed my Barracks, but we will rebuild and those men will be avenged."
+  },
+  "tstea034": {
+   "text": "My Arms Dealer will not be pleased that you destroyed his depot, General."
+  },
+  "tstea035": {
+   "text": "You have destroyed that base defense, General, but that just may have allowed my men time to out-flank you."
+  },
+  "tstea036": {
+   "text": "You've destroyed many of my buildings, but with even one factory left I am a dangerous opponent, General."
+  },
+  "tstea037": {
+   "text": "Nicely played, General; you've destroyed my Command Center. Now I will be forced to fight dirty."
+  },
+  "tstea038": {
+   "text": "You're quite adept at discovering my camouflaged vehicles, General. I'll consider a new tactic."
+  },
+  "tstea039": {
+   "text": "Your brutish tactics are costing me men, General. I'll reconsider my tactics now that I know you have none."
+  },
+  "tstea040": {
+   "text": "Now that I've captured this Oil Derrick, my forces will grow even faster."
+  },
+  "tstea041": {
+   "text": "Artillery Platforms are so brutish, but I can't let you have it, can I?"
+  },
+  "tstea042": {
+   "text": "This Oil Refinery is now mine, General."
+  },
+  "tstea043": {
+   "text": "General, you are coming dangerously close to my base."
+  },
+  "tstea044": {
+   "text": "I see forces approaching my base, General. You don't mean to invade do you?"
+  },
+  "tstea045": {
+   "text": "You are testing my patience, General. Remove you forces from my base."
+  },
+  "tstea046": {
+   "text": "If you do not remove your forces from my base, I'll remove them permanently."
+  },
+  "tstea047": {
+   "text": "So you're trying to enter my base from the flank. We'll put a stop to that."
+  },
+  "tstea048": {
+   "text": "A back-door attack? I didn't realize you were so devious, General."
+  },
+  "tstea049": {
+   "text": "A frontal assault? That will prove a fatal mistake, General."
+  },
+  "tstea050": {
+   "text": "Those are my resources, General—go find your own."
+  },
+  "tstea051": {
+   "text": "Why do you insist on approaching my base that way, General?"
+  },
+  "tstea052": {
+   "text": "That route is not as unguarded as it seems, General."
+  },
+  "tstea053": {
+   "text": "The only thing you will find here is your own destruction, General."
+  },
+  "tstea054": {
+   "text": "What is your fascination with this area, General?"
+  },
+  "tstea055": {
+   "text": "We are nearing your base, General. There may be cross-hairs on your head right now."
+  },
+  "tstea056": {
+   "text": "Your outer defenses are weak, General. Let's hope you base is better protected."
+  },
+  "tstea057": {
+   "text": "We have entered you base, General. Ignore us at your own peril."
+  },
+  "tstea058": {
+   "text": "Your defenses are broken, General. How will you repel us now?"
+  },
+  "tstea059": {
+   "text": "You really should be defending these resources, General, or this battle will be very short."
+  },
+  "tstea060": {
+   "text": "I've found your Tech Buildings, General. What should I do with them?"
+  },
+  "tstea061": {
+   "text": "I've found the back-door to your base, General."
+  },
+  "tstea062": {
+   "text": "Can you defend against my flanking attack, General? Let's find out."
+  },
+  "tstea063": {
+   "text": "Only a careless general would allow the power to fail."
+  },
+  "tstea064": {
+   "text": "Your power is down, General. You did not plan your infrastructure properly. Let's hope it isn't a fatal mistake."
+  },
+  "tstea065": {
+   "text": "General, you can't fight without resources. What will you do now?"
+  },
+  "tstea066": {
+   "text": "You have robbed me of my resources, General. Now I will return the favor."
+  },
+  "tstea067": {
+   "text": "So, you have built a Scud Storm. We will have to deal with this new threat."
+  },
+  "tstea068": {
+   "text": "Nuclear weapons have no place in this battle, General. Why do you insist on building them?"
+  },
+  "tstea069": {
+   "text": "You would strike at me from space with your cowardly Particle Cannon? I am disappointed, General."
+  },
+  "tstea070": {
+   "text": "So many base defenses, General. What are you afraid of?"
+  },
+  "tstea071": {
+   "text": "You're building tanks, are you. Well, a few more sniper should take care of that."
+  },
+  "tstea072": {
+   "text": "More planes? Why so many, General? Afraid to come down and face me?"
+  },
+  "tstea073": {
+   "text": "Let me give you some advice, General. That large group of infantry is no match for my snipers."
+  },
+  "tstea074": {
+   "text": "Your base has grown so large, General. Do you think you can defend all your buildings from capture?"
+  },
+  "tstea075": {
+   "text": "You've launched! You'll regret using that Scud Storm, General."
+  },
+  "tstea076": {
+   "text": "Nuclear missiles! I thought you were bluffing, General."
+  },
+  "tstea077": {
+   "text": "Yes, look at the cowardly particle beam. Enjoy this, General—my answer will be swift and brutal."
+  },
+  "tstea078": {
+   "text": "By all means, General, garrison that building… my snipers can possibly hit them in there."
+  },
+  "tstea079": {
+   "text": "Colonel Burton, General? Perhaps you should make him the general; you'll only lead him to an early grave."
+  },
+  "tstea080": {
+   "text": "Ah… the beautiful Black Lotus. Perhaps after you're defeated, General, she'll agree to join me."
+  },
+  "tstea081": {
+   "text": "Jarmen Kell?! All snipers beware: Jarmen Kell has entered the field."
+  },
+  "tstea082": {
+   "text": "Wise choice, building an Air Field, but planes alone will not be enough to defeat me, General."
+  },
+  "tstea083": {
+   "text": "My spies tell me you've finally built your War Factory, General. Are you ready to fight now?"
+  },
+  "tstea084": {
+   "text": "Train all the men you wish from that Barracks, General; they are no match for my snipers."
+  },
+  "tstea085": {
+   "text": "You've sold-off one of your buildings. Such tactics lead to defeat, General."
+  },
+  "tstea086": {
+   "text": "How are you defeating my forces?! It's not possible!"
+  },
+  "tstea087": {
+   "text": "You may have the upper-hand now, but your desperate tactics will not endure, General."
+  },
+  "tstea088": {
+   "text": "My forces will rise up against your oppression and we will defeat you, General."
+  },
+  "tstea089": {
+   "text": "Enjoy your advantage for now, General… you'll make a mistake soon and I'll turn the tide of this battle."
+  },
+  "tstea090": {
+   "text": "So it ends… you've defeated me, General, but someday I'll have my revenge. Watch your back, General."
+  },
+  "tstea091": {
+   "text": "Your forces are weakening, General. Accept defeat and I'll go easy on you."
+  },
+  "tstea092": {
+   "text": "Your attacks are ineffective against me, General. Soon we'll sweep in and destroy you."
+  },
+  "tstea093": {
+   "text": "I'm enjoying this little game, General, but your pathetic attacks are beginning to bore me."
+  },
+  "tstea094": {
+   "text": "I thought you would provide more of a challenge, General. I guess I overestimated you."
+  },
+  "tstea095": {
+   "text": "You have fallen to Kassad, like all have before you."
+  },
+  "tstea096": {
+   "text": "We will strike like the snake—unseen and deadly."
+  },
+  "tstea097": {
+   "text": "Now you see me—now you're dead."
+  },
+  "tstea098": {
+   "text": "I am Kassad."
+  },
+  "tstea099": {
+   "text": "This will not go well for you, General."
+  },
+  "tstea100": {
+   "text": "My men will not accept this defeat from their leader, General. You have signed my death warrant with your superior tactics…"
+  },
+  "tstea101": {
+   "text": "Accept your bitter defeat and remove yourself from my sight, General."
+  },
+  "tstea102": {
+   "text": "And another who stood against me falls…"
+  },
+  "tstea103": {
+   "text": "And so it will be for you, General—no warning, no mercy…"
+  },
+  "tstea104": {
+   "text": "You still have time to flee with your life, General. <evil laughter trailing off to silence>."
+  },
+  "tinfa001": {
+   "text": "So, this is where you're hiding, General."
+  },
+  "tinfa002": {
+   "text": "<sarcastic>Feeling overwhelmed General?"
+  },
+  "tinfa003": {
+   "text": "<angry voice> 1 billion more where that came from."
+  },
+  "tinfa004": {
+   "text": "Like a swarm of locusts they descend from the sky to devour all those who stand against China."
+  },
+  "tinfa005": {
+   "text": "Ever been hacked General?"
+  },
+  "tinfa006": {
+   "text": "<shouting>March!"
+  },
+  "tinfa007": {
+   "text": "They make good shields too."
+  },
+  "tinfa008": {
+   "text": "Here's a tip General, Surrender!"
+  },
+  "tinfa009": {
+   "text": "Don't worry General, we don't take prisoners."
+  },
+  "tinfa010": {
+   "text": "Unleash Horde!"
+  },
+  "tinfa011": {
+   "text": "It's ok General, we've brought our own flag for your base."
+  },
+  "tinfa012": {
+   "text": "Soon all your men will see are boots marching over them."
+  },
+  "tinfa013": {
+   "text": "Charge!"
+  },
+  "tinfa014": {
+   "text": "Death to all who oppose us!"
+  },
+  "tinfa015": {
+   "text": "Do you know how hard it is to feed a horde, General?"
+  },
+  "tinfa016": {
+   "text": "I have enough men to hold a parade. Can we have it in your base?"
+  },
+  "tinfa017": {
+   "text": "Are you still here, General?"
+  },
+  "tinfa018": {
+   "text": "Are you just going to sit there and wait to be overrun?"
+  },
+  "tinfa019": {
+   "text": "Are your resources getting low, General?"
+  },
+  "tinfa020": {
+   "text": "How long does it take for you to build your little tank force?"
+  },
+  "tinfa021": {
+   "text": "<sarcastic> What tactic will you amaze me with now, General?"
+  },
+  "tinfa022": {
+   "text": "This can't be the best you can do, General."
+  },
+  "tinfa023": {
+   "text": "So far I'm not impressed, General."
+  },
+  "tinfa024": {
+   "text": "You were not prepared for this challenge, were you, General?"
+  },
+  "tinfa025": {
+   "text": "I have enough men to crush you without firing a shot."
+  },
+  "tinfa026": {
+   "text": "We are coming for you, General."
+  },
+  "tinfa027": {
+   "text": "Aww… we've knocked over your little Tech Building. Boo-hoo."
+  },
+  "tinfa028": {
+   "text": "Now your Barracks is gone. How will you fight without men?"
+  },
+  "tinfa029": {
+   "text": "Without a War Factory you'll have to fight me man-to-man, General."
+  },
+  "tinfa030": {
+   "text": "No more planes for you. Get on the ground and fight like a man."
+  },
+  "tinfa031": {
+   "text": "My men are marching right through you base defenses, General."
+  },
+  "tinfa032": {
+   "text": "There is only empty ground where your Command Center once stood, General."
+  },
+  "tinfa033": {
+   "text": "I have lost many men, General, but the cost to your buildings has been worth it."
+  },
+  "tinfa034": {
+   "text": "Leave my Tech Buildings alone, General!"
+  },
+  "tinfa035": {
+   "text": "NO! Not my Barracks! We will build another, General… then you will pay."
+  },
+  "tinfa036": {
+   "text": "My War Factory is not essential to my victory, but do not destroy another."
+  },
+  "tinfa037": {
+   "text": "You have destroyed my Air Field! This is getting annoying, General."
+  },
+  "tinfa038": {
+   "text": "Destroy all the base defenses you want—they're only there to slow you down anyway."
+  },
+  "tinfa039": {
+   "text": "You have cost me many buildings, General. My men are coming to collect repayment."
+  },
+  "tinfa040": {
+   "text": "Nooo! They destroyed my Command Center! Go get them! Keep them away from me!"
+  },
+  "tinfa041": {
+   "text": "Swat all the planes you like, General—we'll make more."
+  },
+  "tinfa042": {
+   "text": "My vehicles are not for your target practice, General."
+  },
+  "tinfa043": {
+   "text": "There are many more in my army ready to sacrifice for China, General. You won't stop us."
+  },
+  "tinfa044": {
+   "text": "I see you've captured my Oil Derrick, General. We are coming to take back China's oil now."
+  },
+  "tinfa045": {
+   "text": "That old Artillery Platform is destroyed, General; you'll never get it to work."
+  },
+  "tinfa046": {
+   "text": "Do you think that Oil Refinery is just there for anyone to use? Return the refinery to me now."
+  },
+  "tinfa047": {
+   "text": "Get any closer to my base and I'll set the horde out on you."
+  },
+  "tinfa048": {
+   "text": "I warn you, General, get away from my base. Do you know what a hundred men can do to a tank?"
+  },
+  "tinfa049": {
+   "text": "They're in our base! Kill them! Get them out of here!"
+  },
+  "tinfa050": {
+   "text": "They're getting too close! Protect me!"
+  },
+  "tinfa051": {
+   "text": "General, get away from my resources—my men need those."
+  },
+  "tinfa052": {
+   "text": "General, do not try to flank my base."
+  },
+  "tinfa053": {
+   "text": "A back-door attack will not help you, General."
+  },
+  "tinfa054": {
+   "text": "Attacking the front of my base is foolish, General."
+  },
+  "tinfa055": {
+   "text": "Those are my Tech Buildings, General. Stay away."
+  },
+  "tinfa056": {
+   "text": "Get out of my buildings, General!"
+  },
+  "tinfa057": {
+   "text": "Crossing that bridge is a mistake, General."
+  },
+  "tinfa058": {
+   "text": "You've run out of power, General—your defenses are down and my men will invade soon."
+  },
+  "tinfa059": {
+   "text": "Without power you'll never stop my horde, General."
+  },
+  "tinfa060": {
+   "text": "You've wasted all your resources fighting my men… but I still have more men."
+  },
+  "tinfa061": {
+   "text": "We are out of resources! How did this happen?"
+  },
+  "tinfa062": {
+   "text": "Build your Scud Storm—it will only hit a few of my men… the rest will destroy you."
+  },
+  "tinfa063": {
+   "text": "I thought nuclear missile were not allowed! This is hardly fair, General."
+  },
+  "tinfa064": {
+   "text": "That Particle Cannon is useless against my horde!"
+  },
+  "tinfa065": {
+   "text": "Yes, you should build more base defenses—at least then you can stop the first wave of the charging horde."
+  },
+  "tinfa066": {
+   "text": "Coward! You know that your tanks cannot crush my men, don't you?"
+  },
+  "tinfa067": {
+   "text": "So many planes… no matter, my horde and bring down your planes too."
+  },
+  "tinfa068": {
+   "text": "You're mobilizing a horde of your own?! You will need many more men to match my strength, General."
+  },
+  "tinfa069": {
+   "text": "You base has grown too large, General. It is time for my men to drop in and capture a few for China."
+  },
+  "tinfa070": {
+   "text": "Scud Storm! Scatter!"
+  },
+  "tinfa071": {
+   "text": "Nuclear missile approaching! Flee! Get me out of here!"
+  },
+  "tinfa072": {
+   "text": "Ooh, look at the pretty light show. What do you hope to accomplish with that petty weapon, General?"
+  },
+  "tinfa073": {
+   "text": "Get out of that building, General. We have ways of bringing you out by force if necessary."
+  },
+  "tinfa074": {
+   "text": "You've brought Colonel Burton to our little war, General. Even he will fall when faced with the horde."
+  },
+  "tinfa075": {
+   "text": "Black Lotus? How will she help you survive my horde, General?"
+  },
+  "tinfa076": {
+   "text": "All forces beware: Jarmen Kell is hiding in the field."
+  },
+  "tinfa077": {
+   "text": "I see that Air Field, General. Run to the air! Fear my horde!"
+  },
+  "tinfa078": {
+   "text": "My men will tear your tanks apart as fast as you can make them, General."
+  },
+  "tinfa079": {
+   "text": "My men are trained in groups of three… how fast can you train your men?"
+  },
+  "tinfa080": {
+   "text": "Selling your buildings? Foolish! What will you buy with the money to stop my horde?"
+  },
+  "tinfa081": {
+   "text": "I have so many forces, how can you be winning this battle?"
+  },
+  "tinfa082": {
+   "text": "I have underestimated your tactics, General."
+  },
+  "tinfa083": {
+   "text": "You've caught me off guard, General, but now I am ready for you."
+  },
+  "tinfa084": {
+   "text": "You will not defeat my horde, General! Your current advantage will soon be lost."
+  },
+  "tinfa085": {
+   "text": "I do not accept this defeat, General. My men will cover my escape and we will fight another day."
+  },
+  "tinfa086": {
+   "text": "My men outnumber you now, General. I would be wise to surrender."
+  },
+  "tinfa087": {
+   "text": "This looks like the end for you, General."
+  },
+  "tinfa088": {
+   "text": "If you do not retreat now I will unleash the horde to scrape you from our land."
+  },
+  "tinfa089": {
+   "text": "Do you feel the end drawing near, General?"
+  },
+  "tinfa090": {
+   "text": "Haha! I have defeated you. Now you must choose to join my horde or die."
+  },
+  "tinfa091": {
+   "text": "It is time to unleash the horde!"
+  },
+  "tinfa092": {
+   "text": "Face me and fall like the rest."
+  },
+  "tinfa093": {
+   "text": "My men will crush you."
+  },
+  "tinfa094": {
+   "text": "We will tear through you like locusts."
+  },
+  "tinfa095": {
+   "text": "Men? Where are my men? You wouldn't consider letting me go would you? Please don't hurt me."
+  },
+  "tinfa096": {
+   "text": "We have nice uniforms in the horde… it won't be so bad… you might even like it. But I doubt it."
+  },
+  "tinfa097": {
+   "text": "Are you ready to face my horde, General?"
+  },
+  "tinfa098": {
+   "text": "And think, this is just the first wave."
+  },
+  "tdemo001": {
+   "text": "I have some surprises for you, General. Why don't you come out and play?"
+  },
+  "tdemo002": {
+   "text": "Now that the field is covered with explosives, I suppose we'll attack."
+  },
+  "tdemo003": {
+   "text": "General, I have a delivery for you… sign for it, won't you?"
+  },
+  "tdemo004": {
+   "text": "Careful, who knows when Jarmen Kell will sneak into your base."
+  },
+  "tdemo005": {
+   "text": "Did your building just blow up? Hmm… I wonder how that happened?"
+  },
+  "tdemo006": {
+   "text": "All of my forces are packed with explosives, General. I wouldn't shoot at them if I were you."
+  },
+  "tdemo007": {
+   "text": "My Terrorists have learned to disguise themselves as… oops, have I said too much?"
+  },
+  "tdemo008": {
+   "text": "You might notice that my explosives pack a bit more punch… I hope you appreciate our attention to quality."
+  },
+  "tdemo009": {
+   "text": "Look how quickly the Scud Launcher destroys a building now… just wait, it's amazing."
+  },
+  "tdemo010": {
+   "text": "First, all is silence… then \"boom!\"… ahh… don't you just love it, General?"
+  },
+  "tdemo011": {
+   "text": "I rarely attack, you should feel honored."
+  },
+  "tdemo012": {
+   "text": "Here comes another attack, General."
+  },
+  "tdemo013": {
+   "text": "My troops are coming to assault your base… make them feel welcome."
+  },
+  "tdemo014": {
+   "text": "Please ignore my workers, General; they're just burying some… umm… garbage for me."
+  },
+  "tdemo015": {
+   "text": "Oh, General, you must see this… it's the bomb. <childish laugh>."
+  },
+  "tdemo016": {
+   "text": "We're going out for more explosives, General. Be right back."
+  },
+  "tdemo017": {
+   "text": "It's quiet out there, General. You know what quiet means, right? BOOM!!!"
+  },
+  "tdemo018": {
+   "text": "I am the master of explosives, General. You have no defense against me."
+  },
+  "tdemo019": {
+   "text": "Your base has been targeted for demolition."
+  },
+  "tdemo020": {
+   "text": "Do you fear my next attack, General? You should."
+  },
+  "tdemo021": {
+   "text": "As we speak my agents are sneaking into your base and planting explosives."
+  },
+  "tdemo022": {
+   "text": "Your building could be wired to explode right now. You'll never know until it's too late."
+  },
+  "tdemo023": {
+   "text": "There are few units that can detect my demolitions… do you know which ones they are?"
+  },
+  "tdemo024": {
+   "text": "Demo Traps are difficult to construct, General. To appreciate their beauty you have to see one up close."
+  },
+  "tdemo025": {
+   "text": "How are you enjoying my tricks and traps so far?"
+  },
+  "tdemo026": {
+   "text": "Aww… your Tech Building went boom."
+  },
+  "tdemo027": {
+   "text": "We've destroyed your Barracks… I hope no one was in there."
+  },
+  "tdemo028": {
+   "text": "Your War Factory has fallen, General. Build another one so we can knock it down again."
+  },
+  "tdemo029": {
+   "text": "Air Fields are so fragile—it's hardly even fun to destroy them."
+  },
+  "tdemo030": {
+   "text": "Your base defenses cannot take my explosives, General."
+  },
+  "tdemo031": {
+   "text": "Ah, there's nothing quite like destroying a Command Center."
+  },
+  "tdemo032": {
+   "text": "We've destroyed so many of your buildings, General… I appreciate you building more for our ammusement."
+  },
+  "tdemo033": {
+   "text": "You've destroyed our Oil Derrick. Now you're getting into the spirit of things."
+  },
+  "tdemo034": {
+   "text": "My Barracks! Many of my demolitions were in there, General. I'll make you pay for this."
+  },
+  "tdemo035": {
+   "text": "Not my War Factory! General, this annoy habit you've developed cannot continue."
+  },
+  "tdemo036": {
+   "text": "Not to worry, my base defenses are only an early-warning signal. Now you must walk through my true defenses."
+  },
+  "tdemo037": {
+   "text": "Too many! You've destroy too many of my structures, General. Now the fighting gets dirty."
+  },
+  "tdemo038": {
+   "text": "We will rebuild that Command Center, General, and you will play for this transgression."
+  },
+  "tdemo039": {
+   "text": "General, how do you expect me to defeat you if you keep destroying my vehicles?"
+  },
+  "tdemo040": {
+   "text": "You're cutting my men down before they can place their demolitions… that doesn't seem right, does it, General?"
+  },
+  "tdemo041": {
+   "text": "Ah yes, capture that Oil Derrick, General. Then we'll have more to destroy."
+  },
+  "tdemo042": {
+   "text": "General, why do you want that Artillery Platform?"
+  },
+  "tdemo043": {
+   "text": "Good, General, capture the Oil Refinery… they blow-up so dramatically."
+  },
+  "tdemo044": {
+   "text": "Be careful, General—your men have just enter the danger zone around my base. Even I don't remember where all the traps are set out there."
+  },
+  "tdemo045": {
+   "text": "General, your men are coming dangerously close to my base. I'd turn back if I were you."
+  },
+  "tdemo046": {
+   "text": "Get out of my base, General. This whole area is wired with explosives, and I'm not afraid to use them."
+  },
+  "tdemo047": {
+   "text": "You fool! Do you know how many explosives are surrounding your men right now?"
+  },
+  "tdemo048": {
+   "text": "Attacking from the flank, General? There might be few defenses there, but what about traps?"
+  },
+  "tdemo049": {
+   "text": "The back of my base is particularly nasty, General. I wouldn't recommend an assault from there."
+  },
+  "tdemo050": {
+   "text": "A frontal assault?! You are more of a fool than I thought, General."
+  },
+  "tdemo051": {
+   "text": "There is nothing in this valley for you except death."
+  },
+  "tdemo052": {
+   "text": "Careful, General; this looks like a good place for an ambush… oops, too late."
+  },
+  "tdemo053": {
+   "text": "You think I didn't prepare for you coming here, General? Fool."
+  },
+  "tdemo054": {
+   "text": "Those are my resources, General. Go find your own."
+  },
+  "tdemo055": {
+   "text": "General, you've entered my demolitions storage facility. One false move and we all die."
+  },
+  "tdemo056": {
+   "text": "Ah, I see we hit one of your power lines. I hope your power isn't out for too long."
+  },
+  "tdemo057": {
+   "text": "Your dependency on electricity will be you undoing, General."
+  },
+  "tdemo058": {
+   "text": "Your resources are exhausted, General. My forces are circling for the kill."
+  },
+  "tdemo059": {
+   "text": "My resources are low, General. Mind if we come take some of yours?"
+  },
+  "tdemo060": {
+   "text": "A Scud Storm… I see… Well, perhaps it is time to build one of my own."
+  },
+  "tdemo061": {
+   "text": "I wonder how many explosives it will take to destroy that Nuclear Silo?"
+  },
+  "tdemo062": {
+   "text": "Now why do you want to build a Particle Cannon? We were just beginning to have fun, General."
+  },
+  "tdemo063": {
+   "text": "So many base defenses, General. How do you expect my bombers to enter your base now?"
+  },
+  "tdemo064": {
+   "text": "Tanks… so many tanks. I'll enjoy watching your tanks hit my traps, General."
+  },
+  "tdemo065": {
+   "text": "Stop building planes, General… you'll miss the genius of my traps."
+  },
+  "tdemo066": {
+   "text": "With that many infantry you're sure to set-off my Demo Traps. I'd tell them to spread out when crossing the field, General… or not."
+  },
+  "tdemo067": {
+   "text": "So many buildings… Your base is a perfect target for my explosives, General. Thank you."
+  },
+  "tdemo068": {
+   "text": "Foolish move, General. Your Scud Storm won't stop me."
+  },
+  "tdemo069": {
+   "text": "Nuclear missile! You will pay for this, General."
+  },
+  "tdemo070": {
+   "text": "No! That particle beam will set off my explosives!"
+  },
+  "tdemo071": {
+   "text": "Yes, garrison that building, General—it probably doesn't have explosives attached to it."
+  },
+  "tdemo072": {
+   "text": "Hello, Colonel Burton. Try not to step on any traps."
+  },
+  "tdemo073": {
+   "text": "Black Lotus… just because you can detect my traps do not think I am now vulnerable."
+  },
+  "tdemo074": {
+   "text": "Why would you send Jarmen Kell against me, General?"
+  },
+  "tdemo075": {
+   "text": "Do not build any more Air Fields, General… I don't like them."
+  },
+  "tdemo076": {
+   "text": "The War Factory builds vehicles… vehicles that will set-off my Demo Traps."
+  },
+  "tdemo077": {
+   "text": "Do you think it is wise to build a Barracks, General?"
+  },
+  "tdemo078": {
+   "text": "Please, General, don't sell-off what I could destroy for you."
+  },
+  "tdemo079": {
+   "text": "General, you're not playing fair. Now go step on some traps."
+  },
+  "tdemo080": {
+   "text": "You're exceptionally lucky, General, but you can't avoid my Demo Traps forever."
+  },
+  "tdemo081": {
+   "text": "No one has beaten my traps, General, and you won't be the first… you'll see."
+  },
+  "tdemo082": {
+   "text": "Do you think you're beating me, General? This could change in an instant—I don't fight fair."
+  },
+  "tdemo083": {
+   "text": "You may have defeated me, General, but Deathstrike will avenge me."
+  },
+  "tdemo084": {
+   "text": "Ha ha! Your troops are falling to my traps, General. Soon they'll all be gone."
+  },
+  "tdemo085": {
+   "text": "You're losing, General. My tactics elude you."
+  },
+  "tdemo086": {
+   "text": "You'll never defeat me, General. You should leave before you get hurt."
+  },
+  "tdemo087": {
+   "text": "I have so many explosives left… more explosives than you have forces I'm afraid."
+  },
+  "tdemo088": {
+   "text": "You lose, General. Too bad."
+  },
+  "tdemo089": {
+   "text": "I have just the thing. Let's go make war."
+  },
+  "tdemo090": {
+   "text": "Demolitions expert: How can I help you?"
+  },
+  "tdemo091": {
+   "text": "I wonder if I could wire that button to explode?"
+  },
+  "tdemo092": {
+   "text": "Please, General—enter my battlefield… but watch where to step."
+  },
+  "tdemo093": {
+   "text": "You were lucky this time, General. You could never beat me again."
+  },
+  "tdemo094": {
+   "text": "You were not prepared for this kind of war. Try again, if you dare."
+  },
+  "tdemo095": {
+   "text": "Here we see the battlefield—open… untouched by battle… a blank slate for our little..."
+  },
+  "tdemo096": {
+   "text": "Now where did those Demo Traps come from?"
+  },
+  "tdemo097": {
+   "text": "Perhaps I have a few cards hidden up my sleeve, but did you except any less from me, General?"
+  },
+  "tchib001": {
+   "text": "So, I see you have decided to stay and stand against me. You will regret that decision, General. Prepare to meet your end!"
+  },
+  "tchib002": {
+   "text": "The tiger stands poised to strike, General."
+  },
+  "tchib003": {
+   "text": "For China! Charge!"
+  },
+  "tchib004": {
+   "text": "My forces are ready to engage your defenses, General."
+  },
+  "tchib005": {
+   "text": "Feel the stomping feet of my iron dragon!"
+  },
+  "tchib006": {
+   "text": "Your defenses are worthless against my forces."
+  },
+  "tchib007": {
+   "text": "Now we meet in the field of honor, General."
+  },
+  "tchib008": {
+   "text": "This we do for the good of China."
+  },
+  "tchib009": {
+   "text": "It is time to test your steel, General."
+  },
+  "tchib010": {
+   "text": "You have attacked me for the last time, General. This wave will break your defenses and crush your pitiful army to dust!"
+  },
+  "tchib011": {
+   "text": "The might of China falls upon you."
+  },
+  "tchib012": {
+   "text": "Your inferior forces will provide no challenge for my warriors."
+  },
+  "tchib013": {
+   "text": "You began this fight, General. No I will finish it."
+  },
+  "tchib014": {
+   "text": "Attack the fool! Take no prisoners!"
+  },
+  "tchib015": {
+   "text": "Two warriors meet on the battlefield. Who is to say who will win? I do, that's who. Me. You will fall, General."
+  },
+  "tchib016": {
+   "text": "A fight that cannot be won is not worth fighting. So why are you here, General?"
+  },
+  "tchib017": {
+   "text": "Rage will only get you so far, General. Now, rage and a column of tanks...that will get you somewhere."
+  },
+  "tchib018": {
+   "text": "You find yourself at the end of your rope, General. And only now have you discovered that the end of that rope is on fire."
+  },
+  "tchib019": {
+   "text": "The dance of battle is strange and brief… and this battle with you has been strangely brief."
+  },
+  "tchib020": {
+   "text": "I see you haven't thought your strategy through. Pity."
+  },
+  "tchib021": {
+   "text": "That is a losing strategy, General."
+  },
+  "tchib022": {
+   "text": "You are not acting for the good of you people, General."
+  },
+  "tchib023": {
+   "text": "I will give you a moments pause to consider your next move."
+  },
+  "tchib024": {
+   "text": "A wise man knows when to retreat. Obviously you are not such a man."
+  },
+  "tchib025": {
+   "text": "In the end, all fall before me."
+  },
+  "tchib026": {
+   "text": "You cannot stand against my might."
+  },
+  "tchib027": {
+   "text": "China cannot be defeated by one man."
+  },
+  "tchib028": {
+   "text": "We shall mediate and consider our next move."
+  },
+  "tchib029": {
+   "text": "Do not commit to a tactic you cannot support."
+  },
+  "tchib030": {
+   "text": "Suicide is not a tactic, General."
+  },
+  "tchib031": {
+   "text": "We sweep away your buildings like bamboo before a hurricane."
+  },
+  "tchib032": {
+   "text": "Your men ran from the Barracks as we knocked it to the ground."
+  },
+  "tchib033": {
+   "text": "A factory cannot produce war, General—and now your War Factory produces nothing."
+  },
+  "tchib034": {
+   "text": "Your Air Field has been grounded, General."
+  },
+  "tchib035": {
+   "text": "Your base defenses fall before us like blades of grass."
+  },
+  "tchib036": {
+   "text": "We've destroyed your Command Center, so where are you hiding now, General?"
+  },
+  "tchib037": {
+   "text": "So many of your buildings have fallen that I would have expected you to surrender by now."
+  },
+  "tchib038": {
+   "text": "Don't think you can destroy my Barracks without feeling my wraith, General."
+  },
+  "tchib039": {
+   "text": "I'll have to rebuild that War Factory now. You would be wise to exploit my momentary weakness… it won't last."
+  },
+  "tchib040": {
+   "text": "Dozers: Rebuild the Air Field before our MiGs return!"
+  },
+  "tchib041": {
+   "text": "Our defenses are cracking! Repel the invaders!"
+  },
+  "tchib042": {
+   "text": "That is quite enough destruction, General. Now it is my turn."
+  },
+  "tchib043": {
+   "text": "You can claim my Command Center, but this battle isn't over, General."
+  },
+  "tchib044": {
+   "text": "We will avenge all those MiGs you've destroyed, General."
+  },
+  "tchib045": {
+   "text": "The price of this war is too high, General. Now it is time for you to pay."
+  },
+  "tchib046": {
+   "text": "China's infantry is plentiful, but too many have been sacrificed. Now I will return your cruelty ten-fold."
+  },
+  "tchib047": {
+   "text": "Capture all the oil you wish—you will not have time to reap the rewards."
+  },
+  "tchib048": {
+   "text": "That Artillery Platform can easily be avoided, General."
+  },
+  "tchib049": {
+   "text": "Seeking to increase your efficiency with that Oil Refinery, General? A solid strategy would have served you better."
+  },
+  "tchib050": {
+   "text": "Something stirs at the edge of my base."
+  },
+  "tchib051": {
+   "text": "I see you approaching my base, General."
+  },
+  "tchib052": {
+   "text": "You will not live to regret entering my base, General."
+  },
+  "tchib053": {
+   "text": "You forces may enter my base, but they will never leave again."
+  },
+  "tchib054": {
+   "text": "Those resources are under my protection, General."
+  },
+  "tchib055": {
+   "text": "Why do you insist on attacking from the flanks?"
+  },
+  "tchib056": {
+   "text": "Interesting attack, General, but it will not succeed against me."
+  },
+  "tchib057": {
+   "text": "A brave attack, General, but bravery alone will not defeat me."
+  },
+  "tchib058": {
+   "text": "That is a fools tactic, General."
+  },
+  "tchib059": {
+   "text": "Leave this place before you anger me."
+  },
+  "tchib060": {
+   "text": "I can see what you are doing, General. I will not allow it."
+  },
+  "tchib061": {
+   "text": "Run away from here, General, before I unleash the horde on you."
+  },
+  "tchib062": {
+   "text": "We are approaching your base, General. What is your defense?"
+  },
+  "tchib063": {
+   "text": "Are you prepared for our attack, General? We shall see."
+  },
+  "tchib064": {
+   "text": "Your defenses are inadequate, General."
+  },
+  "tchib065": {
+   "text": "Now we will begin leveling your base, General."
+  },
+  "tchib066": {
+   "text": "Your resources will soon be mine."
+  },
+  "tchib067": {
+   "text": "I claim this Oil Derrick for China."
+  },
+  "tchib068": {
+   "text": "Your flanks are exposed, General. Fatal mistake."
+  },
+  "tchib069": {
+   "text": "You have allowed my forces to subvert your defenses. Now we will finish you."
+  },
+  "tchib070": {
+   "text": "You have allowed your power to drop, General. Pray that isn't a fatal mistake."
+  },
+  "tchib071": {
+   "text": "Without power you won't be able to defend your base, General."
+  },
+  "tchib072": {
+   "text": "You have exhausted your resources, General. It is time to admit defeat."
+  },
+  "tchib073": {
+   "text": "You have taxed my resources, General. Now I will come and take yours."
+  },
+  "tchib074": {
+   "text": "The Scud Strom is a cowardly weapon, General. I thought more of you."
+  },
+  "tchib075": {
+   "text": "You are forcing me to answer with a Nuclear Silo of my own, General."
+  },
+  "tchib076": {
+   "text": "That Particle Cannon is a formidable weapon, but it cannot stop China."
+  },
+  "tchib077": {
+   "text": "So many defenses… I see you have proper respect for your enemy."
+  },
+  "tchib078": {
+   "text": "You cannot build more tanks than China, General."
+  },
+  "tchib079": {
+   "text": "We will match you planes in the air, General. Your superiority will be only in your mind."
+  },
+  "tchib080": {
+   "text": "Your men are outnumbered, General. Do not try to make a greater horde than China."
+  },
+  "tchib081": {
+   "text": "Your base grows large, General… ripe for a nuclear strike."
+  },
+  "tchib082": {
+   "text": "Red Guard, scatter! Scud missiles inbound!"
+  },
+  "tchib083": {
+   "text": "We are immune to your nuclear missiles, General."
+  },
+  "tchib084": {
+   "text": "No! Your particle beam will only injure us—we will not forget this, General."
+  },
+  "tchib085": {
+   "text": "Hide in those buildings, General. Perhaps a Dragon Tank will come to visit you."
+  },
+  "tchib086": {
+   "text": "Colonel Burton's exploits are legendary, but he is only one man, General."
+  },
+  "tchib087": {
+   "text": "I see you have corrupted one of our Black Lotus agents. Her training will not turn the battle to your favor, General."
+  },
+  "tchib088": {
+   "text": "The sniper Kell enters our battle. Do not count on his stealth to save you, General."
+  },
+  "tchib089": {
+   "text": "You are foolish to build an Air Field, General. Only tanks can save you from me."
+  },
+  "tchib090": {
+   "text": "You are wise to build a War Factory, General."
+  },
+  "tchib091": {
+   "text": "That Barracks is only the beginning of what you will need to defeat me, General."
+  },
+  "tchib092": {
+   "text": "If you are going to sell your buildings, why do you bother constructing them?"
+  },
+  "tchib093": {
+   "text": "You will not defeat me this easily, General."
+  },
+  "tchib094": {
+   "text": "Your advantage will not hold."
+  },
+  "tchib095": {
+   "text": "I will not be beaten by the likes of you, General."
+  },
+  "tchib096": {
+   "text": "This is not the end, General. I will recover from this."
+  },
+  "tchib097": {
+   "text": "I must acknowledge this defeat. You have shown superior tactics, General."
+  },
+  "tchib098": {
+   "text": "My superior tactics are leading to your defeat, General."
+  },
+  "tchib099": {
+   "text": "You are losing this battle, General. Better to accept defeat honorably than to fight on."
+  },
+  "tchib100": {
+   "text": "The end is drawing near for you, General."
+  },
+  "tchib101": {
+   "text": "Why do you resist the inevitable, General?"
+  },
+  "tchib102": {
+   "text": "The shadow of the dragon signals the beginning of your defeat, General."
+  },
+  "tchib103": {
+   "text": "It is time to accept your defeat, General."
+  },
+  "tchib104": {
+   "text": "It is time for the dragon to rise again."
+  },
+  "tchib105": {
+   "text": "There is no shame in accepting your weakness."
+  },
+  "tchib106": {
+   "text": "You are not ready to face me. Return when your training is complete."
+  },
+  "tchib107": {
+   "text": "Why do you run towards your own demise?"
+  },
+  "tchib108": {
+   "text": "This has been an interesting contest. Perhaps you will challenge me again."
+  },
+  "tchib109": {
+   "text": "Improve your skills and challenge me again."
+  },
+  "tchib110": {
+   "text": "Welcome, General. I hope you are prepared to face me."
+  },
+  "tchib111": {
+   "text": "Your victories speak well of your ability, but my generals did not have my cunning or experience."
+  },
+  "tchib112": {
+   "text": "Soon you will see what it is to face the dragon."
+  },
+  "tusab001": {
+   "text": "Well, there you are. Too late to run now, Boy."
+  },
+  "tusab002": {
+   "text": "I hope you're ready, cause we're coming for ya."
+  },
+  "tusab003": {
+   "text": "Set the table, Kid, cause we're coming for dinner."
+  },
+  "tusab004": {
+   "text": "I've got three things to teach you, Kid: How to lose; how to cry; and how to die."
+  },
+  "tusab005": {
+   "text": "We're coming to attack soon, so get out all your white flags."
+  },
+  "tusab006": {
+   "text": "Here we come, Kid… try not to wet yourself, okay?"
+  },
+  "tusab007": {
+   "text": "What part of \"die\" didn't you understand?"
+  },
+  "tusab008": {
+   "text": "Ooh, you're going to get it now, Kid."
+  },
+  "tusab009": {
+   "text": "You ready? Cause here comes a tactic you may have learned in school. You ready to go back to school?"
+  },
+  "tusab010": {
+   "text": "It's time for me to teach you a thing or two about the back of my hand."
+  },
+  "tusab011": {
+   "text": "You should have run when you had the chance. Now I'm going to teach you the meaning of respect."
+  },
+  "tusab012": {
+   "text": "So, about your funeral… open casket or closed?"
+  },
+  "tusab013": {
+   "text": "I'm gonna march into your base and plant my foot in your butt, <sarcastic> \"General.\""
+  },
+  "tusab014": {
+   "text": "Here we come, Punk—step aside or get stepped on."
+  },
+  "tusab015": {
+   "text": "You call yourself a \"General\"? I call you a pain in the butt, is what I call you."
+  },
+  "tusab016": {
+   "text": "This is your idea of strategy? Of tactics? \"Tank blob\" is the best you can come up with? Pathetic… just pathetic…"
+  },
+  "tusab017": {
+   "text": "Yeah, I've read Sun Tzu too, Sport: \"Greater enemy—retreat. Smaller enemy—attack.\" Is that all you got for me?"
+  },
+  "tusab018": {
+   "text": "So, where's your army, Boy? Or did you just want to bare-knuckle it? Cause I'll slap you down with my bare hands if you want. You want a piece of that, Boy?"
+  },
+  "tusab019": {
+   "text": "You got me out of bed for this? I aught to take you over my knee right now."
+  },
+  "tusab020": {
+   "text": "I got more medals than you've got teeth, Boy… which won't be saying much after I get done knocking them out for you."
+  },
+  "tusab021": {
+   "text": "Are you putting all of your defenses at the front of your base? You don't think we can go around that? Well, do you?"
+  },
+  "tusab022": {
+   "text": "Boy, you think I'm playing with you? You better think again."
+  },
+  "tusab023": {
+   "text": "Better check your flanks there, Partner; I think some of my troops just snuck into your base."
+  },
+  "tusab024": {
+   "text": "Do you think this is a game? Well do you? Wait, don't answer that."
+  },
+  "tusab025": {
+   "text": "Kid, who taught you military tactics? Huh? Cause you should go slap him square in the mouth, I tell you."
+  },
+  "tusab026": {
+   "text": "I have the whole United States military behind me, Son, and I've just decided that we don't like you."
+  },
+  "tusab027": {
+   "text": "Is this tactic of yours supposed to be some kind of joke I'm not aware of?"
+  },
+  "tusab028": {
+   "text": "So, you're not a real general, are you? You're like the Surgeon General or something like that, right?"
+  },
+  "tusab029": {
+   "text": "Does your mommy know you're out by yourself?"
+  },
+  "tusab030": {
+   "text": "You can tell me.. We're just Generals here… Do your men know you're incompetent?"
+  },
+  "tusab031": {
+   "text": "Did you know you just lost a Tech Building, Sport?"
+  },
+  "tusab032": {
+   "text": "Just blew-up your Barracks, Skippy. What you gonna do about it?"
+  },
+  "tusab033": {
+   "text": "There goes your War Factory. You mad yet, Boy?"
+  },
+  "tusab034": {
+   "text": "I don't know why you bothered to build that Air Field if you aren't going to protect it."
+  },
+  "tusab035": {
+   "text": "Who put these base defenses down like this? They can't defend anything like that."
+  },
+  "tusab036": {
+   "text": "I should let you build another Command Center just so I could knock it down again."
+  },
+  "tusab037": {
+   "text": "I feel like I'm kicking over sand castles. How many of your buildings you gonna let me destroy there, Sport?"
+  },
+  "tusab038": {
+   "text": "I let you have that Tech Building, Boy. I don't need it to beat you."
+  },
+  "tusab039": {
+   "text": "Kid, that Barracks was not a military target. Do that again and this will get ugly."
+  },
+  "tusab040": {
+   "text": "You better stand down, Son—I'm not going to stand for you blowing-up my War Factories, you hear?"
+  },
+  "tusab041": {
+   "text": "Do you know how much those jets cost? I coulda fed the whole world with what you just destroyed."
+  },
+  "tusab042": {
+   "text": "Cracking my defenses, huh? Well, go on—it should be me just enough time to overrun your base."
+  },
+  "tusab043": {
+   "text": "That's enough buildings, Son. Why don't you try attacking my forces now."
+  },
+  "tusab044": {
+   "text": "My Command Center?! You think I'm just going to sit here and take that?"
+  },
+  "tusab045": {
+   "text": "You had best leave my pilots alone, Boy. Planes are one thing, but you let my pilots return safe, you hear?"
+  },
+  "tusab046": {
+   "text": "You're a sneaky little 'cuss, aren't you? But I think that's enough of my vehicles destroyed, don't you?"
+  },
+  "tusab047": {
+   "text": "Let's get armor and air support out there—our grunts are getting torn apart!"
+  },
+  "tusab048": {
+   "text": "Let that Oil Derrick go, Boy. This war ain't about the price of gas you know."
+  },
+  "tusab049": {
+   "text": "Think you know how to use that Artillery Platform, Son?"
+  },
+  "tusab050": {
+   "text": "That Oil Refinery is not a viable target, Son. And it don't belong to you, so we're coming to get it back."
+  },
+  "tusab051": {
+   "text": "Well, you managed to get to my side of the map. Didn't think you had it in ya."
+  },
+  "tusab052": {
+   "text": "You planning to attack, or you just going to stand out there all day?"
+  },
+  "tusab053": {
+   "text": "You'll get out of my base if you know what's good for you, Boy."
+  },
+  "tusab054": {
+   "text": "Enemy's in our perimeter—all forces repel the invaders."
+  },
+  "tusab055": {
+   "text": "Those ain't your supplies, Sport. Best to step-off now, before you get hurt."
+  },
+  "tusab056": {
+   "text": "A flanking attack?! Don't make me laugh, Boy."
+  },
+  "tusab057": {
+   "text": "Trying to attack from my back-door? Good luck with that."
+  },
+  "tusab058": {
+   "text": "You coming to attack me, Boy? Nice to see you have some guts."
+  },
+  "tusab059": {
+   "text": "Get away from my Tech buildings, if you know what's good for you."
+  },
+  "tusab060": {
+   "text": "My forces have your base in sight, Kid. What you gonna do now?"
+  },
+  "tusab061": {
+   "text": "Here comes the hammer, Punk, and you don't want to be the nail."
+  },
+  "tusab062": {
+   "text": "Knock-knock, we're coming in!"
+  },
+  "tusab063": {
+   "text": "Things are about to get real bad for you, Sport. Don't say I didn't warn you."
+  },
+  "tusab064": {
+   "text": "So, here's where you're hiding your resources. Mind if I take a few?"
+  },
+  "tusab065": {
+   "text": "You're flank's wide open, Sport."
+  },
+  "tusab066": {
+   "text": "Maybe we'll come in your back-door. Whadda you think about that?"
+  },
+  "tusab067": {
+   "text": "Look out, we're coming through the front-door!"
+  },
+  "tusab068": {
+   "text": "What do we have here?"
+  },
+  "tusab069": {
+   "text": "Well, look at this."
+  },
+  "tusab070": {
+   "text": "What did you plan to do without power? I can't wait to see this strategy."
+  },
+  "tusab071": {
+   "text": "You better pay you power bill or we're going to have to postpone this fight."
+  },
+  "tusab072": {
+   "text": "You're out of resources? Boy, you don't start the dance if you can't pay the bill."
+  },
+  "tusab073": {
+   "text": "Uh-oh, looks like we're going to have to do some deficit spending."
+  },
+  "tusab074": {
+   "text": "Built yourself a Scud Storm there? You can't hit the side of a barn with a scud, don't you know that?"
+  },
+  "tusab075": {
+   "text": "Bringing out your nukes, huh? If Washington hadn't tied my hands, I'd show you some nukes, I tell you."
+  },
+  "tusab076": {
+   "text": "How'd you get a Particle Cannon, Son? That's supposed to me top-secret."
+  },
+  "tusab077": {
+   "text": "So many base defenses. I can just smell the fear coming off you, Boy."
+  },
+  "tusab078": {
+   "text": "Oh, look at this… here comes the tank blob. Not gonna work against me, Son."
+  },
+  "tusab079": {
+   "text": "That's a lot of expensive planes you're putting in the air, Kid. Sure you wanna spend that money?"
+  },
+  "tusab080": {
+   "text": "Hope all those grunts know what you're getting them into."
+  },
+  "tusab081": {
+   "text": "That's a lot of buildings, Son. You know that buildings can't fight for you, right?"
+  },
+  "tusab082": {
+   "text": "Bring the scuds, Punk—I'll show you the storm."
+  },
+  "tusab083": {
+   "text": "You're going to regret nuking me, Kid. I don't take kindly to that."
+  },
+  "tusab084": {
+   "text": "Using a particle beam, eh? You better put me away with that cause you won't like my counter-attack."
+  },
+  "tusab085": {
+   "text": "You know, only a coward fights from inside buildings. You know that, right?"
+  },
+  "tusab086": {
+   "text": "Welcome, Colonel Burton. Sorry you had to get tied up in this thing. No hard feelings."
+  },
+  "tusab087": {
+   "text": "Black Lotus ain't your salvation, Boy. She ain't gonna get anywhere near my base."
+  },
+  "tusab088": {
+   "text": "Jarmen Kell's just another sniper, Punk. I've got dozens of snipers."
+  },
+  "tusab089": {
+   "text": "Yeah, build your Air Field—get some birds in the air. May be your only shot a stopping me."
+  },
+  "tusab090": {
+   "text": "Only one War Factory? It's gonna take at least half-a-dozen to stop me, Kid."
+  },
+  "tusab091": {
+   "text": "Is that Barracks a little close to the front-lines, Kid? Hard to sleep with bullets in your barracks."
+  },
+  "tusab092": {
+   "text": "Don't just sell one building, Boy—sell them all and hope that I don't come for you anyway."
+  },
+  "tusab093": {
+   "text": "Don't get cocky, Boy—this ain't over yet."
+  },
+  "tusab094": {
+   "text": "You may think you have the upper-hand, but I've got a few tricks left in me. You'll see."
+  },
+  "tusab095": {
+   "text": "I've dug myself outta worse holes than this, Punk. You ain't gonna win that easily."
+  },
+  "tusab096": {
+   "text": "You think you're beating me? You best think again."
+  },
+  "tusab097": {
+   "text": "Huh… I guess it's over. Nice work, Kid. I guess you took me down a peg or two."
+  },
+  "tusab098": {
+   "text": "Can you feel my fist starting to close around your neck, Punk?"
+  },
+  "tusab099": {
+   "text": "Don't take losing to me so hard—everyone loses to me, Kid."
+  },
+  "tusab100": {
+   "text": "Give me a sec to get some tanks together and I'll end this little skirmish."
+  },
+  "tusab101": {
+   "text": "Why don't you just give up now, <sarcastic> \"General.\""
+  },
+  "tusab102": {
+   "text": "Boy, I beat you like an old drum. Who gave you a command? Cause I've got some word for them."
+  },
+  "tusab103": {
+   "text": "Don't click that button unless you're serious, Boy."
+  },
+  "tusab104": {
+   "text": "You wanna tangle with me? I think you better think again, Kid."
+  },
+  "tusab105": {
+   "text": "Don't bring that attitude in here unless you can back it up, Punk."
+  },
+  "tusab106": {
+   "text": "Show me what you got."
+  },
+  "tusab107": {
+   "text": "Maybe you could make a few extra bucks polishing my boots, cause you sure ain't no general."
+  },
+  "tusab108": {
+   "text": "Good work, General. I salute you."
+  },
+  "tusab109": {
+   "text": "I ain't gonna give no speeches, so let's just get this on."
+  },
+  "tglab001": {
+   "text": "Most enemies would have flee from the sight of my armies. Perhaps this will be worthwhile after all."
+  },
+  "tglab002": {
+   "text": "My forces descend on you like the wind, General."
+  },
+  "tglab003": {
+   "text": "Your men are like sheep before my warriors."
+  },
+  "tglab004": {
+   "text": "Look at all the wonderful toys you have brought to me. I broke all my toys as a child, General, and now I will break yours."
+  },
+  "tglab005": {
+   "text": "Your forces fall like wheat before my sword."
+  },
+  "tglab006": {
+   "text": "You have done well against my Generals, but I have all of their power combined. What will you do against that, General?"
+  },
+  "tglab007": {
+   "text": "You will never even see my forces, General… until it is too late."
+  },
+  "tglab008": {
+   "text": "We will sweep you from our lands, General."
+  },
+  "tglab009": {
+   "text": "Now you will see what your useless invasion has brought you, General."
+  },
+  "tglab010": {
+   "text": "You have dared to challenge me—now you will reap the terrible reward."
+  },
+  "tglab011": {
+   "text": "How do you feel, General, as the horsemen ride to your doorstep?"
+  },
+  "tglab012": {
+   "text": "You've had your chance to retreat, now we will annihilate you."
+  },
+  "tglab013": {
+   "text": "Bear witness to the power of my will, General."
+  },
+  "tglab014": {
+   "text": "My rage will tear your war-machine to dust."
+  },
+  "tglab015": {
+   "text": "Toxin… explosives… stealth… Any one of these you have defeated, but all three? All is lost, General. You should surrender… for the good of your men."
+  },
+  "tglab016": {
+   "text": "Your world has made you soft, General. Mine has made me strong…"
+  },
+  "tglab017": {
+   "text": "You will learn to respect my power, General."
+  },
+  "tglab018": {
+   "text": "You will pause while I build my next attack, then the battle will resume."
+  },
+  "tglab019": {
+   "text": "Have you grown tired dying against my defenses, General?"
+  },
+  "tglab020": {
+   "text": "The battlefield is quiet, General. Are you waiting for me to finish this?"
+  },
+  "tglab021": {
+   "text": "We await your next pathetic attack with great anticipation."
+  },
+  "tglab022": {
+   "text": "Has this been the extent of your power, General? Truly pathetic."
+  },
+  "tglab023": {
+   "text": "Your attacks have been like pathetic screams amidst the howl of a raging storm."
+  },
+  "tglab024": {
+   "text": "This battle is beginning to bore me, General."
+  },
+  "tglab025": {
+   "text": "How much longer should I let you live, General?"
+  },
+  "tglab026": {
+   "text": "General, my subject require my attention… how much longer do you intend to dance around like a clown?"
+  },
+  "tglab027": {
+   "text": "General, your tactics remind me of a child learning to play chess."
+  },
+  "tglab028": {
+   "text": "Are you done, General? Have you exhausted your pathetic resources?"
+  },
+  "tglab029": {
+   "text": "General, I was bored minutes ago—now I'm beginning to fall asleep."
+  },
+  "tglab030": {
+   "text": "How does it feel to challenge a true military genius?"
+  },
+  "tglab031": {
+   "text": "Anything you gain I will destroy."
+  },
+  "tglab032": {
+   "text": "Now your Barracks falls—soon all shall fall."
+  },
+  "tglab033": {
+   "text": "Your War Factory is lost—rebuild it and I'll destroy it again."
+  },
+  "tglab034": {
+   "text": "I have relieved you of your Air Field, General."
+  },
+  "tglab035": {
+   "text": "Your base defenses cannot stop my forces, General."
+  },
+  "tglab036": {
+   "text": "General, if you cannot even hold on to your Command Center, how do you hope to defeat me?"
+  },
+  "tglab037": {
+   "text": "So many of your structures have fallen, General—why not retreat the field and spare yourself any further embarrassment?"
+  },
+  "tglab038": {
+   "text": "Do not test my patience further by destroying any more of my Oil Derricks, General."
+  },
+  "tglab039": {
+   "text": "You dare to destroy my Barracks, General?!"
+  },
+  "tglab040": {
+   "text": "General, I require an Arms Dealer to do my business. Do not destroy another one."
+  },
+  "tglab041": {
+   "text": "You think to crush my defenses, General? More will rise in their place."
+  },
+  "tglab042": {
+   "text": "That is the last building you will destroy, General. My patience has limits."
+  },
+  "tglab043": {
+   "text": "My Command Center! You have forced me to retreat underground, but this isn't over yet, General."
+  },
+  "tglab044": {
+   "text": "You have destroyed many of my machine, General. Perhaps I underestimated you."
+  },
+  "tglab045": {
+   "text": "My men are not targets for your practice, General. Their blood is on your hands."
+  },
+  "tglab046": {
+   "text": "Release my Oil Derrick or I will burn it down."
+  },
+  "tglab047": {
+   "text": "I see you've captured that derelict Artillery Platform. Best of luck making it work."
+  },
+  "tglab048": {
+   "text": "That Oil Refinery will not turn the tide to your favor, General."
+  },
+  "tglab049": {
+   "text": "Impudent fool! You have invaded into my home far enough."
+  },
+  "tglab050": {
+   "text": "You are like a stinging insect, General, and it is time to squash your annoying presence."
+  },
+  "tglab051": {
+   "text": "The enemy is in our presence! Destroy him! Destroy them all!"
+  },
+  "tglab052": {
+   "text": "Fool! You have crossed the line! Your forces are forfeit!"
+  },
+  "tglab053": {
+   "text": "Ah, a flanking attack… crude, but at least it is a strategy."
+  },
+  "tglab054": {
+   "text": "Attempting to attack my back-door, General?"
+  },
+  "tglab055": {
+   "text": "A frontal attack? You should have brought more forces."
+  },
+  "tglab056": {
+   "text": "I see you've found my extra supplies… and I stress, my extra supplies. Leave them now."
+  },
+  "tglab057": {
+   "text": "Approaching my base from that path will only lead you to death."
+  },
+  "tglab058": {
+   "text": "Stay out of that village, General. I protect those under my care."
+  },
+  "tglab059": {
+   "text": "Those resources are for my people, General. They are not your for the taking."
+  },
+  "tglab060": {
+   "text": "Those buildings were not placed here for your use, General. Do not disrupt my infrastructure."
+  },
+  "tglab061": {
+   "text": "It seems you appetite has overstretched your resources, General. I hope you get your power back up before we reach your base."
+  },
+  "tglab062": {
+   "text": "Our land is without power… too bad your base cannot run without its dependence."
+  },
+  "tglab063": {
+   "text": "Out of funds, General?"
+  },
+  "tglab064": {
+   "text": "General, you are taxing my resources. Your little war will cause my people to go hungry."
+  },
+  "tglab065": {
+   "text": "A Scud Storm?! You have stolen our technology! You will pay for this, General."
+  },
+  "tglab066": {
+   "text": "Building nuclear weapons, General? I figured you would resort to such cowardice."
+  },
+  "tglab067": {
+   "text": "Particle Cannon? Your beams from space cannot reach us beneath the earth."
+  },
+  "tglab068": {
+   "text": "So many base defenses. You must truly fear my power, General."
+  },
+  "tglab069": {
+   "text": "How many tanks do you require, General?"
+  },
+  "tglab070": {
+   "text": "You fill the air with those annoying gnats. Now we will swat them down."
+  },
+  "tglab071": {
+   "text": "Train all the men you wish, General, but the loss of life will only grow greater by the minute."
+  },
+  "tglab072": {
+   "text": "Your base has grown large, General… perhaps too large."
+  },
+  "tglab073": {
+   "text": "Launch your toxins at us, General; we have prepared for much worse."
+  },
+  "tglab074": {
+   "text": "Everyone, underground! Their nuclear missiles approach."
+  },
+  "tglab075": {
+   "text": "Yes, use your particle beam—show the world your cowardice."
+  },
+  "tglab076": {
+   "text": "Garrison the building, General—hide like rats in a wall."
+  },
+  "tglab077": {
+   "text": "Colonel Burton will not save you, General. You'll have to fight this war yourself."
+  },
+  "tglab078": {
+   "text": "Ah, the beautiful Black Lotus. Join me, Lotus, and you could like as a queen."
+  },
+  "tglab079": {
+   "text": "Jarmen Kell? He dares to stand against me?! My vengeance will be most… unpleasant."
+  },
+  "tglab080": {
+   "text": "Your Air Field will not stand against my assault, General."
+  },
+  "tglab081": {
+   "text": "Finally built a War Factory, eh General? What took you so long?"
+  },
+  "tglab082": {
+   "text": "Your pathetic Barracks will be of no use to you, General."
+  },
+  "tglab083": {
+   "text": "Selling off your buildings to fund your army? Hardly seems logical, does it, General."
+  },
+  "tglab084": {
+   "text": "This is impossible! You cannot defeat me!"
+  },
+  "tglab085": {
+   "text": "You may think you have the upper-hand, but this battle will turn like the wind."
+  },
+  "tglab086": {
+   "text": "Your soldiers may outnumber mine now, but battles are won by more than numbers, General."
+  },
+  "tglab087": {
+   "text": "I can't believe that I'm being beaten by such a weak-minded fool. The shame will mark me forever."
+  },
+  "tglab088": {
+   "text": "Defeated by a fool… the humiliation is too great to bear… please leave me to my torment."
+  },
+  "tglab089": {
+   "text": "General, I smell the stench of fear and desperation coming from you base."
+  },
+  "tglab090": {
+   "text": "I sense the time of your demise growing near, General."
+  },
+  "tglab091": {
+   "text": "Your forces are beginning to be overrun, General. Soon they will be my prisoners."
+  },
+  "tglab092": {
+   "text": "We are kicking you like a wounded goat, General. Admit defeat to spare your agony."
+  },
+  "tglab093": {
+   "text": "You are defeated. This is what happens to all who stand against me , General."
+  },
+  "tglab094": {
+   "text": "You are a fool to challenge me, General."
+  },
+  "tglab095": {
+   "text": "All the powers of the GLA are at my disposal."
+  },
+  "tglab096": {
+   "text": "I am more dangerous than all my three Generals combined."
+  },
+  "tglab097": {
+   "text": "You have won, General. Why do you continue to torture me by examining these statistics?"
+  },
+  "tglab098": {
+   "text": "Yes, you can now see why you have lost… the numbers speak for themselves."
+  },
+  "tglab099": {
+   "text": "You have traveled far and faced many opponents to reach me General."
+  },
+  "tglab100": {
+   "text": "I commend your efforts, but they have wholly unprepared you for what you are about to face."
+  },
+  "tglab101": {
+   "text": "You have faced Dr. Thrax's toxic warriors; Kassad's stealth legions and Juhziz's demolitions, but I taught them all in the art of war."
+  },
+  "tglab102": {
+   "text": "This will be your final battle, General. May whatever gods you pray to have mercy on you… because I will not."
+  },
+  "tglab103": {
+   "text": "This will be your final battle, General. Make your peace and prepare for the end."
+  },
+  "ttoxi116": {
+   "text": "(laughs)"
+  },
+  "tnuke022": {
+   "text": "No nukes? Who could think of such a thing?"
+  },
+  "tnuke098": {
+   "text": "(sound)",
+   "check": true
+  },
+  "tnuke099": {
+   "text": "(laughs)"
+  },
+  "tnuke100": {
+   "text": "(laughs)"
+  },
+  "tnuke101": {
+   "text": "(laughs)"
+  },
+  "tturt105": {
+   "text": "(sighs)",
+   "check": true
+  },
+  "tstea105": {
+   "text": "(laughs)"
+  },
+  "tstea106": {
+   "text": "(laughs)"
+  },
+  "tstea107": {
+   "text": "(sighs)",
+   "check": true
+  },
+  "tinfa099": {
+   "text": "(murmurs)",
+   "check": true
+  },
+  "tinfa100": {
+   "text": "(laughs)"
+  },
+  "tinfa101": {
+   "text": "No.",
+   "check": true
+  },
+  "tinfa102": {
+   "text": "(murmurs)",
+   "check": true
+  },
+  "tdemo098": {
+   "text": "(sound)",
+   "check": true
+  },
+  "tdemo099": {
+   "text": "Huh? Huh?",
+   "check": true
+  },
+  "tdemo100": {
+   "text": "Oops.",
+   "check": true
+  },
+  "tdemo101": {
+   "text": "Boom!",
+   "check": true
+  },
+  "tusab110": {
+   "text": "(laughs)"
+  },
+  "tusab111": {
+   "text": "(laughs)"
+  },
+  "tusab112": {
+   "text": "Yeah.",
+   "check": true
+  },
+  "tusab113": {
+   "text": "(sound)",
+   "check": true
+  },
+  "tglab104": {
+   "text": "(sound)",
+   "check": true
+  },
+  "tglab105": {
+   "text": "(laughs)",
+   "check": true
+  }
+ },
+ "bios": {
+  "GeneralGranger": {
+   "rank": "4 Star General",
+   "branch": "US Air Force",
+   "strategy": "Air Power",
+   "age": "62",
+   "birthplace": "Fort Belmont, Houston, Texas, USA",
+   "won": "I win, you lose. What more is there to say?",
+   "lost": "I guess It's time for me to go find a good airline job."
+  },
+  "GeneralThrax": {
+   "rank": "Unknown",
+   "branch": "Unknown",
+   "strategy": "Toxic weapons",
+   "age": "Unknown",
+   "birthplace": "Unknown",
+   "won": "You thought my toxins were ineffective and now look what has happened to you, General.",
+   "lost": "Perhaps I shouldn't have gotten my degree from a mail-order college."
+  },
+  "GeneralTao": {
+   "rank": "General, Class AAA",
+   "branch": "PLA",
+   "strategy": "Nuclear Weapons",
+   "age": "50",
+   "birthplace": "Base Ox, Chengdu, China",
+   "won": "You are lucky to have survived this battle intact. Challenge me again if you dare.",
+   "lost": "Another moment and I would have reduced you to dust."
+  },
+  "GeneralAlexander": {
+   "rank": "4 Star General",
+   "branch": "US Marines",
+   "strategy": "Weapons of Mass Destruction",
+   "age": "42",
+   "birthplace": "Camp Franklin, Belfast, Maine, USA",
+   "won": "I told you you'd never beat my Super Weapons, General. Care to try again?",
+   "lost": "It's not fair! One more Super Weapon and I would have beaten you, General. Challenge me again, I dare you."
+  },
+  "GeneralKwai": {
+   "rank": "General, Class AAA",
+   "branch": "PLA",
+   "strategy": "Advanced Tank Divisions",
+   "age": "51",
+   "birthplace": "Base Rat, Jinan, China",
+   "won": "Tanks are the key to any victory... as you well know.",
+   "lost": "You may have defeated my tanks, General, but the Tigress will crush you like an insect."
+  },
+  "GeneralTownes": {
+   "rank": "4 Star General",
+   "branch": "US Army",
+   "strategy": "Laser Weaponry",
+   "age": "TBD",
+   "birthplace": "Fort Union, Redwood Shores, California, USA",
+   "won": "Your weaknesses became obvious when I scanned your tactics.",
+   "lost": "You defeated me, General, but I will scan your tactics and devise a superior strategy."
+  },
+  "GeneralKassad": {
+   "rank": "Not Applicable",
+   "branch": "GLA Cobra cell",
+   "strategy": "Ambush and Camouflage",
+   "age": "34",
+   "birthplace": "Tripoli, Libya",
+   "won": "Accept your bitter defeat and remove yourself from my sight, General.",
+   "lost": "My men will not accept this defeat from their leader, General. You have signed my death warrant with your superior tactics..."
+  },
+  "GeneralFai": {
+   "rank": "General, Class AAA",
+   "branch": "PLA",
+   "strategy": "Advanced Infantry Divisions",
+   "age": "57",
+   "birthplace": "Base Snake, Beijing, China",
+   "won": "TBD",
+   "lost": "TBD"
+  },
+  "GeneralJuhziz": {
+   "rank": "Not Applicable",
+   "branch": "GLA Scorpion Cell",
+   "strategy": "Explosives and Bombs",
+   "age": "36",
+   "birthplace": "Unknown",
+   "won": "TBD",
+   "lost": "TBD"
+  },
+  "GeneralLeang": {
+   "rank": "Dragon General, Class AAAA",
+   "branch": "PL- Elite Forces",
+   "strategy": "Unknown",
+   "age": "TBD",
+   "birthplace": "Base Dragon, Lanzhou, China",
+   "won": "Improve your skills and challenge me again.",
+   "lost": "This has been an interesting contest. Perhaps you will challenge me again."
+  }
+ }
+}

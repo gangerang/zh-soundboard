@@ -11,7 +11,9 @@ const MAX_VOLUME = 120;
 const DEFAULT_VOLUME = 100;
 const MAX_AT_ONCE = 12;
 const MAIN = ["Select", "Move", "Attack", "Create"];
-const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["Special"], ["Bonus"]];
+const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["General"], ["Special"], ["Bonus"]];
+// The Generals' Challenge opponents, whose lines are grouped by when they say them
+const CHALLENGE = ["Introduction", "Taunts", "Victory", "Defeat"];
 // Campaign units and extras from the game files, which are left out of the quizzes
 const NOT_IN_QUIZ = ["Special", "Bonus"];
 const FACTIONS = ["USA", "China", "GLA"];
@@ -21,14 +23,18 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const img = name => el("img", { src: `images/${name}.webp`, alt: "" });
 const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u.tag } : {} }, img(u.image));
 
-let units, transcripts, current, faction, lastPlayed, toastTimer;
+let units, transcripts, cards, bios, models = {}, current, faction, lastPlayed, toastTimer;
 let favourites = readFavourites();
 let quiz = null;
 let overlap = readStored("overlap") === true;
 const playing = new Set();
 
-Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t]) => {
-  transcripts = t;
+Promise.all(["units", "voices", "transcripts", "cards", "generals"].map(load)).then(([list, voices, t, c, g]) => {
+  transcripts = { ...t, ...g.transcripts };
+  cards = c;
+  bios = g.bios;
+  Object.assign(voices, g.voices);
+  list = [...list.filter(u => u["Unit Type"] !== "Bonus"), ...g.units, ...list.filter(u => u["Unit Type"] === "Bonus")];
   const byCode = new Map();
   for (const u of list) byCode.set(u["Unit Code"], {
     code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, kind: u["Unit Type"],
@@ -74,6 +80,11 @@ Promise.all(["units", "voices", "transcripts"].map(load)).then(([list, voices, t
   if (p.has("board")) showBoard(p.get("board").split(","));
   if (p.has("quiz")) showQuiz(p.get("quiz"));
   if (p.get("q")) { $("#search").value = p.get("q"); search(); }
+  // The 3D models are optional, so the page works without them
+  fetch("models/index.json").then(r => r.ok ? r.json() : {}).then(m => {
+    models = m;
+    if (current && models[current.code] && !quiz) $("#view3d").hidden = false;
+  }).catch(() => {});
 }).catch(e => {
   console.error(e);
   $("#content").textContent = "The soundboard didn't load. Refresh the page to try again.";
@@ -103,7 +114,7 @@ function groupName(action) {
 }
 const linesIn = groups => [...groups.values()].flat();
 const allLines = u => [u, ...u.variants].flatMap(x => linesIn(x.groups));
-const sortNames = groups => [...MAIN.filter(n => groups.has(n)), ...[...groups.keys()].filter(n => !MAIN.includes(n))];
+const sortNames = groups => [...[...MAIN, ...CHALLENGE].filter(n => groups.has(n)), ...[...groups.keys()].filter(n => !MAIN.includes(n) && !CHALLENGE.includes(n))];
 const spoken = l => !transcripts[l.file].text.startsWith("(");
 const label = l => {
   const t = transcripts[l.file].text;
@@ -119,6 +130,7 @@ function chooseFaction(f) {
 function chooseUnit(u) {
   if (!quizRunning()) showUnit(u, true);
   else if (quiz.phase === "ask" && quiz.mode === "finish") toast("Type the missing word above.");
+  else if (quiz.phase === "ask" && quiz.mode === "trivia") toast("Pick one of the answers above.");
   else if (quiz.phase === "ask") chooseAnswer(u);
   else toast("Press Next to carry on.");
 }
@@ -151,7 +163,7 @@ function showUnit(u, speak) {
   renderUnit(u);
   $("#stage").scrollTop = 0;
   history.replaceState(null, "", "?unit=" + u.code);
-  const select = u.groups.get("Select");
+  const select = u.groups.get("Select") || u.groups.get("Introduction");
   if (speak && select) play(u, pick(select));
 }
 
@@ -160,23 +172,58 @@ function renderUnit(u) {
   const section = (title, list) => list.length ? [el("section", { className: "section" },
     el("h3", { textContent: title }),
     el("div", { className: "groups" }, ...list.map(n => group(u, n, u.groups.get(n)))))] : [];
-  const hasMain = MAIN.some(n => u.groups.has(n));
+  const main = u.kind === "General" ? CHALLENGE : MAIN;
+  const hasMain = main.some(n => u.groups.has(n));
   $("#content").replaceChildren(
     el("div", { className: "hero" }, portrait(u), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
         el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy("?unit=" + u.code) }),
         el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
-        el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
-      el("p", { className: "line", id: "line", textContent: hasMain ? "Awaiting orders" : "Never says a word" }))),
+        el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true }),
+        el("a", { className: "copy", id: "view3d", textContent: "View in 3D", href: "viewer.html?unit=" + u.code, hidden: !models[u.code] })),
+      el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : hasMain ? "Awaiting orders" : "Never says a word" }),
+      ...unitCard(u))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
       ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) })),
       overlapToggle()),
-    ...section("Main orders", names.filter(n => MAIN.includes(n))),
-    ...section("Everything else", names.filter(n => !MAIN.includes(n))),
+    ...section(u.kind === "General" ? "Generals' Challenge" : "Main orders", names.filter(n => main.includes(n))),
+    ...section(u.kind === "General" ? "During the battle" : "Everything else", names.filter(n => !main.includes(n))),
     ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
       el("h3", {}, ...(v.ownImage ? [img(v.image)] : []), v.name),
       el("div", { className: "groups" }, ...sortNames(v.groups).map(n => group(u, n, v.groups.get(n)))))));
+}
+
+// Facts from the game's own unit files
+const range = c => Math.max(0, ...(c.weapons || []).map(w => w.range));
+const targets = c => {
+  const w = c.weapons || [], air = w.some(x => x.air), ground = w.some(x => x.ground);
+  return air && ground ? "Ground and air" : air ? "Air only" : ground ? "Ground only" : "";
+};
+const seconds = n => `${n} second${n === 1 ? "" : "s"}`;
+function cardFacts(c) {
+  return [
+    ["Cost", c.cost && "$" + c.cost.toLocaleString("en")],
+    ["Build time", c.time && seconds(c.time)],
+    ["Health", c.health],
+    ["Speed", c.speed],
+    ["Range", range(c) || null],
+    ["Attacks", targets(c)],
+    ["Built at", c.builtAt?.join(" or ")]
+  ].filter(([, v]) => v);
+}
+function unitCard(u) {
+  if (bios[u.code]) return bioCard(bios[u.code]);
+  const c = cards[u.code];
+  if (!c) return [];
+  return [el("dl", { className: "card" }, ...cardFacts(c).map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })))),
+    ...(c.lines ? [el("p", { className: "vs" }, ...c.lines.map(t => el("span", { textContent: t })))] : [])];
+}
+
+function bioCard(b) {
+  const facts = [["Rank", b.rank], ["Branch", b.branch], ["Speciality", b.strategy], ["Age", b.age], ["Born", b.birthplace]]
+    .filter(([, v]) => v && !/^(Unknown|Not Applicable|\.)$/.test(v));
+  return [el("dl", { className: "card" }, ...facts.map(([k, v]) => el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v }))))];
 }
 
 function group(u, name, lines) {
@@ -335,6 +382,11 @@ function play(u, l, part = 1) {
     if (e.name === "NotAllowedError") toast(el("button", { textContent: "Play sound", onclick: () => play(u, l, part) }), 30000);
     else toast("That sound didn't load.");
   });
+  const face = $(".hero .portrait img");
+  if (face && u.kind === "General" && current === u) {
+    const mood = l.actions.includes("Victory") ? "_win" : l.actions.includes("Defeat") ? "_lose" : "";
+    face.src = `images/${u.image}${mood}.webp`;
+  }
   if ($("#line")) {
     $("#line").textContent = label(l);
     $("#copy").onclick = () => copy(link(u, l));
@@ -427,6 +479,7 @@ function stepUnit(by) {
 }
 
 function pressNumber(n) {
+  if (quizRunning() && quiz.mode === "trivia") return quiz.phase === "ask" && document.querySelectorAll("#quiz .answers button")[n - 1]?.click();
   if (quizRunning()) return quiz.mode === "who" && quiz.phase === "ask" && FACTIONS[n - 1] && chooseFaction(FACTIONS[n - 1]);
   const orders = document.querySelectorAll(".random button");
   (orders.length ? orders : document.querySelectorAll("#content .quote"))[n - 1]?.click();
@@ -465,7 +518,7 @@ function quizPool() {
     for (const key of [l.file, wordsOf(label(l)).join(" ")])
       speakers.set(key, (speakers.get(key) || new Set()).add(u));
   return units.flatMap(u => {
-    const names = [u, ...u.variants].flatMap(x => wordsOf(x.name)).filter(w => w.length > 2);
+    const names = [u, ...u.variants].flatMap(x => wordsOf(x.name)).filter(w => w.length > 2 && !["general", "prince"].includes(w));
     const seen = new Set();
     return [u, ...u.variants].flatMap(x => linesIn(x.groups).map(l => ({ u, l, as: x.name }))).filter(({ l }) => {
       const words = spoken(l) ? wordsOf(label(l)) : [];
@@ -517,12 +570,14 @@ function today() {
 }
 const isDate = code => code.includes("-");
 const dateName = code => new Date(code + "T12:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
-const quizName = () => quiz.mode === "finish" ? "finish the quote quiz" : isDate(quiz.code) ? `quiz for ${dateName(quiz.code)}` : "quiz";
-const bestKey = mode => mode === "finish" ? "quizBestFinish" : "quizBest";
+const quizName = () => quiz.mode === "finish" ? "finish the quote quiz" : quiz.mode === "trivia" ? "unit trivia quiz" : isDate(quiz.code) ? `quiz for ${dateName(quiz.code)}` : "quiz";
+const bestKey = mode => ({ finish: "quizBestFinish", trivia: "quizBestTrivia" })[mode] || "quizBest";
+const PREFIX = { who: "", finish: "finish-", trivia: "trivia-" };
+const TITLE = { who: "Who said it?", finish: "Finish the quote", trivia: "Unit trivia" };
 
 function setUpQuiz(mode, code) {
   endQuiz();
-  quiz = { phase: "intro", mode, code, questions: questionsFor(code, mode), answers: [], index: 0, choice: null, hints: 0 };
+  quiz = { phase: "intro", mode, code, questions: mode === "trivia" ? triviaFor(code) : questionsFor(code, mode), answers: [], index: 0, choice: null, hints: 0 };
   // Load every portrait now, so switching faction mid-question is instant
   quiz.portraits = units.map(u => img(u.image));
   stopSounds();
@@ -539,15 +594,17 @@ function startQuiz(mode, code = newCode()) {
 // the date as the code, and "finish-" at the front means finish the quote.
 function showQuiz(challenge = "") {
   if (challenge === "daily") challenge = today();
-  const [, finish, code, beat] = challenge.toLowerCase().match(/^(finish-)?(\d{4}-\d\d-\d\d|[a-z0-9]{5})(?:-(10|[0-9]))?$/) || [];
+  const [, prefix, code, beat] = challenge.toLowerCase().match(/^(finish-|trivia-)?(\d{4}-\d\d-\d\d|[a-z0-9]{5})(?:-(10|[0-9]))?$/) || [];
   if (!code) return showQuizMenu();
-  setUpQuiz(finish ? "finish" : "who", code);
+  const mode = prefix ? prefix.slice(0, -1) : "who";
+  setUpQuiz(mode, code);
   history.replaceState(null, "", "?quiz=" + challenge);
   quizScreen([mainButton("Start quiz", askQuestion), menuButton()],
-    el("h2", { textContent: finish ? "Finish the quote" : "Who said it?" }),
-    el("p", { textContent: finish
-      ? "You'll see 10 lines with the last word missing, and hear how each one starts. Type the missing word."
-      : "You'll hear 10 lines. Pick the unit that said each one from the bar below." }),
+    el("h2", { textContent: TITLE[mode] }),
+    el("p", { textContent: {
+      finish: "You'll see 10 lines with the last word missing, and hear how each one starts. Type the missing word.",
+      trivia: "10 questions about the units: what they cost, how tough they are and where they're built.",
+      who: "You'll hear 10 lines. Pick the unit that said each one from the bar below." }[mode] }),
     ...(isDate(code) ? [el("p", { className: "quiz-note", textContent: `The quiz for ${dateName(code)}` })] : []),
     ...(beat ? [el("p", { className: "quiz-note", textContent: `Score to beat on these lines: ${beat} out of ${QUIZ_LENGTH}` })] : []));
 }
@@ -565,7 +622,8 @@ function showQuizMenu() {
   quizScreen([
       mainButton("Today's quiz", () => startQuiz("who", today())),
       el("button", { className: "replay", textContent: "Random quiz", onclick: () => startQuiz("who") }),
-      el("button", { className: "replay", textContent: "Finish the quote", onclick: () => startQuiz("finish") })],
+      el("button", { className: "replay", textContent: "Finish the quote", onclick: () => startQuiz("finish") }),
+      el("button", { className: "replay", textContent: "Unit trivia", onclick: () => startQuiz("trivia") })],
     el("h2", { textContent: "Quiz" }),
     el("dl", { className: "modes" },
       el("dt", { textContent: "Today's quiz" }),
@@ -574,7 +632,9 @@ function showQuizMenu() {
       el("dt", { textContent: "Random quiz" }),
       el("dd", { textContent: "The same, with 10 new lines every time." + best("who") }),
       el("dt", { textContent: "Finish the quote" }),
-      el("dd", { textContent: "Hear how a line starts, then type its last word." + best("finish") })));
+      el("dd", { textContent: "Hear how a line starts, then type its last word." + best("finish") }),
+      el("dt", { textContent: "Unit trivia" }),
+      el("dd", { textContent: "Answer questions about costs, health, speed and more, using the numbers from the game." + best("trivia") })));
 }
 
 // Every screen keeps its buttons in one row above the command bar, with the main one first
@@ -584,7 +644,7 @@ function quizScreen(buttons, ...kids) {
   document.body.classList.add("quiz-open");
   document.body.classList.toggle("quizzing", quizRunning());
   $("#quiz-button").textContent = quizRunning() ? "Leave quiz" : "Quiz";
-  if (quiz.phase !== "intro") $("#quiz .go").focus({ preventScroll: true });
+  if (quiz.phase !== "intro") $("#quiz .go")?.focus({ preventScroll: true });
 }
 // The main button changes meaning in place, so ignore the second half of a double click
 function mainButton(textContent, action) {
@@ -620,6 +680,7 @@ function askQuestion() {
   quiz.phase = "ask";
   quiz.choice = null;
   if (quiz.mode === "finish") return askWord(question);
+  if (quiz.mode === "trivia") return askTrivia(question);
   const { u, l } = question;
   markUnit(null);
   const lock = mainButton("Lock in", () => reveal(quiz.choice === u, quiz.choice.name));
@@ -705,7 +766,7 @@ function reveal(right, said) {
 
 function finishQuiz() {
   const { mode, code, questions, answers } = quiz, right = score(), total = questions.length;
-  const query = `?quiz=${mode === "finish" ? "finish-" : ""}${code}-${right}`;
+  const query = `?quiz=${PREFIX[mode]}${code}-${right}`;
   const message = `I got ${right} out of ${total}${hintsUsed()} on the ZH Soundboard ${quizName()}. Beat me: `;
   const best = readStored(bestKey(mode)), newBest = best === null || right > best;
   if (newBest) store(bestKey(mode), right);
@@ -723,8 +784,139 @@ function finishQuiz() {
     el("div", { className: "tiles" }, ...questions.map(({ u, l }, i) =>
       el("div", { className: "tile" }, portrait(u), el("div", {},
         el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
-        row(l, quote(u, l)),
+        l ? row(l, quote(u, l)) : el("p", { textContent: questions[i].prompt }),
         el("p", { className: answers[i].right ? "right" : "wrong", textContent: answers[i].right ? "You got it" : answers[i].said ? `You said ${answers[i].said}` : "Skipped" }))))));
+}
+
+// --- Unit trivia: questions built from the game's unit files ---
+
+// A seeded random number generator, so a trivia code always gives the same questions
+function seeded(text) {
+  let a = hash(text);
+  return () => {
+    a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const money = n => "$" + n.toLocaleString("en");
+
+const TRIVIA = [
+  // Two units, pick the one with more of something
+  ...[["cost", "Which costs more?", money],
+      ["health", "Which has more health?", n => `${n} health`],
+      ["speed", "Which is faster?", n => `speed ${n}`],
+      ["time", "Which takes longer to build?", seconds]].map(([key, prompt, show]) => (r, pool) => {
+    const [a, b] = takeUnits(r, pool.filter(u => cards[u.code][key]), 2, (x, y) => cards[x.code][key] !== cards[y.code][key]);
+    if (!b) return null;
+    const win = cards[a.code][key] > cards[b.code][key] ? a : b;
+    return { prompt, u: win, options: [a, b].map(u => ({ u, right: u === win })),
+      fact: [a, b].map(u => `${u.name}: ${show(cards[u.code][key])}`).join(". ") + "." };
+  }),
+  // What does it cost?
+  (r, pool) => {
+    const [u] = takeUnits(r, pool.filter(u => cards[u.code].cost), 1);
+    const cost = cards[u.code].cost, prices = [...new Set(pool.map(x => cards[x.code].cost).filter(c => c && c !== cost))];
+    const wrong = shuffle(r, prices).slice(0, 3);
+    return { prompt: `How much does the ${u.name} cost?`, u, show: u,
+      options: shuffle(r, [cost, ...wrong]).map(c => ({ label: money(c), right: c === cost })), fact: `The ${u.name} costs ${money(cost)}.` };
+  },
+  // Where is it built?
+  (r, pool) => {
+    const [u] = takeUnits(r, pool.filter(u => cards[u.code].builtAt?.length === 1), 1);
+    const at = cards[u.code].builtAt[0];
+    const places = [...new Set(pool.filter(x => x.faction === u.faction).flatMap(x => cards[x.code].builtAt || []))].filter(p => p !== at);
+    if (places.length < 2) return null;
+    return { prompt: `Where is the ${u.name} built?`, u, show: u,
+      options: shuffle(r, [at, ...shuffle(r, places).slice(0, 3)]).map(p => ({ label: p, right: p === at })), fact: `The ${u.name} comes from the ${at}.` };
+  },
+  // Which one can shoot down aircraft?
+  (r, pool) => {
+    const armed = pool.filter(u => cards[u.code].weapons?.length && !["Aircraft"].includes(u.kind));
+    const [yes] = takeUnits(r, armed.filter(u => cards[u.code].weapons.some(w => w.air)), 1);
+    const no = takeUnits(r, armed.filter(u => !cards[u.code].weapons.some(w => w.air)), 2);
+    if (!yes || no.length < 2) return null;
+    return { prompt: "Which of these can attack aircraft?", u: yes,
+      options: shuffle(r, [yes, ...no]).map(u => ({ u, right: u === yes })), fact: `Of these, only the ${yes.name} can fire at aircraft.` };
+  },
+  // Name the unit from its description
+  (r, pool) => {
+    const text = u => cards[u.code].lines?.join(" ");
+    const counts = new Map();
+    for (const u of pool) if (text(u)) counts.set(text(u), (counts.get(text(u)) || 0) + 1);
+    const [u] = takeUnits(r, pool.filter(u => text(u) && counts.get(text(u)) === 1), 1);
+    const others = takeUnits(r, pool.filter(x => x.faction === u.faction && x !== u && text(x) !== text(u)), 3);
+    return { prompt: "Which unit is this?", quote: cards[u.code].lines, u,
+      options: shuffle(r, [u, ...others]).map(x => ({ u: x, right: x === u })), fact: `That's how the game describes the ${u.name}.` };
+  },
+  // Which general is which?
+  (r) => {
+    const gens = units.filter(u => bios[u.code]?.strategy && !/unknown/i.test(bios[u.code].strategy));
+    const [u] = takeUnits(r, gens, 1);
+    const others = takeUnits(r, gens.filter(x => x !== u), 3);
+    return { prompt: `Which general's speciality is ${bios[u.code].strategy.toLowerCase()}?`, u,
+      options: shuffle(r, [u, ...others]).map(x => ({ u: x, right: x === u })), fact: `${u.name}: ${bios[u.code].strategy}.` };
+  }
+];
+
+function shuffle(r, list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+// Pick n different units, each passing ok() against the ones already picked
+function takeUnits(r, pool, n, ok = () => true) {
+  const picked = [];
+  for (const u of shuffle(r, pool)) {
+    if (picked.length === n) break;
+    if (!picked.includes(u) && picked.every(p => ok(p, u))) picked.push(u);
+  }
+  return picked;
+}
+
+function triviaFor(code) {
+  const r = seeded("trivia" + code);
+  const pool = units.filter(u => inQuiz(u) && cards[u.code]);
+  const questions = [], kinds = shuffle(r, TRIVIA.map((_, i) => i));
+  for (let i = 0; questions.length < QUIZ_LENGTH && i < 100; i++) {
+    const q = TRIVIA[kinds[i % kinds.length]](r, pool);
+    if (q && !questions.some(x => x.prompt === q.prompt && x.u === q.u)) questions.push(q);
+  }
+  return questions;
+}
+
+function askTrivia(q) {
+  setFaction(q.u.faction);
+  markUnit(null);
+  quizScreen([el("button", { className: "replay", textContent: "Skip", onclick: () => revealTrivia(null) })],
+    progress(),
+    el("h2", { textContent: q.prompt }),
+    ...(q.show ? [el("div", { className: "hero" }, portrait(q.show), el("div", {}))] : []),
+    ...(q.quote ? [el("p", { className: "vs big" }, ...q.quote.map(t => el("span", { textContent: t })))] : []),
+    el("div", { className: "answers" }, ...q.options.map((o, i) => el("button", {
+      className: o.u ? "answer unit-answer" : "answer", onclick: () => revealTrivia(o), data: { key: i + 1 }
+    }, ...(o.u ? [portrait(o.u)] : []), el("span", { textContent: o.label || o.u.name })))));
+}
+
+function revealTrivia(choice) {
+  const q = quiz.questions[quiz.index], right = !!choice?.right;
+  quiz.answers.push({ right, said: choice ? choice.label || choice.u.name : "" });
+  quiz.phase = "reveal";
+  markUnit(q.u);
+  const last = quiz.answers.length === quiz.questions.length;
+  const answer = q.options.find(o => o.right);
+  quizScreen([mainButton(last ? "See your score" : "Next", () => {
+      if (last) return finishQuiz();
+      quiz.index++;
+      askQuestion();
+    }), el("button", { className: "replay", textContent: `Open ${q.u.name}`, onclick: () => showUnit(q.u, true) })],
+    progress(),
+    el("h2", { className: right ? "right" : "wrong", textContent: right ? "Correct!" : `It was ${answer.label || answer.u.name}` }),
+    el("p", { className: "line", textContent: q.fact }),
+    el("div", { className: "answers" }, ...q.options.map(o => el("div", {
+      className: "answer" + (o.right ? " is-right" : o === choice ? " is-wrong" : "") + (o.u ? " unit-answer" : "")
+    }, ...(o.u ? [portrait(o.u)] : []), el("span", { textContent: o.label || o.u.name })))));
 }
 
 $("#quiz-button").addEventListener("click", () => quizRunning() ? showUnit(current) : showQuizMenu());

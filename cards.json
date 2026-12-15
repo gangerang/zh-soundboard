@@ -1,0 +1,1228 @@
+{
+ "Ranger": {
+  "lines": [
+   "Strong vs. infantry",
+   "Weak vs. light vehicles"
+  ],
+  "cost": 225,
+  "time": 5.0,
+  "health": 180,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 5.0,
+    "range": 100.0,
+    "dps": 16.7,
+    "air": false,
+    "ground": true,
+    "type": "SMALL_ARMS"
+   }
+  ]
+ },
+ "MissileDefender": {
+  "lines": [
+   "Use special laser-guided attack to rapid-fire missiles",
+   "Strong vs. tanks, aircraft",
+   "Weak vs. infantry"
+  ],
+  "cost": 300,
+  "time": 5.0,
+  "health": 100,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 40.0,
+    "range": 175.0,
+    "dps": 40.0,
+    "air": true,
+    "ground": true,
+    "type": "INFANTRY_MISSILE"
+   },
+   {
+    "damage": 40.0,
+    "range": 300.0,
+    "dps": 80.0,
+    "air": true,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "CrusaderTank": {
+  "lines": [
+   "Strong vs. vehicles, buildings",
+   "Weak vs. aircraft, missile armed infantry"
+  ],
+  "cost": 900,
+  "time": 10.0,
+  "health": 480,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 60.0,
+    "range": 150.0,
+    "dps": 30.0,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "Tomahawk": {
+  "lines": [
+   "Strong vs. base defenses",
+   "Weak vs. tanks, aircraft, light vehicles"
+  ],
+  "cost": 1200,
+  "time": 20.0,
+  "health": 180,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 150.0,
+    "range": 350.0,
+    "dps": 150000.0,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "Raptor": {
+  "lines": [
+   "Can engage ground or air targets",
+   "Strong vs. aircraft, tanks, light vehicles",
+   "Weak vs. missile-armed infantry, anti-air defenses"
+  ],
+  "cost": 1400,
+  "time": 20.0,
+  "health": 160,
+  "speed": 175,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 100.0,
+    "range": 320.0,
+    "dps": 47.3,
+    "air": true,
+    "ground": true,
+    "type": "JET_MISSILES"
+   }
+  ]
+ },
+ "Comanche": {
+  "lines": [
+   "Fires missiles and cannon. Re-arms in the air",
+   "Strong vs. tanks, light vehicles, infantry",
+   "Weak vs. missile-armed infantry, anti-air defenses"
+  ],
+  "cost": 1500,
+  "time": 20.0,
+  "health": 220,
+  "speed": 120,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 6.0,
+    "range": 200.0,
+    "dps": 60.0,
+    "air": true,
+    "ground": true,
+    "type": "COMANCHE_VULCAN"
+   },
+   {
+    "damage": 50.0,
+    "range": 200.0,
+    "dps": 12.1,
+    "air": false,
+    "ground": true,
+    "type": "JET_MISSILES"
+   }
+  ]
+ },
+ "Chinook": {
+  "lines": [
+   "Transport helicopter. Collects supplies. Works with Rangers to perform Combat Drop attack"
+  ],
+  "cost": 1200,
+  "time": 10.0,
+  "health": 300,
+  "speed": 150,
+  "builtAt": [
+   "Supply Center"
+  ]
+ },
+ "Aurora": {
+  "lines": [
+   "Super-sonic attack makes Aurora immune to enemy fire. After super-sonic attack, Aurora speed is reduced to 50%",
+   "Strong vs. buildings",
+   "Weak vs. fighters, anti-air units"
+  ],
+  "cost": 2500,
+  "time": 30.0,
+  "health": 80,
+  "speed": 180,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 400.0,
+    "range": 300.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "AURORA_BOMB"
+   }
+  ]
+ },
+ "Ambulance": {
+  "lines": [
+   "Heals vehicles and soldiers. Cleans up radiation and toxins"
+  ],
+  "cost": 600,
+  "time": 10.0,
+  "health": 240,
+  "speed": 60,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 100.0,
+    "range": 100.0,
+    "dps": 2500.0,
+    "air": false,
+    "ground": true,
+    "type": "HAZARD_CLEANUP"
+   }
+  ]
+ },
+ "Humvee": {
+  "lines": [
+   "Transport. Infantry inside can use fire-ports to engage the enemy",
+   "Strong vs. infantry",
+   "Weak vs. tanks"
+  ],
+  "cost": 700,
+  "time": 10.0,
+  "health": 240,
+  "speed": 60,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 10.0,
+    "range": 150.0,
+    "dps": 50.0,
+    "air": false,
+    "ground": true,
+    "type": "COMANCHE_VULCAN"
+   }
+  ]
+ },
+ "ColonelBurton": {
+  "lines": [
+   "Camouflaged. Reveals himself when he shoots or plants a bomb",
+   "Build Limit: 1",
+   "Strong vs. Infantry",
+   "Weak vs. Scouts"
+  ],
+  "cost": 1500,
+  "time": 20.0,
+  "health": 200,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 40.0,
+    "range": 125.0,
+    "dps": 171.4,
+    "air": false,
+    "ground": true,
+    "type": "SMALL_ARMS"
+   },
+   {
+    "damage": 10000.0,
+    "range": 3.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "MELEE"
+   }
+  ]
+ },
+ "DozerUSA": {
+  "lines": [
+   "Builds all USA structures and repairs buildings"
+  ],
+  "cost": 1000,
+  "time": 5.0,
+  "health": 250,
+  "speed": 30,
+  "builtAt": [
+   "Command Center"
+  ]
+ },
+ "PaladinTank": {
+  "lines": [
+   "Uses a laser to destroy missiles and enemy infantry",
+   "Strong vs. tanks, buildings, and rockets",
+   "Weak vs. aircraft"
+  ],
+  "cost": 1100,
+  "time": 12.0,
+  "health": 500,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 60.0,
+    "range": 150.0,
+    "dps": 30.0,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "Pathfinder": {
+  "lines": [
+   "Camouflaged while not moving or shooting. Spots hidden enemies",
+   "Strong vs. infantry",
+   "Weak vs. light vehicles, scouts"
+  ],
+  "cost": 600,
+  "time": 10.0,
+  "health": 120,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 100.0,
+    "range": 300.0,
+    "dps": 50.0,
+    "air": false,
+    "ground": true,
+    "type": "SNIPER"
+   }
+  ]
+ },
+ "StealthFighter": {
+  "lines": [
+   "Stealthed while moving",
+   "Strong vs. enemy base defenses",
+   "Weak vs. enemy fighters"
+  ],
+  "cost": 1600,
+  "time": 25.0,
+  "health": 120,
+  "speed": 175,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 100.0,
+    "range": 220.0,
+    "dps": 24.4,
+    "air": false,
+    "ground": true,
+    "type": "STEALTHJET_MISSILES"
+   }
+  ]
+ },
+ "Pilot": {
+  "health": 100,
+  "speed": 30
+ },
+ "RedGuard": {
+  "lines": [
+   "Gains Horde bonus when in groups of 5 or more",
+   "Strong vs. infantry",
+   "Weak vs. vehicles"
+  ],
+  "cost": 300,
+  "time": 10.0,
+  "health": 120,
+  "speed": 25,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 15.0,
+    "range": 100.0,
+    "dps": 15.0,
+    "air": false,
+    "ground": true,
+    "type": "SMALL_ARMS"
+   }
+  ]
+ },
+ "TankHunter": {
+  "lines": [
+   "Special TNT attack",
+   "Gains Horde bonus when in groups of 5 or more",
+   "Strong vs. tanks",
+   "Weak vs. infantry"
+  ],
+  "cost": 300,
+  "time": 5.0,
+  "health": 100,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 40.0,
+    "range": 175.0,
+    "dps": 40.0,
+    "air": true,
+    "ground": true,
+    "type": "INFANTRY_MISSILE"
+   }
+  ]
+ },
+ "BattleMasterTank": {
+  "lines": [
+   "Gains Horde bonus when in groups of 5 or more",
+   "Strong vs. tanks, buildings",
+   "Weak vs. infantry, aircraft"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 400,
+  "speed": 25,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 60.0,
+    "range": 150.0,
+    "dps": 30.0,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "InfernoCannon": {
+  "lines": [
+   "Creates a fire-storm in large groups",
+   "Strong vs. base defenses, infantry",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 900,
+  "time": 15.0,
+  "health": 120,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 30.0,
+    "range": 300.0,
+    "dps": 7.5,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "Mig": {
+  "lines": [
+   "Creates a fire-storm in large groups",
+   "Strong vs. tanks, light vehicles",
+   "Weak vs. missile armed infantry, anti-air defenses"
+  ],
+  "cost": 1200,
+  "time": 10.0,
+  "health": 160,
+  "speed": 160,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 75.0,
+    "range": 320.0,
+    "dps": 18.1,
+    "air": true,
+    "ground": true,
+    "type": "JET_MISSILES"
+   }
+  ]
+ },
+ "DragonTank": {
+  "lines": [
+   "Can burn soldiers out of buildings. Can create a wall of flame",
+   "Strong vs. infantry, buildings",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 280,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 10.0,
+    "range": 75.0,
+    "dps": 250.0,
+    "air": false,
+    "ground": true,
+    "type": "FLAME"
+   },
+   {
+    "damage": 10.0,
+    "range": 25.0,
+    "dps": 250.0,
+    "air": false,
+    "ground": true,
+    "type": "FLAME"
+   }
+  ]
+ },
+ "Hacker": {
+  "lines": [
+   "Can disable enemy buildings with a computer virus or can hack into the internet to steal money",
+   "Strong vs. buildings",
+   "Weak vs. infantry, vehicles"
+  ],
+  "cost": 625,
+  "time": 20.0,
+  "health": 100,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ]
+ },
+ "TroopCrawler": {
+  "lines": [
+   "Transport. Comes with 8 Red Guard. Detects stealth units",
+   "Strong vs. infantry, buildings",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 1400,
+  "time": 15.0,
+  "health": 240,
+  "speed": 40,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 1e-05,
+    "range": 175.0,
+    "dps": 0.0,
+    "air": false,
+    "ground": true,
+    "type": "DEPLOY"
+   }
+  ]
+ },
+ "OverlordTank": {
+  "lines": [
+   "Strong vs. vehicles, buildings",
+   "Weak vs. rocket-armed infantry, aircraft"
+  ],
+  "cost": 2000,
+  "time": 20.0,
+  "health": 1100,
+  "speed": 20,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 80.0,
+    "range": 175.0,
+    "dps": 69.6,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "GattlingTank": {
+  "lines": [
+   "Strong vs. infantry, aircraft",
+   "Weak vs. tanks"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 300,
+  "speed": 40,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 15.0,
+    "range": 150.0,
+    "dps": 37.5,
+    "air": false,
+    "ground": true,
+    "type": "Gattling"
+   },
+   {
+    "damage": 12.0,
+    "range": 350.0,
+    "dps": 30.0,
+    "air": true,
+    "ground": false,
+    "type": "SMALL_ARMS"
+   }
+  ]
+ },
+ "BlackLotus": {
+  "lines": [
+   "Captures enemy buildings, steals cash from enemy supply centers and disables enemy vehicles. Camouflaged unless using an ability",
+   "Strong vs. buildings, vehicles",
+   "Weak vs. scout units"
+  ],
+  "cost": 1500,
+  "time": 20.0,
+  "health": 200,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ]
+ },
+ "SupplyTruck": {
+  "lines": [
+   "Gathers supplies"
+  ],
+  "cost": 600,
+  "time": 10.0,
+  "health": 300,
+  "speed": 40,
+  "builtAt": [
+   "Supply Center"
+  ]
+ },
+ "DozerChina": {
+  "lines": [
+   "Builds all Chinese structures and repairs buildings"
+  ],
+  "cost": 1000,
+  "time": 5.0,
+  "health": 250,
+  "speed": 30,
+  "builtAt": [
+   "Command Center"
+  ]
+ },
+ "NukeCannon": {
+  "lines": [
+   "Strong vs. buildings, infantry",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 1600,
+  "time": 20.0,
+  "health": 240,
+  "speed": 20,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 400.0,
+    "range": 350.0,
+    "dps": 40.0,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   },
+   {
+    "damage": 1.0,
+    "range": 350.0,
+    "dps": 0.1,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "Rebel": {
+  "lines": [
+   "Strong vs. infantry",
+   "Weak vs. tanks, light vehicles"
+  ],
+  "cost": 150,
+  "time": 5.0,
+  "health": 120,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 5.0,
+    "range": 100.0,
+    "dps": 16.7,
+    "air": false,
+    "ground": true,
+    "type": "SMALL_ARMS"
+   }
+  ]
+ },
+ "Terrorist": {
+  "lines": [
+   "Suicide soldier",
+   "Strong vs. tanks, buildings",
+   "Weak vs. infantry, light vehicles"
+  ],
+  "cost": 200,
+  "time": 5.0,
+  "health": 120,
+  "speed": 25,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 999999.0,
+    "range": 1.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "ScorpionTank": {
+  "lines": [
+   "Strong vs. light vehicles",
+   "Weak vs. rocket soldiers, aircraft"
+  ],
+  "cost": 600,
+  "time": 7.0,
+  "health": 370,
+  "speed": 40,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 20.0,
+    "range": 150.0,
+    "dps": 20.0,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "RocketBuggy": {
+  "lines": [
+   "Strong vs. buildings",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 900,
+  "time": 10.0,
+  "health": 120,
+  "speed": 90,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 20.0,
+    "range": 300.0,
+    "dps": 17.1,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "RadarVan": {
+  "lines": [
+   "Provides Radar. Can spot hidden enemy units"
+  ],
+  "cost": 500,
+  "time": 10.0,
+  "health": 200,
+  "speed": 40,
+  "builtAt": [
+   "Arms Dealer"
+  ]
+ },
+ "ToxinTractor": {
+  "lines": [
+   "Clears buildings of enemy soldiers. Contaminates terrain",
+   "Can upgrade weapon with scavenged parts from enemy kills",
+   "Strong vs. infantry",
+   "Weak vs. tanks, aircraft, base defenses"
+  ],
+  "cost": 600,
+  "time": 5.0,
+  "health": 240,
+  "speed": 30,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 10.0,
+    "range": 100.0,
+    "dps": 250.0,
+    "air": false,
+    "ground": true,
+    "type": "POISON"
+   }
+  ]
+ },
+ "Technical": {
+  "lines": [
+   "Can upgrade weapon with scavenged parts from enemy kills",
+   "Strong vs. infantry",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 500,
+  "time": 5.0,
+  "health": 180,
+  "speed": 90,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 10.0,
+    "range": 150.0,
+    "dps": 50.0,
+    "air": false,
+    "ground": true,
+    "type": "Gattling"
+   }
+  ]
+ },
+ "BombTruck": {
+  "lines": [
+   "Can disguise to look like any vehicle, friend or foe",
+   "Strong vs. infantry, buildings",
+   "Weak vs. Scouts"
+  ],
+  "cost": 1200,
+  "time": 15.0,
+  "health": 220,
+  "speed": 50,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 999999.0,
+    "range": 1.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "QuadCannon": {
+  "lines": [
+   "Can upgrade weapon with scavenged parts from enemy kills",
+   "Strong vs. infantry, aircraft",
+   "Weak vs. tanks"
+  ],
+  "cost": 700,
+  "time": 6.0,
+  "health": 300,
+  "speed": 40,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 10.0,
+    "range": 150.0,
+    "dps": 100.0,
+    "air": false,
+    "ground": true,
+    "type": "SMALL_ARMS"
+   },
+   {
+    "damage": 5.0,
+    "range": 350.0,
+    "dps": 50.0,
+    "air": true,
+    "ground": false,
+    "type": "SMALL_ARMS"
+   }
+  ]
+ },
+ "Worker": {
+  "lines": [
+   "Builds all GLA structures. Repairs buildings and collects supplies"
+  ],
+  "cost": 200,
+  "time": 3.0,
+  "health": 100,
+  "speed": 25,
+  "builtAt": [
+   "Command Center",
+   "Supply Stash"
+  ]
+ },
+ "Hijacker": {
+  "lines": [
+   "Can capture any enemy vehicle. Camouflaged",
+   "Strong vs. tanks, vehicles",
+   "Weak vs. infantry, scouts"
+  ],
+  "cost": 400,
+  "time": 10.0,
+  "health": 100,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ]
+ },
+ "JarmenKell": {
+  "lines": [
+   "Is camouflaged. Can hide inside civilian buildings to snipe at enemy soldiers. Can kill the crew of enemy vehicles making them vulnerable to capture",
+   "Strong vs. infantry, vehicles",
+   "Weak vs. Scouts"
+  ],
+  "cost": 1500,
+  "time": 20.0,
+  "health": 200,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 180.0,
+    "range": 225.0,
+    "dps": 180.0,
+    "air": false,
+    "ground": true,
+    "type": "SNIPER"
+   },
+   {
+    "damage": 1.0,
+    "range": 225.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "KILL_PILOT"
+   }
+  ]
+ },
+ "ScudLauncher": {
+  "lines": [
+   "Can be equipped with either an explosive or biological warhead",
+   "Strong vs. buildings, infantry",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 1200,
+  "time": 15.0,
+  "health": 180,
+  "speed": 20,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 300.0,
+    "range": 350.0,
+    "dps": 300000.0,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   },
+   {
+    "damage": 200.0,
+    "range": 350.0,
+    "dps": 200000.0,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "MarauderTank": {
+  "lines": [
+   "Can upgrade weapon with scavenged parts from enemy kills",
+   "Strong vs. buildings, light vehicles",
+   "Weak vs. rocket soldiers, aircraft"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 500,
+  "speed": 40,
+  "builtAt": [
+   "Arms Dealer"
+  ],
+  "weapons": [
+   {
+    "damage": 60.0,
+    "range": 170.0,
+    "dps": 30.0,
+    "air": false,
+    "ground": true,
+    "type": "ARMOR_PIERCING"
+   }
+  ]
+ },
+ "RPGTrooper": {
+  "lines": [
+   "Strong vs. tanks",
+   "Weak vs. infantry"
+  ],
+  "cost": 300,
+  "time": 5.0,
+  "health": 100,
+  "speed": 20,
+  "builtAt": [
+   "Barracks"
+  ],
+  "weapons": [
+   {
+    "damage": 40.0,
+    "range": 175.0,
+    "dps": 40.0,
+    "air": true,
+    "ground": true,
+    "type": "INFANTRY_MISSILE"
+   }
+  ]
+ },
+ "AngryMob": {
+  "lines": [
+   "Strong vs. infantry, vehicles",
+   "Weak vs. flame, toxins, flash-bang grenades"
+  ],
+  "cost": 800,
+  "time": 15.0,
+  "speed": 18,
+  "builtAt": [
+   "Barracks"
+  ]
+ },
+ "StingerSoldier": {
+  "cost": 100,
+  "time": 1.0,
+  "health": 100,
+  "speed": 20,
+  "weapons": [
+   {
+    "damage": 20.0,
+    "range": 225.0,
+    "dps": null,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   },
+   {
+    "damage": 30.0,
+    "range": 400.0,
+    "dps": null,
+    "air": true,
+    "ground": false,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "Saboteur": {
+  "lines": [
+   "Non-combat infiltration unit. Can temporarily disable enemy buildings"
+  ],
+  "cost": 800,
+  "time": 15.0,
+  "health": 120,
+  "speed": 30,
+  "builtAt": [
+   "Barracks"
+  ]
+ },
+ "Avenger": {
+  "lines": [
+   "Uses a laser to destroy missiles and aircraft",
+   "Strong vs. missiles, aircraft",
+   "Weak vs. vehicles, infantry"
+  ],
+  "cost": 2000,
+  "time": 10.0,
+  "health": 300,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 200.0,
+    "range": 200.0,
+    "dps": 1000.0,
+    "air": false,
+    "ground": true,
+    "type": "STATUS"
+   }
+  ]
+ },
+ "BattleBus": {
+  "lines": [
+   "Can load it up with 8 infantry",
+   "Strong vs. infantry, buildings"
+  ],
+  "cost": 1000,
+  "time": 15.0,
+  "health": 400,
+  "speed": 70,
+  "builtAt": [
+   "Arms Dealer"
+  ]
+ },
+ "CombatCycle": {
+  "lines": [
+   "Fast and versatile",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 500,
+  "time": 4.0,
+  "health": 100,
+  "speed": 120,
+  "builtAt": [
+   "Arms Dealer"
+  ]
+ },
+ "Helix": {
+  "lines": [
+   "Heavy lift transport",
+   "upgrades with base defense structures and Napalm Bomb",
+   "Strong vs. tanks, light vehicles",
+   "Weak vs. missile armed infantry, anti-air defenses"
+  ],
+  "cost": 1500,
+  "time": 20.0,
+  "health": 300,
+  "speed": 75,
+  "builtAt": [
+   "Air Field"
+  ],
+  "weapons": [
+   {
+    "damage": 6.0,
+    "range": 115.0,
+    "dps": 60.0,
+    "air": true,
+    "ground": true,
+    "type": "COMANCHE_VULCAN"
+   }
+  ]
+ },
+ "ListeningOutpost": {
+  "lines": [
+   "Transport. Detects stealth units",
+   "Weak vs. tanks, aircraft"
+  ],
+  "cost": 800,
+  "time": 15.0,
+  "health": 240,
+  "speed": 40,
+  "builtAt": [
+   "War Factory"
+  ]
+ },
+ "MicrowaveTank": {
+  "lines": [
+   "Strong vs. base defenses",
+   "Weak vs. tanks, aircraft, light vehicles"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 480,
+  "speed": 30,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 50.0,
+    "range": 200.0,
+    "dps": 500.0,
+    "air": false,
+    "ground": true,
+    "type": "SUBDUAL_BUILDING"
+   },
+   {
+    "damage": 1.0,
+    "range": 125.0,
+    "dps": 10.0,
+    "air": false,
+    "ground": true,
+    "type": "KILL_GARRISONED"
+   }
+  ]
+ },
+ "SpectreGunship": {
+  "health": 600,
+  "speed": 120,
+  "weapons": [
+   {
+    "damage": 80.0,
+    "range": 2222.0,
+    "dps": 103.0,
+    "air": false,
+    "ground": true,
+    "type": "EXPLOSION"
+   }
+  ]
+ },
+ "ECMTank": {
+  "lines": [
+   "Strong vs. tanks, vehicles",
+   "Weak vs. infantry, aircraft"
+  ],
+  "cost": 800,
+  "time": 10.0,
+  "health": 300,
+  "speed": 40,
+  "builtAt": [
+   "War Factory"
+  ],
+  "weapons": [
+   {
+    "damage": 24.0,
+    "range": 200.0,
+    "dps": 240.0,
+    "air": false,
+    "ground": true,
+    "type": "SUBDUAL_VEHICLE"
+   }
+  ]
+ }
+}

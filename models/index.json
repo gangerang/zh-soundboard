@@ -1,0 +1,1120 @@
+{
+ "CrusaderTank": {
+  "model": "avleopard",
+  "turret": "TURRET",
+  "fire": [
+   "vcruweaa",
+   "vcruweab",
+   "vcruweac"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "Tomahawk": {
+  "model": "avtomahawk",
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vtomweaa"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "Raptor": {
+  "model": "avraptor",
+  "hide": [
+   "BURNERFX01",
+   "BURNERFX02"
+  ],
+  "fire": [
+   "vmigweaa",
+   "vmigweab"
+  ]
+ },
+ "Comanche": {
+  "model": "avcomanche",
+  "hide": [
+   "MISSILEUPGRADE"
+  ],
+  "fire": [
+   "vcomwe2a",
+   "vcomwe2b",
+   "vcomwe2c",
+   "vcomwe2d",
+   "vcomweaa",
+   "vcomweab",
+   "vcomweac"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_ComancheRocketPods",
+     "label": "Comanche Rocket Pods",
+     "group": "Upgrade_ComancheRocketPods"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "Upgrade_ComancheRocketPods"
+     ],
+     "show": [
+      "MISSILEUPGRADE"
+     ],
+     "hide": []
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "Chinook": {
+  "model": "avchinook"
+ },
+ "Aurora": {
+  "model": "avaurora",
+  "hide": [
+   "BURNERFX03",
+   "BURNERFX04"
+  ]
+ },
+ "Ambulance": {
+  "model": "avambulance",
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vtoxlo2a",
+   "vtoxlo2b",
+   "vtoxlo2c",
+   "vtoxlo2d"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "Humvee": {
+  "model": "avhummer",
+  "hide": [
+   "TURRETUP01",
+   "HOUSECOLOR03",
+   "MUZZLEFXUP01"
+  ],
+  "turret": "TURRET",
+  "fire": [
+   "vhumweaa",
+   "vhumweab",
+   "vhumweac",
+   "vhumwead"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaTOWMissile",
+     "label": "TOW Missile",
+     "group": "Upgrade_AmericaTOWMissile"
+    },
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "Upgrade_AmericaTOWMissile"
+     ],
+     "show": [
+      "TURRETUP01",
+      "HOUSECOLOR03"
+     ],
+     "hide": [
+      "TURRET",
+      "MUZZLEFX01"
+     ]
+    }
+   ],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "DozerUSA": {
+  "model": "avconstdoz_a"
+ },
+ "PaladinTank": {
+  "model": "avpaladin",
+  "turret": "TURRET01",
+  "fire": [
+   "vpalweaa",
+   "vpalweab",
+   "vpalweac"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "StealthFighter": {
+  "model": "avstealth",
+  "hide": [
+   "BURNERFX03",
+   "BURNERFX04"
+  ],
+  "fire": [
+   "vmigweaa",
+   "vmigweab"
+  ]
+ },
+ "BattleMasterTank": {
+  "model": "nvbtmstr",
+  "turret": "TURRET01",
+  "fire": [
+   "vbatweaa",
+   "vbatweab",
+   "vbatweac"
+  ]
+ },
+ "InfernoCannon": {
+  "model": "nvinferno",
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vinfweaa",
+   "vinfweab",
+   "vinfweac"
+  ]
+ },
+ "Mig": {
+  "model": "nvmig",
+  "hide": [
+   "BURNERFX01",
+   "BURNERFX02"
+  ],
+  "fire": [
+   "vmigweaa",
+   "vmigweab"
+  ]
+ },
+ "DragonTank": {
+  "model": "nvdragon",
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vdralo2a",
+   "vdralo2c",
+   "vdralo2d"
+  ]
+ },
+ "TroopCrawler": {
+  "model": "nvtcrawler"
+ },
+ "OverlordTank": {
+  "model": "nvovrlrd",
+  "turret": "TURRET01",
+  "fire": [
+   "voveweaa",
+   "voveweab",
+   "voveweac",
+   "vovewead"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_ChinaOverlordGattlingCannon",
+     "label": "Overlord Gattling Cannon",
+     "group": "addon"
+    },
+    {
+     "id": "Upgrade_ChinaOverlordPropagandaTower",
+     "label": "Overlord Propaganda Tower",
+     "group": "addon"
+    },
+    {
+     "id": "Upgrade_ChinaOverlordBattleBunker",
+     "label": "Overlord Battle Bunker",
+     "group": "addon"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_ChinaOverlordGattlingCannon": {
+     "model": "nvovrlrd_g",
+     "bone": "FIREPOINT01"
+    },
+    "Upgrade_ChinaOverlordPropagandaTower": {
+     "model": "nvovrlrd_s",
+     "bone": "FIREPOINT01"
+    },
+    "Upgrade_ChinaOverlordBattleBunker": {
+     "model": "nvovrlrd_b",
+     "bone": "FIREPOINT01"
+    }
+   }
+  }
+ },
+ "GattlingTank": {
+  "model": "nvgatttank",
+  "turret": "TURRET01",
+  "pitch": "TURRETEL01",
+  "fire": [
+   "bgatweaa",
+   "bgatweab",
+   "bgatweac",
+   "bgatwead"
+  ]
+ },
+ "SupplyTruck": {
+  "model": "nvssupplytk",
+  "hide": [
+   "CARGO01"
+  ]
+ },
+ "DozerChina": {
+  "model": "nvconstdoz_a"
+ },
+ "NukeCannon": {
+  "model": "nvnukecn",
+  "hide": [
+   "TURRET01"
+  ],
+  "turret": "TURRET01",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vnukweaa"
+  ]
+ },
+ "ScorpionTank": {
+  "model": "uvlitetank",
+  "hide": [
+   "MISSLERACK01",
+   "MISSLERACK02",
+   "TURRETUP01"
+  ],
+  "turret": "TURRET",
+  "fire": [
+   "vscoweaa",
+   "vscoweab",
+   "vscoweac",
+   "vscowead"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "Upgrade_GLAScorpionRocket",
+     "label": "Scorpion Rocket",
+     "group": "Upgrade_GLAScorpionRocket"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "MISSLERACK01",
+      "MISSLERACK02",
+      "TURRET01"
+     ]
+    },
+    {
+     "when": [
+      "Upgrade_GLAScorpionRocket"
+     ],
+     "show": [
+      "MISSLERACK01",
+      "TURRET01"
+     ],
+     "hide": [
+      "MISSLERACK02",
+      "TURRETUP01"
+     ]
+    },
+    {
+     "when": [
+      "Upgrade_GLAScorpionRocket",
+      "crate1"
+     ],
+     "show": [
+      "MISSLERACK01",
+      "TURRETUP01"
+     ],
+     "hide": [
+      "MISSLERACK02",
+      "TURRET01"
+     ]
+    },
+    {
+     "when": [
+      "Upgrade_GLAScorpionRocket",
+      "crate2"
+     ],
+     "show": [
+      "MISSLERACK01",
+      "MISSLERACK02",
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET01"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "RocketBuggy": {
+  "model": "uvrockbug",
+  "hide": [
+   "TURRETUP01"
+  ],
+  "turret": "TURRET",
+  "fire": [
+   "vrocweaa",
+   "vrocweab",
+   "vrocweac",
+   "vrocwead",
+   "vrocweae",
+   "vrocweaf"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_GLABuggyAmmo",
+     "label": "Rocket Buggy Ammo",
+     "group": "Upgrade_GLABuggyAmmo"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "Upgrade_GLABuggyAmmo"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "RadarVan": {
+  "model": "uvradarvan"
+ },
+ "ToxinTractor": {
+  "model": "uvtoxintrk",
+  "hide": [
+   "TURRETUP01",
+   "TURRETUP02"
+  ],
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vtoxcona",
+   "vtoxconb",
+   "vtoxconc",
+   "vtoxlo2a",
+   "vtoxlo2b",
+   "vtoxlo2c",
+   "vtoxlo2d"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP02"
+     ]
+    },
+    {
+     "when": [
+      "crate2"
+     ],
+     "show": [
+      "TURRETUP02"
+     ],
+     "hide": [
+      "TURRETUP01",
+      "TURRET"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "Technical": {
+  "model": "uvtechtrck",
+  "fire": [
+   "vtecweaa",
+   "vtecweab",
+   "vtecweac",
+   "vtecwead",
+   "vtecweae"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "50CAL"
+     ],
+     "hide": []
+    },
+    {
+     "when": [
+      "crate2"
+     ],
+     "show": [
+      "RPG"
+     ],
+     "hide": []
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "BombTruck": {
+  "model": "uvbmbtruk",
+  "hide": [
+   "BOMBLOAD02",
+   "BOMBLOAD03",
+   "BOMBLOAD04"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_GLABombTruckBioBomb",
+     "label": "Bio-Bomb",
+     "group": "Upgrade_GLABombTruckBioBomb"
+    },
+    {
+     "id": "Upgrade_GLABombTruckHighExplosiveBomb",
+     "label": "High-Explosive Bomb",
+     "group": "Upgrade_GLABombTruckHighExplosiveBomb"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "Upgrade_GLABombTruckBioBomb"
+     ],
+     "show": [
+      "BOMBLOAD02"
+     ],
+     "hide": [
+      "BOMBLOAD01",
+      "BOMBLOAD03",
+      "BOMBLOAD04"
+     ]
+    },
+    {
+     "when": [
+      "Upgrade_GLABombTruckHighExplosiveBomb"
+     ],
+     "show": [
+      "BOMBLOAD03"
+     ],
+     "hide": [
+      "BOMBLOAD01",
+      "BOMBLOAD02",
+      "BOMBLOAD04"
+     ]
+    },
+    {
+     "when": [
+      "Upgrade_GLABombTruckBioBomb",
+      "Upgrade_GLABombTruckHighExplosiveBomb"
+     ],
+     "show": [
+      "BOMBLOAD04"
+     ],
+     "hide": [
+      "BOMBLOAD01",
+      "BOMBLOAD02",
+      "BOMBLOAD03"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "QuadCannon": {
+  "model": "uvquadcann",
+  "hide": [
+   "TURRETUP01",
+   "TURRETUP02",
+   "BARRELFX01",
+   "BARRELFX02",
+   "BARRELFX03",
+   "BARRELFX04"
+  ],
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vquaweaa",
+   "vquaweab",
+   "vquaweac",
+   "vquawead",
+   "vquaweae",
+   "vquaweaf",
+   "vquaweag"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP02",
+      "BARRELUP01FX01",
+      "BARRELUP01FX02",
+      "BARRELUP01FX03",
+      "BARRELUP01FX04"
+     ]
+    },
+    {
+     "when": [
+      "crate2"
+     ],
+     "show": [
+      "TURRETUP02"
+     ],
+     "hide": [
+      "TURRETUP01",
+      "TURRET",
+      "BARRELUP02FX01",
+      "BARRELUP02FX02",
+      "BARRELUP02FX03",
+      "BARRELUP02FX04"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "ScudLauncher": {
+  "model": "uvscudlchr",
+  "hide": [
+   "TURRETUP01",
+   "TURRETUP02"
+  ],
+  "turret": "TURRET",
+  "pitch": "TURRETEL",
+  "fire": [
+   "vscuweaa"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP02"
+     ]
+    },
+    {
+     "when": [
+      "crate2"
+     ],
+     "show": [
+      "TURRETUP02"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP01"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "MarauderTank": {
+  "model": "uvmarauder",
+  "hide": [
+   "TURRETUP01",
+   "TURRETUP02",
+   "BARRELFX01"
+  ],
+  "turret": "TURRET",
+  "fire": [
+   "vmarweaa",
+   "vmarweab",
+   "vmarweac",
+   "vmarwead"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "crate1",
+     "label": "Salvage level 1",
+     "group": "salvage"
+    },
+    {
+     "id": "crate2",
+     "label": "Salvage level 2",
+     "group": "salvage"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "crate1"
+     ],
+     "show": [
+      "TURRETUP01"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP02",
+      "BARRELUP01FX01"
+     ]
+    },
+    {
+     "when": [
+      "crate2"
+     ],
+     "show": [
+      "TURRETUP02"
+     ],
+     "hide": [
+      "TURRET",
+      "TURRETUP01",
+      "BARRELUP02FX01",
+      "BARRELUP02FX02"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "Avenger": {
+  "model": "avavnger",
+  "hide": [
+   "TURRET01"
+  ],
+  "fire": [
+   "vavelo2a",
+   "vavelo2b"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "BattleBus": {
+  "model": "uvbattbus",
+  "hide": [
+   "BUSUP01",
+   "BUSUP02"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "armour1",
+     "label": "Salvaged armour",
+     "group": "armour1"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "armour1"
+     ],
+     "show": [
+      "BUSUP01"
+     ],
+     "hide": [
+      "BUSUP02"
+     ]
+    }
+   ],
+   "addons": {}
+  }
+ },
+ "CombatCycle": {
+  "model": "uvcombike",
+  "hide": [
+   "BOMBBIKE"
+  ]
+ },
+ "Helix": {
+  "model": "nvhelix",
+  "hide": [
+   "BOMBWING"
+  ],
+  "fire": [
+   "vcomwe2a",
+   "vcomwe2b",
+   "vcomwe2c",
+   "vcomwe2d"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_HelixNapalmBomb",
+     "label": "Napalm Bomb",
+     "group": "Upgrade_HelixNapalmBomb"
+    },
+    {
+     "id": "Upgrade_ChinaHelixGattlingCannon",
+     "label": "Helix Gattling Cannon",
+     "group": "addon"
+    },
+    {
+     "id": "Upgrade_ChinaHelixPropagandaTower",
+     "label": "Helix Propaganda Tower",
+     "group": "addon"
+    },
+    {
+     "id": "Upgrade_ChinaHelixBattleBunker",
+     "label": "Helix Battle Bunker",
+     "group": "addon"
+    }
+   ],
+   "rules": [
+    {
+     "when": [
+      "Upgrade_HelixNapalmBomb"
+     ],
+     "show": [
+      "BOMBWING"
+     ],
+     "hide": []
+    }
+   ],
+   "addons": {
+    "Upgrade_ChinaHelixGattlingCannon": {
+     "model": "nvhelix_g",
+     "bone": "CHASSISBONE"
+    },
+    "Upgrade_ChinaHelixPropagandaTower": {
+     "model": "nvhelix_s",
+     "bone": "CHASSISBONE"
+    },
+    "Upgrade_ChinaHelixBattleBunker": {
+     "model": "nvhelix_b",
+     "bone": "CHASSISBONE"
+    }
+   }
+  }
+ },
+ "ListeningOutpost": {
+  "model": "nvloutpost"
+ },
+ "MicrowaveTank": {
+  "model": "avthundrblt",
+  "fire": [
+   "vmiclo2a",
+   "vmiclo2b",
+   "vmiclo2c",
+   "vmiclo2d"
+  ],
+  "upgrades": {
+   "options": [
+    {
+     "id": "Upgrade_AmericaBattleDrone",
+     "label": "Battle Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaScoutDrone",
+     "label": "Scout Drone",
+     "group": "drone"
+    },
+    {
+     "id": "Upgrade_AmericaHellfireDrone",
+     "label": "Hellfire Drone",
+     "group": "drone"
+    }
+   ],
+   "rules": [],
+   "addons": {
+    "Upgrade_AmericaBattleDrone": {
+     "model": "avbattledr",
+     "bone": null
+    },
+    "Upgrade_AmericaScoutDrone": {
+     "model": "avscoutdr",
+     "bone": null
+    },
+    "Upgrade_AmericaHellfireDrone": {
+     "model": "avhelldrone",
+     "bone": null
+    }
+   }
+  }
+ },
+ "SpectreGunship": {
+  "model": "avsgunship",
+  "fire": [
+   "bstrweaa",
+   "bstrweab"
+  ]
+ },
+ "ECMTank": {
+  "model": "nvbanshee",
+  "turret": "TURRET01",
+  "fire": [
+   "vfrelo2a",
+   "vfrelo2b",
+   "vfrelo2c",
+   "vfrelo2d"
+  ]
+ }
+}

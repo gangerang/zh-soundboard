@@ -25,6 +25,7 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .portrait[data-tag]::after { content: attr(data-tag); position: absolute; inset: auto 0 0; padding: 2px 3px; background: rgb(0 0 0 / .75); color: #fff; font: 700 11px/1.1 "Sofia Sans", Arial, sans-serif; text-align: center; }
 .portrait img { object-fit: contain; background: #000; }
 .hero .portrait[data-tag]::after { content: none; }
+.face { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .hero img { width: 140px; height: 112px; display: block; border: 2px solid var(--gold); }
 .who { display: flex; gap: 4px 16px; align-items: baseline; flex-wrap: wrap; }
 .hero h2 { margin: 0; font-size: 18px; font-weight: 700; color: var(--gold); }
@@ -179,7 +180,7 @@ footer a { color: inherit; }
   .line { font-size: 28px; min-height: 3em; }
   .hero > div { display: contents; }
   .hero .who, .hero .line { grid-column: 2; }
-  .hero .portrait { grid-row: span 2; }
+  .hero .face { grid-row: span 2; }
   .card, .vs { grid-column: 1 / -1; margin: 0; gap: 2px 16px; }
   .card dt { font-size: 12px; }
 }

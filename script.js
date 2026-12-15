@@ -174,12 +174,12 @@ function renderUnit(u) {
   const main = u.kind === "General" ? CHALLENGE : MAIN;
   const hasMain = main.some(n => u.groups.has(n));
   $("#content").replaceChildren(
-    el("div", { className: "hero" }, portrait(u), el("div", {},
+    el("div", { className: "hero" }, el("span", { className: "face" }, portrait(u),
+      el("a", { className: "copy", id: "view3d", textContent: "View in 3D", href: "viewer.html?unit=" + u.code, hidden: !models[u.code] })), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
         el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy("?unit=" + u.code) }),
         el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
-        el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true }),
-        el("a", { className: "copy", id: "view3d", textContent: "View in 3D", href: "viewer.html?unit=" + u.code, hidden: !models[u.code] })),
+        el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
       el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : hasMain ? "Awaiting orders" : "Never says a word" }),
       ...unitCard(u))),
     el("div", { className: "random" }, ...names.map(n =>

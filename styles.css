@@ -45,9 +45,6 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .random .variant { background: var(--panel); color: var(--text); }
 .random .variant:hover { background: var(--lift); }
 
-.overlap { display: flex; gap: 7px; align-items: center; padding: 8px 6px; color: var(--soft); cursor: pointer; }
-.overlap input { width: 17px; height: 17px; margin: 0; accent-color: var(--gold); }
-.who .overlap { padding: 0; }
 .keys { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .keys { display: revert; }
@@ -61,7 +58,10 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: l
 .section h3 img { width: 50px; height: 40px; margin-right: 10px; vertical-align: middle; }
 .groups { columns: 260px 4; column-gap: 24px; }
 .group { break-inside: avoid; padding-bottom: 18px; }
-.group h4 { margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--soft); }
+/* A long list flows on into the next column, a whole line at a time */
+.group.long { break-inside: auto; }
+.group.long .row { break-inside: avoid; }
+.group h4 { break-after: avoid; margin: 0 0 5px; font-size: 15px; font-weight: 600; color: var(--soft); }
 .row { display: flex; gap: 2px; margin-bottom: 3px; }
 .row .quote { flex: 1; min-width: 0; margin: 0; }
 .star { flex: none; width: 36px; background: var(--panel); border-radius: 2px; text-align: center; color: var(--soft); }

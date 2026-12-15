@@ -26,7 +26,6 @@ const portrait = u => el("span", { className: "portrait", data: u.tag ? { tag: u
 let units, transcripts, cards, bios, models = {}, current, faction, lastPlayed, toastTimer;
 let favourites = readFavourites();
 let quiz = null;
-let overlap = readStored("overlap") === true;
 const playing = new Set();
 
 Promise.all(["units", "voices", "transcripts", "cards", "generals"].map(load)).then(([list, voices, t, c, g]) => {
@@ -185,8 +184,7 @@ function renderUnit(u) {
       ...unitCard(u))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
-      ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) })),
-      overlapToggle()),
+      ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) }))),
     ...section(u.kind === "General" ? "Generals' Challenge" : "Main orders", names.filter(n => main.includes(n))),
     ...section(u.kind === "General" ? "During the battle" : "Everything else", names.filter(n => !main.includes(n))),
     ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
@@ -229,7 +227,7 @@ function bioCard(b) {
 function group(u, name, lines) {
   const wordless = lines.every(l => !spoken(l));
   const counts = {};
-  return el("div", { className: "group" },
+  return el("div", { className: "group" + (lines.length > 8 && !wordless ? " long" : "") },
     el("h4", { textContent: name }),
     el("div", { className: wordless ? "sounds" : "" }, ...lines.map((l, i) => {
       const b = quote(u, l);
@@ -331,7 +329,7 @@ function showBoard(files) {
   else board.append(
     el("div", { className: "who" },
       el("button", { className: "copy", textContent: "Copy link to this board", onclick: () => copy(query) }),
-      ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : []), overlapToggle()),
+      ...(missing.length ? [el("button", { className: "copy", textContent: "Add all to my favourites", onclick: () => { saveFavourites([...favourites, ...missing]); showBoard(files); } })] : [])),
     el("div", { className: "tiles" }, ...[...new Set(found.map(x => x.u))].map(u =>
       el("div", { className: "tile" }, portrait(u), el("div", {},
         el("button", { className: "name", textContent: u.name, onclick: () => showUnit(u) }),
@@ -343,14 +341,6 @@ $("#favourites").addEventListener("click", () => showBoard(favourites));
 
 const link = (u, l) => `?unit=${u.code}&sound=${l.file}`;
 
-function overlapToggle() {
-  const box = el("input", { type: "checkbox", checked: overlap, onchange: () => {
-    overlap = box.checked;
-    store("overlap", overlap);
-    if (!overlap) stopSounds();
-  } });
-  return el("label", { className: "overlap" }, box, "Let sounds overlap");
-}
 
 function stopSounds() {
   for (const a of playing) a.pause();
@@ -364,7 +354,7 @@ function markPlaying() {
 
 // part plays only the start of the clip: 0.4 is the first 40%
 function play(u, l, part = 1) {
-  if (!overlap || quiz) stopSounds();
+  if (quiz) stopSounds();
   if (playing.size >= MAX_AT_ONCE) { const [oldest] = playing; oldest.pause(); playing.delete(oldest); }
   $(".toast").hidden = true;
   lastPlayed = { u, l };

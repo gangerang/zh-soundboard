@@ -235,7 +235,8 @@
      "hide": [
       "TURRET",
       "MUZZLEFX01"
-     ]
+     ],
+     "turret": "TURRETUP01"
     }
    ],
    "addons": {
@@ -552,7 +553,8 @@
      ],
      "hide": [
       "TURRET"
-     ]
+     ],
+     "turret": "TURRETUP01"
     }
    ],
    "addons": {}
@@ -602,7 +604,8 @@
      "hide": [
       "TURRET",
       "TURRETUP02"
-     ]
+     ],
+     "turret": "TURRETUP01"
     },
     {
      "when": [
@@ -614,7 +617,8 @@
      "hide": [
       "TURRETUP01",
       "TURRET"
-     ]
+     ],
+     "turret": "TURRETUP02"
     }
    ],
    "addons": {}
@@ -779,7 +783,8 @@
       "BARRELUP01FX02",
       "BARRELUP01FX03",
       "BARRELUP01FX04"
-     ]
+     ],
+     "turret": "TURRETUP01"
     },
     {
      "when": [
@@ -795,7 +800,8 @@
       "BARRELUP02FX02",
       "BARRELUP02FX03",
       "BARRELUP02FX04"
-     ]
+     ],
+     "turret": "TURRETUP02"
     }
    ],
    "addons": {}
@@ -836,7 +842,8 @@
      "hide": [
       "TURRET",
       "TURRETUP02"
-     ]
+     ],
+     "turret": "TURRETUP01"
     },
     {
      "when": [
@@ -848,7 +855,8 @@
      "hide": [
       "TURRET",
       "TURRETUP01"
-     ]
+     ],
+     "turret": "TURRETUP02"
     }
    ],
    "addons": {}
@@ -893,7 +901,8 @@
       "TURRET",
       "TURRETUP02",
       "BARRELUP01FX01"
-     ]
+     ],
+     "turret": "TURRETUP01"
     },
     {
      "when": [
@@ -907,7 +916,8 @@
       "TURRETUP01",
       "BARRELUP02FX01",
       "BARRELUP02FX02"
-     ]
+     ],
+     "turret": "TURRETUP02"
     }
    ],
    "addons": {}
@@ -955,6 +965,11 @@
      "bone": null
     }
    }
+  },
+  "mount": {
+   "model": "avavnger_g",
+   "bone": "FIREPOINT01",
+   "turret": "TURRET01"
   }
  },
  "BattleBus": {

@@ -39,7 +39,7 @@ const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(`${f} didn't l
 const [list, voices, transcripts, models] = await Promise.all(["units.json", "voices.json", "transcripts.json", "models/index.json"].map(load));
 const units = list.filter(u => models[u["Unit Code"]]).map(u => ({ code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, image: u.Image || u["Unit Code"], ...models[u["Unit Code"]] }));
 const textures = new Map(), loader = new THREE.TextureLoader();
-let current, shown, turretRest, audio, size, barrel, loading = 0, toastTimer;
+let current, shown, turret, audio, size, barrel, loading = 0, toastTimer;
 
 function texture(name) {
   const key = name.toLowerCase().replace(/\.\w+$/, "");
@@ -82,6 +82,9 @@ async function show(unit) {
   history.replaceState(null, "", "?unit=" + unit.code);
   shown = parseW3D(buffer, m => materialFor(m, unit));
   active = new Set();
+  shown.model.traverse(o => { o.userData.rest = o.quaternion.clone(); });
+  unit.turret ??= ["TURRET01", "TURRET"].find(n => shown.parts[n] && !unit.hide?.includes(n));
+  turret = null;
   applyUpgrades();
   const box = visibleBox(shown.model), centre = box.getCenter(new THREE.Vector3());
   shown.model.position.set(-centre.x, -box.min.y, -centre.z);
@@ -91,10 +94,6 @@ async function show(unit) {
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 400 });
   sun.shadow.camera.updateProjectionMatrix();
 
-  unit.turret ??= ["TURRET01", "TURRET"].find(n => shown.parts[n] && !unit.hide?.includes(n));
-  const turret = shown.parts[unit.turret];
-  turretRest = turret?.quaternion.clone();
-  $("#turret").disabled = !turretRest;
   $("#turret").value = 0;
   barrel = spinner(unit);
 
@@ -147,22 +146,40 @@ function toggleUpgrade(o) {
 
 async function applyUpgrades() {
   const unit = current, u = unit.upgrades || { rules: [], addons: {} }, hidden = new Set(unit.hide || []);
+  let turretName = unit.turret;
   // Rules that need more upgrades are more specific, so they go last and win
   for (const r of [...u.rules].sort((a, b) => a.when.length - b.when.length))
     if (r.when.every(w => active.has(w))) {
       r.show.forEach(n => hidden.delete(n));
       r.hide.forEach(n => hidden.add(n));
+      if (r.turret) turretName = r.turret;
     }
-  shown.model.traverse(o => { if (o.isMesh) o.visible = !hidden.has(o.name.toUpperCase()); });
+  // Hiding a part also hides whatever is mounted on it, like a salvage turret's gun
+  const isHidden = o => o && o !== shown.model && (hidden.has(o.name.toUpperCase()) || isHidden(o.parent));
+  shown.model.traverse(o => { if (o.isMesh) o.visible = !isHidden(o); });
+  // Each salvage level has its own turret, so the slider moves whichever one is showing
+  if (turret) turret.quaternion.copy(turret.userData.rest);
+  turret = shown.parts[turretName] || null;
+  $("#turret").disabled = !turret;
+  turnTurret();
 
   for (const a of attached) { a.parent?.remove(a); a.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
   attached = [];
   const model = shown.model;
-  for (const [id, addon] of Object.entries(u.addons)) {
-    if (!active.has(id)) continue;
+  // A mount is a turret built as its own model, like the Avenger's laser, so it is always there
+  const extras = [...(unit.mount ? [["mount", unit.mount]] : []), ...Object.entries(u.addons)];
+  const on = id => id === "mount" || active.has(id);
+  for (const [id, addon] of extras) {
+    if (!on(id)) continue;
     const extra = parseW3D(await loadModel(addon.model), m => materialFor(m, unit));
-    if (shown.model !== model || !active.has(id)) return;
+    if (shown.model !== model || !on(id)) return;
     const root = extra.model.children[0];
+    if (addon.turret && extra.parts[addon.turret]) {
+      turret = extra.parts[addon.turret];
+      turret.userData.rest = turret.quaternion.clone();
+      $("#turret").disabled = false;
+      turnTurret();
+    }
     if (addon.bone) {
       // Add-ons sit on a bone of the vehicle, so they turn with its turret
       root.rotation.set(0, 0, 0);
@@ -249,11 +266,14 @@ const fail = e => { console.error(e); $("#line").textContent = "That model didn'
 
 $("#spin").checked = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#wires").onchange = e => shown.model.traverse(o => { if (o.material) o.material.wireframe = e.target.checked; });
-$("#turret").oninput = e => shown.parts[current.turret].quaternion.copy(turretRest)
-  .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad(+e.target.value)));
+function turnTurret() {
+  turret?.quaternion.copy(turret.userData.rest)
+    .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad(+$("#turret").value)));
+}
+$("#turret").oninput = turnTurret;
 $("#reset").onclick = () => {
   $("#turret").value = 0;
-  if (turretRest) shown.parts[current.turret].quaternion.copy(turretRest);
+  turnTurret();
   resetView();
 };
 $("#sounds").onclick = () => location.href = "./?unit=" + current.code;

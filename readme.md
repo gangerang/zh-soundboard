@@ -24,6 +24,8 @@ It is plain HTML, CSS and JavaScript with no build step. To run it locally, serv
 Right-click or long-press a line to copy a link to it. "Share sound" sends the clip itself, or saves it where the browser can't share files.
 
 - `u/Ranger/` opens a unit, and `u/Ranger/?sound=iangu1c` plays one of its lines
+- `3d/OverlordTank/` opens a unit or building in 3D. `?version=Tao` picks a general's version. "Copy link" on the 3D page makes these
+- `play/` is the "Take control" page, where you pick a unit to drive, and `play/OverlordTank/` starts driving it straight away
 - `quiz/`, `quiz/daily/` and `quiz/who/?c=k7f3q-7` open the quizzes (also `finish` and `trivia`), and `board/?b=iangu1c,vbussea` opens a shared board
 
 Those are small pages that hold a link preview card and then open the soundboard with one of these:
@@ -38,7 +40,9 @@ Those are small pages that hold a link preview card and then open the soundboard
 
 ### 3D units
 
-`viewer.html?unit=OverlordTank` shows the game's own models, animated. Units and buildings can fire, move, take damage, change team colour, take upgrades and switch to a general's version, on different battlefields by day or night. "Drive it" hands you the controls, with vehicles and soldiers to shoot: `W` and `S` drive, `A` and `D` turn, the mouse aims, and `Q` or the number keys change weapon. When flying, click the ground to go there or a target to attack it, and `Space` shoots ahead. Aircraft turn up if the unit can shoot them down. Kills earn the game's ranks, GLA units pick up salvage, and Rangers, Red Guards, Rebels and Black Lotus can capture buildings.
+Units with a model stand at the top of their soundboard page and act out the lines you play. That is `viewer.html` in a frame, so "Drive it" works there too. "Hide 3D" goes back to the picture.
+
+`3d/OverlordTank/` shows the game's own models, animated. Units and buildings can fire, move, take damage, change team colour, take upgrades and switch to a general's version, on different battlefields by day or night. "Drive it" hands you the controls, with vehicles and soldiers to shoot: `W` and `S` drive, `A` and `D` turn, the mouse aims, and `Q` or the number keys change weapon. When flying, click the ground to go there or a target to attack it, and `Space` shoots ahead. Aircraft turn up if the unit can shoot them down. Kills earn the game's ranks, GLA units pick up salvage, and Rangers, Red Guards, Rebels and Black Lotus can capture buildings.
 
 - viewer.js is the page itself
 - w3d.js reads the game's W3D models and animations

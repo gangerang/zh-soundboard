@@ -3,13 +3,20 @@ import { Unit, pick, setSkeletons, arriving, topSpeed } from "./unit3d.js";
 import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
 import { Drive } from "./drive3d.js";
-import { fireAt, weaponIn, modesOf, weaponOf } from "./weapons3d.js";
+import { fireAt, weaponIn, modesOf, weaponOf, upgradesFor } from "./weapons3d.js";
 
 const FACTIONS = ["USA", "China", "GLA"];
 // The multiplayer colours from the game's files
 const COLOURS = { Gold: "#dde20d", Red: "#ff0000", Blue: "#4368fe", Green: "#3ed12e", Orange: "#ffa019", "Sky blue": "#32d7e6", Purple: "#9600c8", Pink: "#ff96ff" };
 const TEAM = { USA: COLOURS.Blue, China: COLOURS.Red, GLA: COLOURS.Green };
 const FIRE = { bomb: "Drop bomb", boom: "Blow up" };
+const params = new URLSearchParams(location.search);
+// The soundboard shows this page at the top of each unit, where it only needs the battlefield
+const host = params.has("embed") && parent !== window ? parent : null;
+const tell = detail => host?.dispatchEvent(new host.CustomEvent("scene", { detail }));
+// Phones only allow sound from the page that was tapped
+const Sound = host ? host.Audio : Audio;
+if (host) document.body.classList.add("embed");
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
@@ -40,7 +47,7 @@ const view = $("#view"), stage = new Stage(view), { scene, camera, controls } = 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const settings = { place: "desert", night: false, team: null, ...stored("viewer") };
 if (!["none", ...Object.keys(DUST)].includes(settings.place)) settings.place = "desert";
-let current, versions, unit, size = new THREE.Vector3(10, 10, 10), loading = 0, moving = 0, speed = 0, altitude = 0, drive, task = 0, voice, toastTimer, leakTimer = 0;
+let current, versions, unit, size = new THREE.Vector3(10, 10, 10), loading = 0, moving = 0, speed = 0, altitude = 0, facing = 0, drive, task = 0, voice, toastTimer, leakTimer = 0;
 
 // --- Sound ---
 
@@ -48,8 +55,9 @@ const playing = new Set();
 function sound(file, volume = .7, fallback) {
   file ??= fallback && pick(models.sounds[fallback]);
   if (!file || playing.size > 15) return;
-  const a = new Audio(`models/sfx/${file}.mp3`);
-  a.volume = volume;
+  const a = new Sound(`models/sfx/${file}.mp3`);
+  // Quieter on the soundboard, so the unit can be heard
+  a.volume = host && !drive ? volume * .35 : volume;
   playing.add(a);
   a.onended = a.onerror = () => playing.delete(a);
   a.play().catch(() => playing.delete(a));
@@ -60,7 +68,7 @@ function say(action) {
   if (!a) return;
   const file = pick(a.Sounds);
   voice?.pause();
-  voice = new Audio(`sounds/${file}.wav`);
+  voice = new Sound(`sounds/${file}.wav`);
   voice.volume = Math.min(1, (+a.Volume || 100) / 120);
   voice.play().catch(e => { if (e.name === "NotAllowedError") toast("Tap the button again to hear it."); });
   $("#line").textContent = transcripts[file]?.text || "";
@@ -80,7 +88,7 @@ async function show(next, version = 0) {
   versions = rules;
   await swap(version, request);
   if (request !== loading) { if (!unit) current = before; return; }
-  history.replaceState(null, "", "?unit=" + next.code);
+  address(version);
   voice?.pause();
   setFaction(next.faction);
   document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === next.code));
@@ -89,8 +97,18 @@ async function show(next, version = 0) {
   $("#versions").replaceChildren(...rules.map((r, i) => choice(r.name, i === version, () => changeVersion(i))));
   $("#version-set").hidden = rules.length < 2;
 }
+// The address always links back to what's on show
+// People who came from the "Take control" page go from unit to unit, always driving
+const playing3d = !host && params.has("drive");
+const path3d = version => `${drive ? "play" : "3d"}/${current.code}/${version ? "?version=" + encodeURIComponent(versions[version].name) : ""}`;
+function address(version) {
+  if (!host) history.replaceState(null, "", path3d(version));
+  document.title = `${current.name} in 3D · ZH Soundboard`;
+  $("#all-units").hidden = !drive;
+}
 async function changeVersion(i) {
   if (drive) stopDriving();
+  address(i);
   press($("#versions"), i);
   await swap(i, ++loading).catch(fail);
 }
@@ -124,6 +142,7 @@ async function swap(version, request) {
   orderButtons();
   resetView();
   unit.preload();
+  tell({ shown: current.code, drive: unit.rules.go && driveLabel() });
 }
 
 function orderButtons() {
@@ -135,7 +154,10 @@ function orderButtons() {
     ...guns.map(m => button(guns.length < 2 ? FIRE[m.weapon.k] || "Fire" : m.label, () => shoot(weaponOf(unit, m)), "fire")),
     ...(unit.rules.seqs || []).map(s => button(s.label, () => perform(s), "act")));
   $("#drive").hidden = !unit.rules.go;
-  $("#drive").textContent = ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
+  $("#drive").textContent = driveLabel();
+}
+function driveLabel() {
+  return ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
 }
 function upgradeButtons() {
   const options = unit.rules.up?.options || [];
@@ -160,10 +182,13 @@ async function toggleUpgrade(o) {
 function resetView() {
   controls.target.set(0, size.y * .45, 0);
   // Leave room for the options beside the model
-  const side = matchMedia("(min-width: 901px)").matches ? $("#options").offsetWidth / 2 : 0;
+  const side = host ? (view.clientWidth > 600 ? view.clientWidth * -.2 : 0) : matchMedia("(min-width: 901px)").matches ? $("#options").offsetWidth / 2 : 0;
   const sheet = !side && $("#options").classList.contains("open") ? $("#options").offsetHeight / 2 : 0;
-  const reach = size.length() / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1.1, camera.aspect, sheet ? .5 : 2) * 1.12;
-  camera.setViewOffset(view.clientWidth, view.clientHeight, side, sheet, view.clientWidth, view.clientHeight);
+  // On phones a standing soldier has to fit between the name and the buttons
+  const tall = host && !side && size.y > Math.max(size.x, size.z);
+  const reach = size.length() / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1.1, camera.aspect, sheet ? .5 : 2) * (tall ? 1.75 : 1.12);
+  const drop = host && !side ? view.clientHeight * (tall ? -.04 : -.1) : 0;
+  camera.setViewOffset(view.clientWidth, view.clientHeight, side, sheet + drop, view.clientWidth, view.clientHeight);
   camera.position.copy(controls.target).add(new THREE.Vector3(.75, .42, .8).normalize().multiplyScalar(reach));
   controls.minDistance = size.length() * .5;
   controls.maxDistance = reach * 2.5;
@@ -219,6 +244,32 @@ async function shoot(w) {
     await sleep(me.rules.deploy.pack);
   }
   if (mine === task && me === unit && unit.damage < 2) act(moving > 0 ? "move" : "idle");
+}
+
+// Acts out a line from the soundboard
+const MOVES = /^(Move|Crush|Ram|Garrison|Enter|Build$|Repair|Supply|ClearMine|AirPatrol|SuperSonic|Salvage|Capture$|Climb|Depart|Arrive|Assault|Unload|CombatDrop|PickUp|Return)/;
+const SHOTS = /^(Attack|Snipe|FireStorm|TNT|Riot|Rapid|BaseAttack|Subdue|Hack|Plant|Detox|Heal|ClearBuilding|Paint|Deploy|Drone)/;
+let reviving;
+async function actOut(actions) {
+  if (drive || !unit) return;
+  clearTimeout(reviving);
+  if (unit.damage) await setDamage(0);
+  const me = unit, options = me.rules.up?.options || [], modes = modesOf(current.code, me), [action] = actions;
+  const mode = modes.find(m => m.say?.some(s => s && actions.includes(s)));
+  const word = action.replace(/^(Mode|Upgrade)/, "").replace("SpeakerTower", "Propaganda").replace(/s$/, "").toLowerCase();
+  const extra = /^(Mode|Upgrade)./.test(action) && options.find(o => o.id.toLowerCase().includes(word));
+  facing = 4;
+  if (mode) {
+    await me.setUpgrades(upgradesFor(me, mode));
+    if (me === unit) shoot(weaponOf(me, mode));
+  } else if (extra) {
+    const active = new Set(me.active);
+    for (const o of options) if (o.group === extra.group) active.delete(o.id);
+    await me.setUpgrades(active.add(extra.id));
+  } else if (/^(Die|Falling)/.test(action)) await setDamage(2);
+  else if (SHOTS.test(action) && weaponIn(me)) await shoot(weaponIn(me));
+  else if (MOVES.test(action)) move();
+  if (me === unit && me.damage > 1) reviving = setTimeout(() => me === unit && !drive && setDamage(0), 4500);
 }
 
 // Plays one of the game's routines, such as opening a War Factory's doors or launching a nuke
@@ -325,7 +376,7 @@ let shout;
 function voiceLine(action, code) {
   const a = voices[code || (versions[0] === unit.rules ? current.code : unit.rules.voice || current.code)]?.[action] || voices[code || current.code]?.[action];
   if (!a) return false;
-  const file = pick(a.Sounds), audio = new Audio(`sounds/${file}.wav`);
+  const file = pick(a.Sounds), audio = new Sound(`sounds/${file}.wav`);
   audio.volume = Math.min(1, (+a.Volume || 100) / 120) * (code ? .6 : 1);
   if (code) { shout?.pause(); shout = audio; }
   else { voice?.pause(); voice = audio; if (action !== "Select" && transcripts[file]) note(transcripts[file].text, true); }
@@ -341,8 +392,12 @@ function showRank(rank, progress, name) {
 function modeButtons() {
   $("#orders").replaceChildren(...(drive.modes.length > 1 ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
 }
+function endDriving() {
+  if (playing3d) location.href = "play/";
+  else stopDriving();
+}
 function startDriving() {
-  if (drive) return stopDriving();
+  if (drive) return endDriving();
   if (!unit.rules.go) return;
   task++;
   if (unit.damage) { unit.damage = 0; unit.burn(0); press($("#damage"), 0); }
@@ -353,13 +408,16 @@ function startDriving() {
   camera.clearViewOffset();
   if (settings.place === "none") setPlace("desert");
   document.body.classList.add("driving");
+  canvas.style.touchAction = "none";
+  tell({ driving: true });
   $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
-  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
+  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: endDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
   if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
   else if (drive.flies) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} the ground to fly there${drive.mode ? `, or a target to attack it.${touch ? "" : " Space shoots ahead."}` : "."}`;
   else if (drive.mode) $("#drive-help").textContent += touch ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
   if (drive.modes.length > 1 && !touch) $("#drive-help").textContent += " Q changes weapon.";
+  address(versions.indexOf(unit.rules));
   modeButtons();
   drive.ready.catch(fail);
   $("#drive").textContent = "Stop";
@@ -381,6 +439,9 @@ function stopDriving() {
   orderButtons();
   $("#turret").value = 0;
   resetView();
+  address(versions.indexOf(unit.rules));
+  if (host) canvas.style.touchAction = "pan-y";
+  tell({ driving: false });
 }
 
 // --- Options ---
@@ -409,6 +470,11 @@ $("#spin").checked = !still;
 $("#wires").onchange = e => unit.setWires(e.target.checked);
 $("#turret").oninput = e => unit.turret = THREE.MathUtils.degToRad(+e.target.value);
 $("#reset").onclick = () => { $("#turret").value = unit.turret = 0; resetView(); };
+$("#copy-link").onclick = () => {
+  const version = versions.indexOf(unit.rules), query = path3d(version);
+  navigator.clipboard.writeText(`${location.origin}/${query}`)
+    .then(() => toast("Link copied"), () => toast("Couldn't copy the link"));
+};
 $("#sounds").onclick = () => location.href = "./?unit=" + current.code;
 $("#drive").onclick = startDriving;
 $("#more").onclick = () => {
@@ -417,13 +483,15 @@ $("#more").onclick = () => {
   if (unit && !drive) resetView();
 };
 
+const choose = u => show(u).then(() => { if (playing3d && current === u && !drive) startDriving(); }).catch(fail);
 function setFaction(f) {
   teamButtons();
+  if (host) return document.body.dataset.faction = f;
   if (document.body.dataset.faction === f) return;
   document.body.dataset.faction = f;
   document.querySelectorAll(".factions button").forEach(b => b.setAttribute("aria-pressed", b.dataset.faction === f));
   const group = building => el("div", { className: "kind" }, ...units.filter(u => u.faction === f && !!u.building === building).map(u => {
-    const b = el("button", { className: "unit", title: u.name, onclick: () => show(u).catch(fail) },
+    const b = el("button", { className: "unit", title: u.name, onclick: () => choose(u) },
       el("span", { className: "portrait" }, el("img", { src: u.image, alt: "" })));
     b.dataset.code = u.code;
     b.setAttribute("aria-label", u.name);
@@ -433,7 +501,7 @@ function setFaction(f) {
   $("#strip").scrollLeft = 0;
 }
 for (const f of FACTIONS) {
-  const b = el("button", { title: f, onclick: () => show(units.find(u => u.faction === f)).catch(fail) },
+  const b = el("button", { title: f, onclick: () => choose(units.find(u => u.faction === f)) },
     el("img", { src: `images/faction_${f.toLowerCase()}.webp`, alt: "" }));
   b.dataset.faction = f;
   b.setAttribute("aria-label", f);
@@ -448,6 +516,7 @@ function toast(text) {
 const fail = e => { console.error(e); $("#line").textContent = "That model didn't load."; };
 
 new ResizeObserver(() => {
+  if (!view.clientWidth) return;
   stage.resize(view.clientWidth, view.clientHeight);
   if (unit && !drive) resetView();
 }).observe(view);
@@ -479,7 +548,13 @@ function step(dt) {
       const [b, kind] = spots.length ? pick(spots) : [null, unit.damage > 1 && Math.random() < .5 ? "fire" : "smoke"];
       effects.leak(b ? b.getWorldPosition(new THREE.Vector3()) : unit.group.position.clone().add(new THREE.Vector3((Math.random() - .5) * size.x * .4, size.y * .75, (Math.random() - .5) * size.z * .3)), kind, power);
     }
-    controls.autoRotate = $("#spin").checked;
+    controls.autoRotate = $("#spin").checked && facing <= 0;
+    // Turns the unit towards you while it answers
+    if (facing > 0) {
+      facing -= dt;
+      const off = Math.atan2(Math.sin(.75 - controls.getAzimuthalAngle()), Math.cos(.75 - controls.getAzimuthalAngle()));
+      camera.position.sub(controls.target).applyAxisAngle(camera.up, off * Math.min(1, dt * 4)).add(controls.target);
+    }
     controls.update(dt);
     stage.follow(new THREE.Vector3(), Math.max(60, Math.max(size.x, size.z) * 1.1 + altitude));
   }
@@ -487,13 +562,25 @@ function step(dt) {
   effects.step(dt);
 }
 const clock = new THREE.Clock();
-stage.renderer.setAnimationLoop(() => {
+const loop = () => {
   step(Math.min(clock.getDelta(), .1));
   stage.render();
-});
+};
+const run = on => stage.renderer.setAnimationLoop(on ? loop : null);
+run(true);
 
 stage.setPlace(settings.place, settings.night);
 $("#place").value = settings.place;
-const wanted = new URLSearchParams(location.search).get("unit");
-await show(units.find(u => u.code === wanted) || units.find(u => u.code === "OverlordTank") || units[0]).catch(fail);
-Object.assign(window, { viewer: { arriving, stage, units, effects, step, show, changeVersion, perform, shoot, move, setDamage, get unit() { return unit; }, get drive() { return drive; }, get current() { return current; } } });
+const canvas = stage.renderer.domElement;
+if (host) {
+  // Leave the wheel and swipes to scroll the soundboard, and give the keyboard back to it
+  controls.enableZoom = false;
+  canvas.style.touchAction = "pan-y";
+  addEventListener("pointerup", () => drive || host.focus());
+}
+const wanted = units.find(u => u.code === params.get("unit")) || units.find(u => u.code === "OverlordTank") || units[0];
+const version = params.get("version") ? Math.max(0, (await rulesOf(wanted.code)).findIndex(r => r.name === params.get("version"))) : 0;
+await show(wanted, version).catch(fail);
+Object.assign(window, { viewer: { run, startDriving, stopDriving, actOut, arriving, stage, units, effects, step, show, changeVersion, perform, shoot, move, setDamage, get unit() { return unit; }, get drive() { return drive; }, get current() { return current; } } });
+if (host) tell({ ready: true });
+else if (params.has("drive")) startDriving();

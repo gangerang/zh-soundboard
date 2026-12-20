@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take control · ZH Soundboard</title>
+<meta name="description" content="Pick any unit from C&amp;C Generals Zero Hour and take control. Shoot tanks, aircraft and soldiers, earn ranks and capture buildings.">
+<meta property="og:site_name" content="ZH Soundboard">
+<meta property="og:title" content="Take control of a Generals unit">
+<meta property="og:description" content="Pick any unit from C&amp;C Generals Zero Hour and take control. Shoot tanks, aircraft and soldiers, earn ranks and capture buildings.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zh.al3x.au/images/cards/play.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Take control">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="play viewer">
+<script>
+// A different unit greets you each time
+const stars = [["OverlordTank", "Overlord Tank", "China", "Drive"], ["Humvee", "Humvee", "USA", "Drive"], ["Technical", "Technical", "GLA", "Drive"], ["Comanche", "Comanche", "USA", "Fly"], ["ScudLauncher", "Scud Launcher", "GLA", "Drive"], ["Helix", "Helix", "China", "Fly"], ["Raptor", "Raptor", "USA", "Fly"]], star = stars[Math.floor(Math.random() * stars.length)];
+document.body.dataset.faction = star[2];
+</script>
+<header class="top"><div class="wrap">
+  <h1><a href="./">ZH Soundboard</a></h1>
+  <a id="sounds" href="./">Unit sounds</a>
+</div></header>
+<main id="stage">
+<div id="scene" class="waiting"></div>
+<div class="wrap welcome">
+  <h2>Take control</h2>
+  <p>Pick a unit and head into battle. Shoot whatever you find and earn ranks. Some soldiers can capture buildings too.</p>
+  <a class="go" id="go" href="play/OverlordTank/">Drive the Overlord Tank</a>
+</div>
+<section class="army" id="usa" data-faction="USA"><div class="wrap">
+  <h3><img src="images/faction_usa.webp" alt="">USA</h3>
+  <ul>
+    <li><a href="play/Ranger/"><img src="images/play/Ranger.webp" alt="" width="400" height="300" loading="lazy"><span>Ranger</span></a></li>
+    <li><a href="play/MissileDefender/"><img src="images/play/MissileDefender.webp" alt="" width="400" height="300" loading="lazy"><span>Missile Defender</span></a></li>
+    <li><a href="play/ColonelBurton/"><img src="images/play/ColonelBurton.webp" alt="" width="400" height="300" loading="lazy"><span>Colonel Burton</span></a></li>
+    <li><a href="play/Pathfinder/"><img src="images/play/Pathfinder.webp" alt="" width="400" height="300" loading="lazy"><span>Pathfinder</span></a></li>
+    <li><a href="play/Pilot/"><img src="images/play/Pilot.webp" alt="" width="400" height="300" loading="lazy"><span>Pilot</span></a></li>
+    <li><a href="play/CrusaderTank/"><img src="images/play/CrusaderTank.webp" alt="" width="400" height="300" loading="lazy"><span>Crusader Tank</span></a></li>
+    <li><a href="play/Tomahawk/"><img src="images/play/Tomahawk.webp" alt="" width="400" height="300" loading="lazy"><span>Tomahawk</span></a></li>
+    <li><a href="play/Ambulance/"><img src="images/play/Ambulance.webp" alt="" width="400" height="300" loading="lazy"><span>Ambulance</span></a></li>
+    <li><a href="play/Humvee/"><img src="images/play/Humvee.webp" alt="" width="400" height="300" loading="lazy"><span>Humvee</span></a></li>
+    <li><a href="play/DozerUSA/"><img src="images/play/DozerUSA.webp" alt="" width="400" height="300" loading="lazy"><span>USA Dozer</span></a></li>
+    <li><a href="play/PaladinTank/"><img src="images/play/PaladinTank.webp" alt="" width="400" height="300" loading="lazy"><span>Paladin Tank</span></a></li>
+    <li><a href="play/Avenger/"><img src="images/play/Avenger.webp" alt="" width="400" height="300" loading="lazy"><span>Avenger</span></a></li>
+    <li><a href="play/MicrowaveTank/"><img src="images/play/MicrowaveTank.webp" alt="" width="400" height="300" loading="lazy"><span>Microwave Tank</span></a></li>
+    <li><a href="play/Raptor/"><img src="images/play/Raptor.webp" alt="" width="400" height="300" loading="lazy"><span>Raptor</span></a></li>
+    <li><a href="play/Comanche/"><img src="images/play/Comanche.webp" alt="" width="400" height="300" loading="lazy"><span>Comanche</span></a></li>
+    <li><a href="play/Chinook/"><img src="images/play/Chinook.webp" alt="" width="400" height="300" loading="lazy"><span>Chinook</span></a></li>
+    <li><a href="play/Aurora/"><img src="images/play/Aurora.webp" alt="" width="400" height="300" loading="lazy"><span>Aurora</span></a></li>
+    <li><a href="play/StealthFighter/"><img src="images/play/StealthFighter.webp" alt="" width="400" height="300" loading="lazy"><span>Stealth Fighter</span></a></li>
+    <li><a href="play/SpectreGunship/"><img src="images/play/SpectreGunship.webp" alt="" width="400" height="300" loading="lazy"><span>Spectre Gunship</span></a></li>
+    <li><a href="play/CIAAgent/"><img src="images/play/CIAAgent.webp" alt="" width="400" height="300" loading="lazy"><span>CIA Agent</span></a></li>
+    <li><a href="play/POWTruckUSA/"><img src="images/play/POWTruckUSA.webp" alt="" width="400" height="300" loading="lazy"><span>USA POW Truck</span></a></li>
+  </ul>
+</div></section>
+<section class="army" id="china" data-faction="China"><div class="wrap">
+  <h3><img src="images/faction_china.webp" alt="">China</h3>
+  <ul>
+    <li><a href="play/RedGuard/"><img src="images/play/RedGuard.webp" alt="" width="400" height="300" loading="lazy"><span>Red Guard</span></a></li>
+    <li><a href="play/TankHunter/"><img src="images/play/TankHunter.webp" alt="" width="400" height="300" loading="lazy"><span>Tank Hunter</span></a></li>
+    <li><a href="play/Hacker/"><img src="images/play/Hacker.webp" alt="" width="400" height="300" loading="lazy"><span>Hacker</span></a></li>
+    <li><a href="play/BlackLotus/"><img src="images/play/BlackLotus.webp" alt="" width="400" height="300" loading="lazy"><span>Black Lotus</span></a></li>
+    <li><a href="play/BattleMasterTank/"><img src="images/play/BattleMasterTank.webp" alt="" width="400" height="300" loading="lazy"><span>Battlemaster Tank</span></a></li>
+    <li><a href="play/InfernoCannon/"><img src="images/play/InfernoCannon.webp" alt="" width="400" height="300" loading="lazy"><span>Inferno Cannon</span></a></li>
+    <li><a href="play/DragonTank/"><img src="images/play/DragonTank.webp" alt="" width="400" height="300" loading="lazy"><span>Dragon Tank</span></a></li>
+    <li><a href="play/TroopCrawler/"><img src="images/play/TroopCrawler.webp" alt="" width="400" height="300" loading="lazy"><span>Troop Crawler</span></a></li>
+    <li><a href="play/OverlordTank/"><img src="images/play/OverlordTank.webp" alt="" width="400" height="300" loading="lazy"><span>Overlord Tank</span></a></li>
+    <li><a href="play/GattlingTank/"><img src="images/play/GattlingTank.webp" alt="" width="400" height="300" loading="lazy"><span>Gattling Tank</span></a></li>
+    <li><a href="play/SupplyTruck/"><img src="images/play/SupplyTruck.webp" alt="" width="400" height="300" loading="lazy"><span>Supply Truck</span></a></li>
+    <li><a href="play/DozerChina/"><img src="images/play/DozerChina.webp" alt="" width="400" height="300" loading="lazy"><span>China Dozer</span></a></li>
+    <li><a href="play/NukeCannon/"><img src="images/play/NukeCannon.webp" alt="" width="400" height="300" loading="lazy"><span>Nuke Cannon</span></a></li>
+    <li><a href="play/ListeningOutpost/"><img src="images/play/ListeningOutpost.webp" alt="" width="400" height="300" loading="lazy"><span>Listening Outpost</span></a></li>
+    <li><a href="play/ECMTank/"><img src="images/play/ECMTank.webp" alt="" width="400" height="300" loading="lazy"><span>ECM Tank</span></a></li>
+    <li><a href="play/Mig/"><img src="images/play/Mig.webp" alt="" width="400" height="300" loading="lazy"><span>Mig</span></a></li>
+    <li><a href="play/Helix/"><img src="images/play/Helix.webp" alt="" width="400" height="300" loading="lazy"><span>Helix</span></a></li>
+  </ul>
+</div></section>
+<section class="army" id="gla" data-faction="GLA"><div class="wrap">
+  <h3><img src="images/faction_gla.webp" alt="">GLA</h3>
+  <ul>
+    <li><a href="play/Rebel/"><img src="images/play/Rebel.webp" alt="" width="400" height="300" loading="lazy"><span>Rebel</span></a></li>
+    <li><a href="play/Terrorist/"><img src="images/play/Terrorist.webp" alt="" width="400" height="300" loading="lazy"><span>Terrorist</span></a></li>
+    <li><a href="play/Hijacker/"><img src="images/play/Hijacker.webp" alt="" width="400" height="300" loading="lazy"><span>Hijacker</span></a></li>
+    <li><a href="play/JarmenKell/"><img src="images/play/JarmenKell.webp" alt="" width="400" height="300" loading="lazy"><span>Jarmen Kell</span></a></li>
+    <li><a href="play/RPGTrooper/"><img src="images/play/RPGTrooper.webp" alt="" width="400" height="300" loading="lazy"><span>RPG Trooper</span></a></li>
+    <li><a href="play/StingerSoldier/"><img src="images/play/StingerSoldier.webp" alt="" width="400" height="300" loading="lazy"><span>Stinger Soldier</span></a></li>
+    <li><a href="play/Saboteur/"><img src="images/play/Saboteur.webp" alt="" width="400" height="300" loading="lazy"><span>Saboteur</span></a></li>
+    <li><a href="play/AngryMob/"><img src="images/play/AngryMob.webp" alt="" width="400" height="300" loading="lazy"><span>Angry Mob</span></a></li>
+    <li><a href="play/ScorpionTank/"><img src="images/play/ScorpionTank.webp" alt="" width="400" height="300" loading="lazy"><span>Scorpion Tank</span></a></li>
+    <li><a href="play/RocketBuggy/"><img src="images/play/RocketBuggy.webp" alt="" width="400" height="300" loading="lazy"><span>Rocket Buggy</span></a></li>
+    <li><a href="play/RadarVan/"><img src="images/play/RadarVan.webp" alt="" width="400" height="300" loading="lazy"><span>Radar Van</span></a></li>
+    <li><a href="play/ToxinTractor/"><img src="images/play/ToxinTractor.webp" alt="" width="400" height="300" loading="lazy"><span>Toxin Tractor</span></a></li>
+    <li><a href="play/Technical/"><img src="images/play/Technical.webp" alt="" width="400" height="300" loading="lazy"><span>Technical</span></a></li>
+    <li><a href="play/BombTruck/"><img src="images/play/BombTruck.webp" alt="" width="400" height="300" loading="lazy"><span>Bomb Truck</span></a></li>
+    <li><a href="play/QuadCannon/"><img src="images/play/QuadCannon.webp" alt="" width="400" height="300" loading="lazy"><span>Quad Cannon</span></a></li>
+    <li><a href="play/Worker/"><img src="images/play/Worker.webp" alt="" width="400" height="300" loading="lazy"><span>Worker</span></a></li>
+    <li><a href="play/ScudLauncher/"><img src="images/play/ScudLauncher.webp" alt="" width="400" height="300" loading="lazy"><span>Scud Launcher</span></a></li>
+    <li><a href="play/MarauderTank/"><img src="images/play/MarauderTank.webp" alt="" width="400" height="300" loading="lazy"><span>Marauder Tank</span></a></li>
+    <li><a href="play/BattleBus/"><img src="images/play/BattleBus.webp" alt="" width="400" height="300" loading="lazy"><span>Battle Bus</span></a></li>
+    <li><a href="play/CombatCycle/"><img src="images/play/CombatCycle.webp" alt="" width="400" height="300" loading="lazy"><span>Combat Cycle</span></a></li>
+    <li><a href="play/ConvoyTruck/"><img src="images/play/ConvoyTruck.webp" alt="" width="400" height="300" loading="lazy"><span>Convoy Truck</span></a></li>
+  </ul>
+</div></section>
+</main>
+<script>
+const [code, name, , verb] = star, box = document.querySelector("#scene"), go = document.querySelector("#go");
+go.href = `play/${code}/`;
+go.textContent = `${verb} the ${name}`;
+addEventListener("load", () => {
+  if (navigator.connection?.saveData) return;
+  const frame = document.createElement("iframe");
+  frame.src = `viewer.html?embed&unit=${code}`;
+  frame.title = name + " in 3D";
+  box.append(frame);
+  let seen = true;
+  const rest = () => frame.contentWindow?.viewer?.run(seen);
+  // Rest while it's out of sight
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; rest(); }).observe(box);
+  addEventListener("scene", e => {
+    if (e.detail.shown) box.classList.remove("waiting");
+    if (e.detail.ready) rest();
+  });
+});
+</script>
+</body>
+</html>

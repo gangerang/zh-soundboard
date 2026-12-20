@@ -28,7 +28,8 @@ let favourites = readFavourites();
 let quiz = null;
 const playing = new Set();
 
-Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"].map(load)).then(([list, voices, t, c, g, a]) => {
+Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"].map(load).concat(load("models/index").catch(() => ({})))).then(([list, voices, t, c, g, a, m]) => {
+  models = m.units || {};
   transcripts = { ...t, ...g.transcripts, ...a.transcripts };
   cards = c;
   bios = g.bios;
@@ -79,11 +80,8 @@ Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"]
   if (p.has("board")) showBoard(p.get("board").split(","));
   if (p.has("quiz")) showQuiz(p.get("quiz"));
   if (p.get("q")) { $("#search").value = p.get("q"); search(); }
-  // The 3D models are optional, so the page works without them
-  fetch("models/index.json").then(r => r.ok ? r.json() : {}).then(m => {
-    models = m.units || {};
-    if (current && models[current.code] && !quiz) $("#view3d").hidden = false;
-  }).catch(() => {});
+  if (document.readyState === "complete") loadScene();
+  else addEventListener("load", loadScene);
 }).catch(e => {
   console.error(e);
   $("#content").textContent = "The soundboard didn't load. Refresh the page to try again.";
@@ -161,6 +159,7 @@ function showUnit(u, speak) {
   markUnit(u);
   renderUnit(u);
   $("#stage").scrollTop = 0;
+  loadScene();
   history.replaceState(null, "", unitPath(u));
   const select = u.groups.get("Select") || u.groups.get("Introduction");
   if (speak && select) play(u, pick(select));
@@ -174,14 +173,13 @@ function renderUnit(u) {
   const main = u.kind === "General" ? CHALLENGE : u.kind === "Announcer" ? names : MAIN;
   const hasMain = main.some(n => u.groups.has(n));
   $("#content").replaceChildren(
-    el("div", { className: "hero" }, el("span", { className: "face" }, portrait(u),
-      el("a", { className: "copy", id: "view3d", textContent: "View in 3D", href: "viewer.html?unit=" + u.code, hidden: !models[u.code] })), el("div", {},
+    el("div", { className: "hero" + (live(u) ? " live" : "") }, el("span", { className: "face" }, portrait(u)), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
         el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy(unitPath(u)) }),
         el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
         el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
       el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : u.kind === "Announcer" ? "Standing by" : hasMain ? "Awaiting orders" : "Never says a word" }),
-      ...unitCard(u))),
+      ...unitCard(u)), ...(models[u.code] ? [sceneLinks(u)] : [])),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
       ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) }))),
@@ -190,6 +188,64 @@ function renderUnit(u) {
     ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
       el("h3", {}, ...(v.ownImage ? [img(v.image)] : []), v.name),
       el("div", { className: "groups" }, ...sortNames(v.groups).map(n => group(u, n, v.groups.get(n)))))));
+}
+
+// --- The live unit at the top of its page ---
+
+// viewer.html runs in a frame behind the unit's name. Until it's ready, and for units without a model, the picture shows.
+let scene, sceneReady, acting, driveLabel, hide3d = readStored("hide3d") ?? !!navigator.connection?.saveData;
+const live = u => !!models[u.code] && !hide3d;
+
+function sceneLinks(u) {
+  const links = el("div", { className: "scene-links" });
+  if (live(u)) links.append(el("button", { id: "drive-it", textContent: driveLabel || "Drive it", hidden: !driveLabel, onclick: () => scene.startDriving() }));
+  links.append(
+    el("a", { className: "copy", textContent: "Open in 3D", href: `3d/${u.code}/` }),
+    el("button", { className: "copy", textContent: live(u) ? "Hide 3D" : "Show in 3D", onclick: () => { hide3d = !hide3d; store("hide3d", hide3d); renderUnit(u); loadScene(); } }));
+  return links;
+}
+function loadScene() {
+  if (document.readyState !== "complete" || !current || !live(current)) return;
+  const box = $("#scene");
+  if (!box.firstChild) {
+    box.append(el("iframe", { src: `viewer.html?embed&unit=${current.code}`, title: "The unit in 3D" }));
+    // Rest while it's out of sight
+    new IntersectionObserver(([e]) => { box.dataset.seen = e.isIntersecting; scene?.run(e.isIntersecting); }).observe(box);
+  } else if (sceneReady && scene.current.code !== current.code) {
+    box.classList.add("waiting");
+    scene.show(scene.units.find(u => u.code === current.code)).catch(console.error);
+  }
+}
+addEventListener("scene", ({ detail: { ready, shown, drive, driving } }) => {
+  const box = $("#scene");
+  if (ready) {
+    scene = box.firstChild.contentWindow.viewer;
+    sceneReady = true;
+    scene.run(box.dataset.seen !== "false");
+    loadScene();
+  }
+  if (shown) {
+    driveLabel = drive;
+    if (shown !== current.code) return;
+    box.classList.remove("waiting");
+    const b = $("#drive-it");
+    if (b) { b.hidden = !drive; b.textContent = drive; }
+  }
+  if (driving !== undefined) {
+    document.body.classList.toggle("expanded", driving);
+    if (driving) { stopSounds(); box.firstChild.contentWindow.focus(); }
+    else focus();
+  }
+  if (sceneReady && acting?.u === current && scene.current.code === current.code && !box.classList.contains("waiting")) {
+    if (performance.now() - acting.at < 2500) scene.actOut(acting.actions);
+    acting = null;
+  }
+});
+// The unit does what it's saying
+function actOut(u, l) {
+  if (u !== current || !$("#content > .hero.live")) return;
+  if (sceneReady && scene.current.code === u.code && !$("#scene").classList.contains("waiting")) scene.actOut(l.actions);
+  else acting = { u, actions: l.actions, at: performance.now() };
 }
 
 // Facts from the game's own unit files
@@ -366,6 +422,7 @@ function play(u, l, part = 1) {
   a.volume = Math.min(l.volume / MAX_VOLUME, 1);
   playing.add(a);
   markPlaying();
+  actOut(u, l);
   const done = () => { playing.delete(a); markPlaying(); };
   a.onended = done;
   if (part < 1) a.onplaying = () => setTimeout(() => { a.pause(); done(); }, (a.duration || 1) * part * 1000);
@@ -479,7 +536,7 @@ function pressNumber(n) {
 }
 
 document.addEventListener("keydown", e => {
-  if (!current || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!current || e.ctrlKey || e.metaKey || e.altKey || document.body.classList.contains("expanded")) return;
   if (e.target.matches("input:not([type=checkbox])")) {
     if (e.key === "Escape" && e.target.id === "search") { e.target.value = ""; search(); e.target.blur(); }
     return;

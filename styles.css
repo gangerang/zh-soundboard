@@ -309,6 +309,21 @@ footer a { color: inherit; }
 #rank[hidden] { display: none; }
 .driving #orders button { background: var(--panel); color: var(--text); }
 .driving #orders [aria-pressed="true"] { background: var(--gold); color: #2b2108; }
+#gauges { position: absolute; bottom: 16px; left: 50%; width: min(220px, 100% - 280px); transform: translateX(-50%); display: grid; gap: 5px; }
+#health, #reload { padding: 1px 0; font-size: 13px; font-weight: 700; line-height: 1.3; text-align: center; color: #fff; text-shadow: 0 0 3px #000, 0 1px 2px #000; border-radius: 3px; background: linear-gradient(var(--c), var(--c)) 0 0 / calc(var(--full, 1) * 100%) 100% no-repeat rgb(0 0 0 / .6); box-shadow: 0 0 0 2px rgb(0 0 0 / .6); }
+#reload { --c: #b8901f; }
+#health[hidden], #reload[hidden], #retry[hidden] { display: none; }
+#retry { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); padding: 14px 26px; border-radius: 3px; background: var(--gold); color: #2b2108; font-size: 20px; font-weight: 700; pointer-events: auto; }
+#retry:hover { background: #ffe08a; }
+#rules { margin-left: auto; }
+body:not(.driving) #rules { display: none; }
+.levels { display: flex; }
+.panel .levels button { border-radius: 0; }
+.panel .levels button:first-child { border-radius: 3px 0 0 3px; }
+.panel .levels button:last-child { border-radius: 0 3px 3px 0; }
+.panel .levels [aria-pressed="true"] { background: var(--text); color: #221a0c; }
+#rules .tick::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid var(--soft); border-radius: 2px; }
+#rules .tick[aria-pressed="true"]::before { background: var(--gold); border-color: var(--gold); }
 #stick { display: none; position: absolute; left: 22px; bottom: 22px; width: 116px; height: 116px; border-radius: 50%; background: rgb(0 0 0 / .35); border: 2px solid var(--gold); pointer-events: auto; touch-action: none; }
 #stick span { position: absolute; inset: 34px; border-radius: 50%; background: var(--gold); }
 @media (pointer: coarse) { .driving #stick { display: block; } }
@@ -329,6 +344,12 @@ footer a { color: inherit; }
   .panel .orders button { flex: none; }
   .panel #drive { position: absolute; z-index: 1; right: 14px; bottom: 100%; margin-bottom: 12px; }
   .panel { position: relative; }
+  .driving .panel .wrap { flex-direction: column; align-items: stretch; }
+  .driving #orders:empty { display: none; }
+  #rules { margin: 0; }
+  .panel #rules { flex-wrap: nowrap; }
+  .panel #rules button { padding: 8px 9px; font-size: 14px; white-space: nowrap; }
+  .panel #rules .tick { flex: 1; min-width: 0; white-space: normal; line-height: 1.15; }
   .driving #driving { text-align: left; padding: 10px 128px 10px 14px; }
   .driving #sounds { display: none; }
   #hud { font-size: 28px; }

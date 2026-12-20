@@ -45,7 +45,7 @@ const ruleFiles = new Map(), rulesOf = code => {
 
 const view = $("#view"), stage = new Stage(view), { scene, camera, controls } = stage;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const settings = { place: "desert", night: false, team: null, ...stored("viewer") };
+const settings = { place: "desert", night: false, team: null, level: 0, fierce: false, ...stored("viewer") };
 if (!["none", ...Object.keys(DUST)].includes(settings.place)) settings.place = "desert";
 let current, versions, unit, size = new THREE.Vector3(10, 10, 10), loading = 0, moving = 0, speed = 0, altitude = 0, facing = 0, drive, task = 0, voice, toastTimer, leakTimer = 0;
 
@@ -389,6 +389,34 @@ function showRank(rank, progress, name) {
   box.textContent = name || "No rank yet";
   box.style.setProperty("--progress", progress);
 }
+function showHealth(health, dead) {
+  $("#health").hidden = !settings.fierce;
+  $("#health").setAttribute("aria-valuenow", Math.ceil(health));
+  $("#health").style.setProperty("--full", health / 100);
+  $("#health").style.setProperty("--c", health > 60 ? "#5fe070" : health > 30 ? "#ffc94d" : "#ff5a48");
+  $("#retry").hidden = !dead;
+}
+function showReload(part) {
+  $("#reload").hidden = part === null;
+  if (part !== null) $("#reload").style.setProperty("--full", part);
+}
+// Both can be switched in the middle of a battle
+function ruleButtons() {
+  const rule = (label, title, key, value, on) => Object.assign(choice(label, on, () => {
+    settings[key] = value;
+    save();
+    drive?.setRules(settings.level, settings.fierce);
+    ruleButtons();
+    document.activeElement?.blur();
+  }), { title });
+  const levels = el("div", { className: "levels" }, ...[["Easy", "Everything blows up quickly"], ["Medium", "Enemies take more damage to destroy"], ["Hard", "Health, armour, damage and reloading as in the game"]].map(([label, title], i) => rule(label, title, "level", i, settings.level === i)));
+  levels.setAttribute("role", "group");
+  levels.setAttribute("aria-label", "Difficulty");
+  const fierce = rule("Enemies shoot back", "Enemies attack you, and you can be destroyed", "fierce", !settings.fierce, settings.fierce);
+  fierce.className = "tick";
+  $("#rules").replaceChildren(...drive?.modes.length ? [levels, fierce] : []);
+}
+$("#retry").onclick = () => { stopDriving(); startDriving(); };
 function modeButtons() {
   $("#orders").replaceChildren(...(drive.modes.length > 1 ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
 }
@@ -411,7 +439,7 @@ function startDriving() {
   canvas.style.touchAction = "none";
   tell({ driving: true });
   $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
-  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: endDriving });
+  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: endDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
   if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
   else if (drive.flies) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} the ground to fly there${drive.mode ? `, or a target to attack it.${touch ? "" : " Space shoots ahead."}` : "."}`;
@@ -419,12 +447,13 @@ function startDriving() {
   if (drive.modes.length > 1 && !touch) $("#drive-help").textContent += " Q changes weapon.";
   address(versions.indexOf(unit.rules));
   modeButtons();
+  ruleButtons();
   drive.ready.catch(fail);
   $("#drive").textContent = "Stop";
   document.activeElement?.blur();
 }
 // Safari would select text, magnify or zoom when fingers are held on the battlefield
-view.addEventListener("touchstart", e => { if (drive && e.cancelable) e.preventDefault(); }, { passive: false });
+view.addEventListener("touchstart", e => { if (drive && e.cancelable && !e.target.closest("button")) e.preventDefault(); }, { passive: false });
 for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, e => { if (drive) e.preventDefault(); }, { passive: false });
 // Android opens a menu when a finger is held
 document.addEventListener("contextmenu", e => { if (drive && matchMedia("(pointer: coarse)").matches) e.preventDefault(); });

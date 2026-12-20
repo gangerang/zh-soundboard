@@ -12,8 +12,8 @@ export const weaponIn = (unit, slot = "P") => weaponsOf(unit).find(w => w.slot =
 // Units with more than one way to shoot: [label, weapon slot, upgrade it needs, extras].
 // "say" is the lines for switching to it and for attacking with it.
 // Guns that only hit aircraft are left out.
-const GATTLING = { slot: "A", air: 1, fly: { v: 1200 }, k: "bullet", gap: 250, spin: [1, 5, 2000], range: 150, snd: ["bgatweaa", "bgatweab", "bgatweac", "bgatwead"] };
-const NAPALM = { slot: "B", k: "bomb", c: "fire", fly: { v: 300, u: 1, a: 64 }, m: "excarptbmb", range: 60, reload: 1000 };
+const GATTLING = { slot: "A", air: 1, t: "GATTLING", dmg: 10, fly: { v: 1200 }, k: "bullet", gap: 250, spin: [1, 5, 2000], range: 150, snd: ["bgatweaa", "bgatweab", "bgatweac", "bgatwead"] };
+const NAPALM = { slot: "B", k: "bomb", t: "EXPLOSION", dmg: 75, r1: 5, d2: 40, r2: 30, c: "fire", fly: { v: 300, u: 1, a: 64 }, m: "excarptbmb", range: 60, reload: 1000 };
 const MODES = {
   Ranger: [["Rifle", "P", null, { say: ["ModeGun"] }], ["Flashbang", "S", "Upgrade_AmericaRangerFlashBangGrenade", { act: "b", say: ["ModeFlashBang"] }]],
   ColonelBurton: [["Rifle", "P"], ["Knife", "S", null, { act: "b", say: ["ModeKnife", "AttackKnife"] }]],
@@ -56,10 +56,13 @@ const blastSize = w => w.c === "nuke" ? 18 : w.k === "bomb" ? 24 : Math.max(w.k 
 // Fires one burst. aim() gives a point, with a target if it is locked on to one.
 // hit(at, weapon, radius, target) is called wherever something lands.
 // Guns that never reload keep going for as long as more() says.
-export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => {}, alive = () => true, explode, rate = () => 1, streak, more }) {
+// With real, it fires and reloads exactly as often as in the game, and returns how long until the next burst.
+export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => {}, alive = () => true, explode, rate = () => 1, streak, more, real }) {
   if (w.k === "boom") return explode?.(w);
-  const rapid = w.k === "bullet" && !w.clip && (w.gap || 500) <= 500, many = rapid ? more ? Infinity : w.spin ? 18 : 8 : { bullet: Math.min(6, Math.max(3, w.clip || 4)), stream: 26, missile: Math.min(8, w.clip || 1), shell: Math.min(4, w.clip || 1) }[w.k] || 1;
-  const gap = w.k === "stream" ? 40 : Math.min(450, Math.max(60, w.gap || 100));
+  const rapid = w.k === "bullet" && !w.clip && (w.gap || 500) <= 500, many = rapid ? more ? Infinity : w.spin ? 18 : 8 : real && w.k !== "stream" ? w.clip || 1 : { bullet: Math.min(6, Math.max(3, w.clip || 4)), stream: 26, missile: Math.min(8, w.clip || 1), shell: Math.min(4, w.clip || 1) }[w.k] || 1;
+  const gap = w.k === "stream" ? 40 : Math.min(real ? Infinity : 450, Math.max(60, w.gap || 100));
+  // Beams and sprays land fewer, heavier hits than in the game, adding up to the same
+  const beam = Math.max(300, w.gap || 0);
   let pause, heard = 0;
   for (let i = 0; i < many && alive() && (!i || !rapid || !more || more()); i++) {
     const now = performance.now();
@@ -76,11 +79,11 @@ export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => 
       effects.beam(from, to, w.c, 1.6, .55);
       effects.glow(from, 900, w.c);
       effects.clouds.flare.add({ at: to.clone(), life: .4, from: 9, to: 3, colour: new THREE.Color(w.c).toArray() });
-      hit(to, w, 6, target);
+      hit(to, w, 6, target, beam / (w.gap || 300));
     } else if (w.k === "stream") {
       effects.stream(from, direction, Math.min(45, from.distanceTo(to)), w.c);
-      if (i % 5 === 4) hit(from.clone().addScaledVector(direction, Math.min(45, from.distanceTo(to))), w, 10);
-    } else if (w.k === "melee") hit(to, w, 6);
+      if (i % 5 === 4) hit(from.clone().addScaledVector(direction, Math.min(45, from.distanceTo(to))), w, 10, null, 200 / (w.gap || 200));
+    } else if (w.k === "melee") hit(to, w, 6, target);
     else if (w.k === "shell") {
       unit.flash = .08;
       unit.recoil = 1;
@@ -104,5 +107,5 @@ export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => 
     pause = gap / speed / rate();
     if (i < many - 1) await wait(pause);
   }
-  return rapid ? pause : undefined;
+  return rapid ? pause : real ? Math.max(160, w.k === "laser" ? beam : w.clip && w.reload || w.gap || w.reload || 500) / rate() : undefined;
 }

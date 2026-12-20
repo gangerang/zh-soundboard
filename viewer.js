@@ -83,7 +83,8 @@ const placeKey = () => current?.building ? (settings.place === "snow" ? "s" : ""
 const teamOf = u => settings.team || TEAM[u.faction];
 
 async function show(next, version = 0) {
-  if (drive) stopDriving();
+  // In play mode the battle goes on until the next unit is ready
+  if (drive && host) stopDriving();
   const request = ++loading, rules = await rulesOf(next.code);
   if (request !== loading) return;
   const before = current;
@@ -99,10 +100,11 @@ async function show(next, version = 0) {
   $("#sounds").style.visibility = next.building ? "hidden" : "";
   $("#versions").replaceChildren(...rules.map((r, i) => choice(r.name, i === version, () => changeVersion(i))));
   $("#version-set").hidden = rules.length < 2;
+  if (playMode && !drive) startDriving();
 }
 // The address always links back to what's on show
-// People who came from the "Take control" page go from unit to unit, always driving
-const playing3d = !host && params.has("drive");
+// Once someone takes control they stay in play mode from unit to unit, until they go back to 3D
+let playMode = !host && params.has("drive");
 const path3d = version => `${drive ? "play" : "3d"}/${current.code}/${version ? "?version=" + encodeURIComponent(versions[version].name) : ""}`;
 function address(version) {
   if (!host) history.replaceState(null, "", path3d(version));
@@ -124,6 +126,7 @@ async function swap(version, request) {
   await fresh.setUpgrades([]);
   await Promise.race([fresh.painted(), sleep(4)]);
   if (request !== loading) return fresh.dispose();
+  endBattle();
   unit?.dispose();
   effects.clear();
   unit = fresh;
@@ -314,19 +317,11 @@ function special(fx, action, time, on) {
       return t < time;
     });
   }
+  // The dish has 6 seconds of beam after it opens
+  if (fx === "particle" && action === "un") effects.uplink(unit, time, 6, on);
   if (fx === "particle" && action === "deploy") {
-    const top = unit.measure().max.y, from = unit.group.position.clone().setY(top * .8);
     sound(null, .8, "beam");
-    effects.beam(from, from.clone().setY(900), "#5fb4ff", 7, time);
-    setTimeout(() => {
-      if (!on()) return;
-      effects.beam(spot.clone().setY(900), spot, "#5fb4ff", 12, time - 1);
-      let t = 0;
-      effects.run(dt => {
-        if (Math.random() < dt * 5) effects.explosion(spot.clone().add(new THREE.Vector3((Math.random() - .5) * 18, 0, (Math.random() - .5) * 18)), 9, "neutron");
-        return on() && (t += dt) < time - 1.4;
-      });
-    }, 900);
+    setTimeout(() => on() && effects.orbital(spot, time - .9, on), 900);
   }
   if (fx === "nuke" && action === "w1") setTimeout(() => {
     if (!on()) return;
@@ -425,13 +420,10 @@ $("#retry").onclick = () => { stopDriving(); startDriving(); };
 function modeButtons() {
   $("#orders").replaceChildren(...(drive.modes.length > 1 || drive.modes[0]?.tap ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
 }
-function endDriving() {
-  if (playing3d) location.href = "play/";
-  else stopDriving();
-}
 function startDriving() {
-  if (drive) return endDriving();
+  if (drive) return stopDriving();
   if (!drivable()) return;
+  playMode = !host;
   task++;
   if (unit.damage) { unit.damage = 0; unit.burn(0); press($("#damage"), 0); }
   effects.clear();
@@ -447,7 +439,7 @@ function startDriving() {
   canvas.style.touchAction = "none";
   tell({ driving: true });
   $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? `Drag the stick to ${NAVAL[current.code] ? "sail" : unit.rules.go ? "drive" : "look around"}.` : NAVAL[current.code] ? "W and S to sail, A and D to turn." : unit.rules.go ? "W and S to drive, A and D to turn." : "A and D to look around.";
-  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: endDriving });
+  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: stopDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
   if (drive.special?.help) $("#drive-help").textContent += " " + drive.special.help(touch ? "Tap" : "Click");
   else if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
@@ -458,7 +450,7 @@ function startDriving() {
   modeButtons();
   ruleButtons();
   drive.ready.catch(fail);
-  $("#drive").textContent = "Stop";
+  $("#drive").textContent = host ? "Stop" : "Back to 3D";
   document.activeElement?.blur();
 }
 // Safari would select text, magnify or zoom when fingers are held on the battlefield
@@ -466,7 +458,7 @@ view.addEventListener("touchstart", e => { if (drive && e.cancelable && !e.targe
 for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, e => { if (drive) e.preventDefault(); }, { passive: false });
 // Android opens a menu when a finger is held
 document.addEventListener("contextmenu", e => { if (drive && matchMedia("(pointer: coarse)").matches) e.preventDefault(); });
-function stopDriving() {
+function endBattle() {
   if (!drive) return;
   drive.stop();
   drive = null;
@@ -476,8 +468,13 @@ function stopDriving() {
   effects.clear();
   controls.enabled = true;
   altitude = 0;
-  unit.group.position.copy(unit.home);
   document.body.classList.remove("driving");
+}
+function stopDriving() {
+  if (!drive) return;
+  endBattle();
+  playMode = false;
+  unit.group.position.copy(unit.home);
   upgradeButtons();
   orderButtons();
   $("#turret").value = 0;
@@ -526,7 +523,7 @@ $("#more").onclick = () => {
   if (unit && !drive) resetView();
 };
 
-const choose = u => show(u).then(() => { if (playing3d && current === u && !drive) startDriving(); }).catch(fail);
+const choose = u => show(u).catch(fail);
 function setFaction(f) {
   teamButtons();
   if (host) return document.body.dataset.faction = f;
@@ -626,4 +623,3 @@ const version = params.get("version") ? Math.max(0, (await rulesOf(wanted.code))
 await show(wanted, version).catch(fail);
 Object.assign(window, { viewer: { run, startDriving, stopDriving, actOut, arriving, stage, units, effects, step, show, changeVersion, perform, shoot, move, setDamage, get unit() { return unit; }, get drive() { return drive; }, get current() { return current; } } });
 if (host) tell({ ready: true });
-else if (params.has("drive")) startDriving();

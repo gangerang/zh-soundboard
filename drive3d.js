@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { loadW3D, Model } from "./w3d.js";
 import { Unit, pick, texture, topSpeed } from "./unit3d.js";
+import { DATA } from "./effects.js";
 import { fireAt, modesOf, upgradesFor, weaponOf, weaponsOf } from "./weapons3d.js";
 import { DUST, shore } from "./stage3d.js";
 import { DEFEND, launch } from "./defend3d.js";
@@ -486,7 +487,8 @@ export class Drive {
       // The building flashes between the two sides' colours
       const mine = mode.job === "capture" && job.time * 2 % 1 > .5;
       if (mine !== job.mine) { job.mine = mine; t.setTeam(mine ? unit.team : t.side); }
-      if (lotus && Math.random() < dt * 12) this.effects.beam(unit.group.position.clone().setY(7), t.centre().add(new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).multiplyScalar(t.radius)), "#58ff7a", .5, .25);
+      // A stream of data, as in the game
+      if (lotus) job.stream ||= this.effects.laser(unit.group.position.clone().setY(9), t.centre(), DATA, 60, () => this.job === job && job.stage === 1);
     }
     if (job.time < length) return;
     if (job.stage === 1) {

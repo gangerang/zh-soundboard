@@ -137,18 +137,16 @@ const FIRING = 6;
 const particle = {
   label: "Particle beam", launch: {
     label: "Hold and drag to steer the beam", steer: true, steps: [["un", 1.4], ["deploy", FIRING], ["pack", 1.4]], fire(d, spot) {
+      const { effects } = d, on = () => d.alive && !d.dead;
+      effects.uplink(d.unit, 1.4, FIRING, on);
       later(d, 1.4, () => {
-        const top = here(d).clone().setY(d.unit.size.y * .8), { effects } = d;
         d.play(null, .8, "beam");
-        effects.beam(top, top.clone().setY(900), "#5fb4ff", 7, FIRING);
-        const beam = effects.beam(spot.clone().setY(900), spot, "#5fb4ff", 12, FIRING, false);
+        effects.orbital(spot, FIRING, on);
         let t = 0, pulse = 0;
         effects.run(dt => {
-          if (!d.alive || d.dead) return false;
+          if (!on()) return false;
           const way = d.aim.clone().setY(0).sub(spot);
           spot.add(way.setLength(Math.min(way.length(), dt * 75)));
-          beam.position.set(spot.x, 900, spot.z);
-          if (Math.random() < dt * 7) effects.explosion(spot.clone().add(nearby(8)), 8, "neutron");
           if ((pulse += dt) > .2) { pulse = 0; wound(d, spot, BEAM, true); }
           return (t += dt) < FIRING;
         });

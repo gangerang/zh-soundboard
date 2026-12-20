@@ -7,9 +7,14 @@ const MAX = 500, rnd = (a, b) => a + Math.random() * (b - a), UP = new THREE.Vec
 const spread = n => new THREE.Vector3(rnd(-n, n), rnd(-n, n), rnd(-n, n));
 const TINT = { toxin: [.45, 1, .25], nuke: [1, .95, .75], neutron: [.5, .8, 1], fire: [1, .75, .5] };
 
+// The particle cannon's beams, with the widths, colours and textures from the game's files
+const LINK = { t: "beam_laser", n: 4, w: [.4, 1.2], c: [[255, 255, 255, 250], [0, 0, 255, 150]], k: 0, s: 0, light: 1 };
+const ORBITAL = { t: "beam_noise02", n: 12, w: [.6, 26], c: [[255, 255, 255, 250], [0, 0, 255, 150]], k: .15, s: -1.75, light: 1 };
+export const DATA = { t: "beam_binarystream32", n: 1, w: [4, 4], c: [[0, 255, 0, 180], [0, 255, 0, 180]], k: .25, s: -.25, arc: 30 };
+
 // Many see-through squares that always face the camera, drawn in one go
 class Cloud {
-  constructor(scene, name, glow) {
+  constructor(scene, name, glow, flat) {
     const quad = new THREE.PlaneGeometry(1, 1), g = new THREE.InstancedBufferGeometry();
     g.index = quad.index;
     g.setAttribute("position", quad.attributes.position);
@@ -21,12 +26,13 @@ class Cloud {
     g.setAttribute("look", this.look);
     g.setAttribute("spin", this.spin);
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({
-      uniforms: { map: { value: texture(name) } }, transparent: true, depthWrite: false, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending,
+      uniforms: { map: { value: texture(name) } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending,
       vertexShader: `attribute vec4 place, look; attribute float spin; varying vec2 spot; varying vec4 tint;
         void main() {
           spot = uv; tint = look;
-          vec4 at = viewMatrix * vec4(place.xyz, 1.);
-          at.xy += mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * position.xy * place.w;
+          vec2 off = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * position.xy * place.w;
+          vec4 at = viewMatrix * vec4(place.xyz${flat ? " + vec3(off.x, 0., off.y)" : ""}, 1.);
+          ${flat ? "" : "at.xy += off;"}
           gl_Position = projectionMatrix * at;
         }`,
       fragmentShader: `uniform sampler2D map; varying vec2 spot; varying vec4 tint;
@@ -62,7 +68,9 @@ class Cloud {
 export class Effects {
   constructor(scene, sound) {
     Object.assign(this, { scene, sound, movers: [], marks: [], clouds: {} });
-    for (const [n, glow] of [["smoke"], ["soot"], ["dust"], ["debris"], ["water"], ["explo"], ["flame"], ["blast", 1], ["fire", 1], ["flare", 1], ["ring", 1]]) this.clouds[n] = new Cloud(scene, "fx_" + n, glow);
+    for (const [n, glow, flat] of [["smoke"], ["soot"], ["dust"], ["debris"], ["water"], ["explo"], ["flame"], ["blast", 1], ["fire", 1], ["flare", 1], ["ring", 1], ["lens", 1], ["ember", 1], ["magma", 1, 1]]) this.clouds[n] = new Cloud(scene, "fx_" + n, glow, flat);
+    // Ready for the first shot, which only lasts a moment
+    for (const n of ["laser4", "sinewave"]) texture("beam_" + n);
     this.light = new THREE.PointLight(0xffb060, 0, 160, 1.6);
     scene.add(this.light);
   }
@@ -170,7 +178,105 @@ export class Effects {
     if (this.marks.length > 24) this.marks.shift().end();
   }
 
-  // A glowing line between two points, for tracers and lasers
+  // A laser as the game draws it: strips of a texture on top of each other, each wider than the last, adding light.
+  // from and to can be moved while it's on, and it ends when on returns false. width goes from 0 to 1.
+  laser(from, to, look, life, on = () => true) {
+    const cuts = look.arc ? 20 : 1, spots = [], strips = [], index = [];
+    for (let i = 0; i < look.n; i++) for (let j = 0; j <= cuts; j++) for (const side of [-1, 1]) {
+      if (j < cuts && side < 0) { const k = spots.length / 3; index.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+      spots.push(j / cuts, side, 0);
+      strips.push(look.n > 1 ? i / (look.n - 1) : 0);
+    }
+    const g = new THREE.BufferGeometry(), peak = Math.max(...look.c.flatMap(c => c.slice(0, 3)));
+    // Light alone hardly shows on bright sand, so all but the particle cannon's beams also cover what's behind them
+    const solid = look.light ? 0 : 1, rgb = ([r, g, b]) => new THREE.Vector3(r, g, b).multiplyScalar(solid ? (look.w[1] > 30 ? .5 : .85) / peak : look.c[0][3] / 255 / 255);
+    g.setAttribute("position", new THREE.Float32BufferAttribute(spots, 3));
+    g.setAttribute("strip", new THREE.Float32BufferAttribute(strips, 1));
+    g.setIndex(index);
+    const u = { map: { value: texture(look.t) }, from: { value: from }, to: { value: to }, wide: { value: new THREE.Vector2(...look.w) }, full: { value: 1 }, inner: { value: rgb(look.c[0]) }, outer: { value: rgb(look.c[1]) }, tile: { value: look.k }, roll: { value: 0 }, solid: { value: solid }, arc: { value: look.arc || 0 } };
+    const mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({
+      uniforms: u, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      vertexShader: `uniform vec3 from, to, inner, outer; uniform vec2 wide; uniform float full, tile, roll, arc; attribute float strip; varying vec2 spot; varying vec3 tint;
+        void main() {
+          float t = position.x, width = mix(wide.x, wide.y, strip);
+          vec4 at = viewMatrix * vec4(mix(from, to, t) + vec3(0., arc * 4. * t * (1. - t), 0.), 1.);
+          vec3 along = mat3(viewMatrix) * (to - from + vec3(0., arc * 4. * (1. - 2. * t), 0.));
+          at.xyz += normalize(cross(along, at.xyz)) * position.y * width * full * .5;
+          spot = vec2(position.y * .5 + .5, (tile == 0. ? t : t * distance(from, to) / max(width, .5) * tile) + roll);
+          tint = mix(inner, outer, strip);
+          gl_Position = projectionMatrix * at;
+        }`,
+      fragmentShader: `uniform sampler2D map; uniform float solid; varying vec2 spot; varying vec3 tint;
+        void main() {
+          gl_FragColor = vec4(texture2D(map, spot).rgb, 1.);
+          #include <colorspace_fragment>
+          // The sky is the page showing through, so the light is added to that too
+          gl_FragColor.rgb *= tint;
+          gl_FragColor.a = solid * max(max(gl_FragColor.r, gl_FragColor.g), gl_FragColor.b);
+        }`
+    }));
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 4;
+    this.scene.add(mesh);
+    let t = 0;
+    const ray = { from, to, set width(w) { u.full.value = w; } };
+    this.run(dt => {
+      u.roll.value = (t += dt) * look.s % 1;
+      return t < life && on(t, ray);
+    }, () => { mesh.removeFromParent(); g.dispose(); mesh.material.dispose(); });
+    return ray;
+  }
+  // The particle cannon charges up its five nodes, which feed the dish in the middle, then fires into the sky
+  uplink(unit, charge, time, on = () => true) {
+    const spot = (n, at) => unit.bone(n)?.getWorldPosition(at), { lens } = this.clouds, end = charge + time, dish = new THREE.Vector3();
+    const nodes = [1, 2, 3, 4, 5].map(i => ({ name: "FX0" + i, at: new THREE.Vector3() })), middle = new THREE.Vector3(), sky = new THREE.Vector3();
+    const follow = () => { unit.group.updateWorldMatrix(true, true); for (const n of nodes) spot(n.name, n.at); spot("FXCONNECTOR", middle); spot("FXMAIN", dish); sky.copy(dish).setY(900); };
+    let t = 0, launch = 0, flick = 0;
+    this.run(dt => {
+      if ((t += dt) > end || !on()) return false;
+      follow();
+      const power = t < charge * .5 ? 0 : t < charge ? 1 : 2, size = [10, 15, 30][power];
+      if ((flick += dt) > .035) {
+        flick = 0;
+        for (const n of nodes) lens.add({ at: n.at.clone(), life: .08, from: size * rnd(.7, 1), to: size, turn: 0 });
+        if (power) lens.add({ at: dish.clone(), life: .08, from: size, to: size * 1.3, turn: 0 });
+      }
+      if (power === 2 && (launch -= dt) < 0) { launch = 1; for (let i = 0; i < 2; i++) lens.add({ at: dish.clone(), life: 1.6, from: 30, to: 75, fade: .7 }); }
+      return true;
+    });
+    for (const n of nodes) this.laser(n.at, middle, LINK, end, (t, ray) => { ray.width = t < charge * .5 ? 0 : t < charge ? 1 : 1.7; return on(); }).width = 0;
+    this.laser(dish, sky, ORBITAL, end, (t, ray) => { ray.width = this.swell(t - charge, time); return on(); }).width = 0;
+  }
+  // The beam widens as it starts and narrows as it stops
+  swell(t, time) { return Math.max(0, Math.min(1, t / (time * .2), (time - t) / .5)); }
+  // The beam from orbit. spot can be moved to burn a path across the ground.
+  orbital(spot, time, on = () => true) {
+    const sky = spot.clone(), { lens, ember, magma, ring } = this.clouds;
+    let pulse = 0;
+    this.laser(sky, spot, ORBITAL, time, (t, ray) => {
+      sky.set(spot.x, 900, spot.z);
+      const full = ray.width = this.swell(t, time);
+      if (!on()) return false;
+      if (Math.random() < .6) this.fire(spot.clone().add(spread(9).setY(2)), 14);
+      if (t - pulse > .25 && full > .2) {
+        pulse = t;
+        const base = spot.clone().setY(2), wet = this.wet?.(spot);
+        lens.add({ at: base.clone(), life: .9, from: 30, to: 50, fade: .35 });
+        for (let i = 0; i < 12; i++) ember.add({ at: base.clone(), life: rnd(.8, 1.5), from: 3, to: 5, velocity: spread(40).setY(rnd(20, 70)), rise: -70, drag: .3 });
+        ring.add({ at: base.clone(), life: .7, from: 5, to: 55, fade: .45, colour: [.77, .73, .46] });
+        if (wet) this.splash(spot, 12);
+        else {
+          for (let i = 0; i < 2; i++) magma.add({ at: spot.clone().add(spread(8).setY(0)).setY(.5 + Math.random() * .3), life: rnd(3, 4.5), from: 20, to: 22, turn: 0, colour: [1, .6, .33] });
+          this.smoke(base, { size: 10, dark: .2, life: 2 });
+          this.scorch(spot, 13);
+        }
+        this.glow(base, 9000, 0x8090ff);
+      }
+      return true;
+    }).width = 0;
+  }
+
+  // A glowing line between two points, for tracers
   beam(from, to, colour, width, life, fade = true) {
     const length = from.distanceTo(to), group = new THREE.Group();
     const mats = [[colour, width, .7], ["#ffffff", width * .35, .9]].map(([c, w, o]) => {

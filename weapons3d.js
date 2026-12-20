@@ -60,10 +60,12 @@ const blastSize = w => w.c === "nuke" ? 18 : w.k === "bomb" ? 24 : Math.max(w.k 
 // With real, it fires and reloads exactly as often as in the game, and returns how long until the next burst.
 export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => {}, alive = () => true, explode, rate = () => 1, streak, more, real }) {
   if (w.k === "boom") return explode?.(w);
-  const rapid = w.k === "bullet" && !w.clip && (w.gap || 500) <= 500, many = rapid ? more ? Infinity : w.spin ? 18 : 8 : real && w.k !== "stream" ? w.clip || 1 : { bullet: Math.min(6, Math.max(3, w.clip || 4)), stream: 26, missile: Math.min(8, w.clip || 1), shell: Math.min(4, w.clip || 1) }[w.k] || 1;
+  const rapid = w.k === "bullet" && !w.clip && (w.gap || 500) <= 500, many = rapid ? more ? Infinity : w.spin ? 18 : 8 : real && w.k !== "stream" ? w.clip || 1 : { bullet: Math.min(6, Math.max(3, w.clip || 4)), stream: 26, laser: w.b?.life >= w.gap ? Math.round(1800 / w.gap) : 1, missile: Math.min(8, w.clip || 1), shell: Math.min(4, w.clip || 1) }[w.k] || 1;
   const gap = w.k === "stream" ? 40 : Math.min(real ? Infinity : 450, Math.max(60, w.gap || 100));
   // Beams and sprays land fewer, heavier hits than in the game, adding up to the same
   const beam = Math.max(300, w.gap || 0);
+  // Some lasers stay on for as long as they're firing
+  const steady = w.k === "laser" && w.b.life >= w.gap;
   let pause, heard = 0;
   for (let i = 0; i < many && alive() && (!i || !rapid || !more || more()); i++) {
     const now = performance.now();
@@ -77,9 +79,10 @@ export async function fireAt({ unit, weapon: w, aim, effects, play, hit = () => 
       effects.tracer(from, end, streak, w.fly?.v);
       setTimeout(() => { if (alive()) { if (target) end.copy(target.centre()); effects.spark(end); hit(end, w, 4, target); } }, w.fly?.lag ? from.distanceTo(end) / w.fly.lag * 1000 : 0);
     } else if (w.k === "laser") {
-      effects.beam(from, to, w.c, 1.6, .55);
-      effects.glow(from, 900, w.c);
-      effects.clouds.flare.add({ at: to.clone(), life: .4, from: 9, to: 3, colour: new THREE.Color(w.c).toArray() });
+      const life = w.b.life / 1000, bones = w.b.at.map(n => unit.bone(n)).filter(Boolean), bone = bones[unit.barrel % bones.length];
+      bone?.getWorldPosition(from);
+      effects.laser(from, to.clone(), w.b, steady && real ? Math.max(life, beam / 1000 + .05) : life);
+      effects.glow(from, 120, w.c);
       hit(to, w, 6, target, beam / (w.gap || 300));
     } else if (w.k === "stream") {
       effects.stream(from, direction, Math.min(45, from.distanceTo(to)), w.c);

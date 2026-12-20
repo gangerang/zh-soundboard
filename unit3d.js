@@ -217,7 +217,7 @@ export class Unit {
     for (const e of this.extras) e.model.dispose();
     this.extras = list.map((a, i) => {
       const model = new Model(files[i], null, m => this.material(m));
-      return { ...a, model };
+      return { ...a, model, name: a.model };
     });
     for (const e of this.extras) {
       e.model.pose(null, 0);
@@ -345,6 +345,12 @@ export class Unit {
 
   // Where shots leave from, in the world
   muzzle(slot = "P", launch) {
+    // Guns added by an upgrade are on their own model
+    if (slot === "A") for (const e of this.extras) if (/_g$/.test(e.name || "")) {
+      const names = Object.keys(e.model.parts), name = names.find(n => /^(MUZZLE|FIREPOINT|WEAPON)/.test(n)) || e.turret;
+      this.group.updateWorldMatrix(true, true);
+      return (e.model.parts[name] || e.model.root).getWorldPosition(new THREE.Vector3());
+    }
     const names = launch ? [this.slot("launch", slot), this.slot("fx", slot)] : [this.slot("fx", slot), this.slot("launch", slot)];
     let spots = [];
     for (const n of names) if (!spots.length) spots = this.numbered(n);

@@ -225,11 +225,14 @@ footer a { color: inherit; }
 #options .teams [aria-pressed="true"] { background: var(--c); box-shadow: 0 0 0 2px var(--field), 0 0 0 4px var(--text); }
 #more { display: none; position: absolute; z-index: 3; top: 8px; right: 14px; }
 #driving { display: none; }
-.driving #options, .driving .caption, .driving #orders > *, .driving #more { visibility: hidden; }
+.driving #options, .driving .caption, .driving #more { visibility: hidden; }
 .driving #driving { display: block; position: absolute; inset: 0; pointer-events: none; text-align: center; padding: 10px 14px; }
 #hud { margin: 0; font: 800 34px/1 var(--display); text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
 #drive-help { margin: 6px 0 0; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
 .driving #view canvas { cursor: crosshair; }
+#view #radar { position: absolute; inset: auto; left: auto; top: 10px; right: max(24px, 50% - 566px); width: 100px; height: 100px; border: 2px solid var(--gold); border-radius: 3px; background: rgb(0 0 0 / .5); color: var(--text); }
+.driving #orders button { background: var(--panel); color: var(--text); }
+.driving #orders [aria-pressed="true"] { background: var(--gold); color: #2b2108; }
 #stick { display: none; position: absolute; left: 22px; bottom: 22px; width: 116px; height: 116px; border-radius: 50%; background: rgb(0 0 0 / .35); border: 2px solid var(--gold); pointer-events: auto; touch-action: none; }
 #stick span { position: absolute; inset: 34px; border-radius: 50%; background: var(--gold); }
 @media (pointer: coarse) { .driving #stick { display: block; } }
@@ -250,4 +253,7 @@ footer a { color: inherit; }
   .panel .orders button { flex: none; }
   .panel #drive { position: absolute; z-index: 1; right: 14px; bottom: 100%; margin-bottom: 12px; }
   .panel { position: relative; }
+  .driving #driving { text-align: left; padding-right: 128px; }
+  #hud { font-size: 28px; }
+  #view #radar { right: 14px; }
 }

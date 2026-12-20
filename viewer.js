@@ -3,13 +3,13 @@ import { Unit, pick, setSkeletons, arriving } from "./unit3d.js";
 import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
 import { Drive } from "./drive3d.js";
-import { fireAt, weaponsOf, weaponIn } from "./weapons3d.js";
+import { fireAt, weaponIn, modesOf, weaponOf } from "./weapons3d.js";
 
 const FACTIONS = ["USA", "China", "GLA"];
 // The multiplayer colours from the game's files
 const COLOURS = { Gold: "#dde20d", Red: "#ff0000", Blue: "#4368fe", Green: "#3ed12e", Orange: "#ffa019", "Sky blue": "#32d7e6", Purple: "#9600c8", Pink: "#ff96ff" };
 const TEAM = { USA: COLOURS.Blue, China: COLOURS.Red, GLA: COLOURS.Green };
-const FIRE = { bullet: "Fire guns", shell: "Fire cannon", missile: "Fire missile", laser: "Fire laser", bomb: "Drop bomb", boom: "Blow up", throw: "Throw", melee: "Knife" };
+const FIRE = { bomb: "Drop bomb", boom: "Blow up" };
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
@@ -128,10 +128,11 @@ async function swap(version, request) {
 
 function orderButtons() {
   const button = (label, onclick, className = "") => el("button", { textContent: label, className, onclick });
-  const guns = weaponsOf(unit).filter((w, i, all) => all.findIndex(o => o.k === w.k) === i && !(w.slot === "S" && unit.rules.seqs?.some(s => s.w)));
+  // Upgraded weapons turn up once the upgrade is on
+  const guns = modesOf(current.code, unit).filter(m => (!m.up || unit.active.has(m.up)) && !(m.up === "" && unit.gear()) && !unit.rules.seqs?.some(s => s.w === m.slot));
   $("#orders").replaceChildren(
     ...["Select", "Move", "Attack"].filter(a => voices[current.code]?.[a]).map(a => button(a, () => order(a))),
-    ...guns.map(w => button(guns.length < 2 && w.k !== "boom" && w.k !== "bomb" ? "Fire" : w.k === "stream" ? { fire: "Flame", water: "Spray" }[w.c] || "Spray toxin" : FIRE[w.k], () => shoot(w), "fire")),
+    ...guns.map(m => button(guns.length < 2 ? FIRE[m.weapon.k] || "Fire" : m.label, () => shoot(weaponOf(unit, m)), "fire")),
     ...(unit.rules.seqs || []).map(s => button(s.label, () => perform(s), "act")));
   $("#drive").hidden = !unit.rules.go;
   $("#drive").textContent = ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
@@ -140,7 +141,7 @@ function upgradeButtons() {
   const options = unit.rules.up?.options || [];
   $("#upgrades").hidden = !options.length;
   $("#upgrades .set").replaceChildren(...options.map(o => {
-    const b = choice(o.label, false, () => toggleUpgrade(o));
+    const b = choice(o.label, unit.active.has(o.id), () => toggleUpgrade(o));
     b.dataset.id = o.id;
     return b;
   }));
@@ -293,6 +294,9 @@ async function setDamage(level) {
 
 // --- Driving ---
 
+function modeButtons() {
+  $("#orders").replaceChildren(...(drive.modes.length > 1 ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
+}
 function startDriving() {
   if (drive) return stopDriving();
   if (!unit.rules.go) return;
@@ -305,9 +309,11 @@ function startDriving() {
   camera.clearViewOffset();
   if (settings.place === "none") setPlace("desert");
   document.body.classList.add("driving");
-  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to move." : "WASD or arrow keys to move.";
-  drive = new Drive({ stage, effects, unit, faction: current.faction, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
+  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
+  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
   if (drive.weapon) $("#drive-help").textContent += matchMedia("(pointer: coarse)").matches ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
+  if (drive.modes.length > 1 && !matchMedia("(pointer: coarse)").matches) $("#drive-help").textContent += " Q changes weapon.";
+  modeButtons();
   drive.ready.catch(fail);
   $("#drive").textContent = "Stop";
   document.activeElement?.blur();
@@ -321,6 +327,7 @@ function stopDriving() {
   altitude = 0;
   unit.group.position.copy(unit.home);
   document.body.classList.remove("driving");
+  upgradeButtons();
   orderButtons();
   $("#turret").value = 0;
   resetView();

@@ -386,7 +386,7 @@ function voiceLine(action, code) {
 }
 function showRank(rank, progress, name) {
   const box = $("#rank");
-  box.hidden = !unit.rules.ranks;
+  box.hidden = !(drive?.unit || unit).rules.ranks;
   box.textContent = name || "No rank yet";
   box.style.setProperty("--progress", progress);
 }
@@ -419,7 +419,7 @@ function ruleButtons() {
 }
 $("#retry").onclick = () => { stopDriving(); startDriving(); };
 function modeButtons() {
-  $("#orders").replaceChildren(...(drive.modes.length > 1 ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
+  $("#orders").replaceChildren(...(drive.modes.length > 1 || drive.modes[0]?.tap ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
 }
 function endDriving() {
   if (playing3d) location.href = "play/";
@@ -442,10 +442,11 @@ function startDriving() {
   $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
   drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: endDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
-  if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
+  if (drive.special?.help) $("#drive-help").textContent += " " + drive.special.help(touch ? "Tap" : "Click");
+  else if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
   else if (drive.flies) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} the ground to fly there${drive.mode ? `, or a target to attack it.${touch ? "" : " Space shoots ahead."}` : "."}`;
   else if (drive.mode) $("#drive-help").textContent += touch ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
-  if (drive.modes.length > 1 && !touch) $("#drive-help").textContent += " Q changes weapon.";
+  if (drive.modes.filter(m => !m.tap).length > 1 && !touch) $("#drive-help").textContent += drive.weapon ? " Q changes weapon." : " Q switches jobs.";
   address(versions.indexOf(unit.rules));
   modeButtons();
   ruleButtons();

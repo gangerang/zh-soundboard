@@ -28,6 +28,7 @@ const MODES = {
   ScudLauncher: [["Explosive warhead", "P", null, { say: ["ModeHiEx"] }], ["Toxin warhead", "S", null, { say: ["ModeAnthrax"] }]],
   ToxinTractor: [["Toxin spray", "P"], ["Contaminate", "S", null, { say: ["ModeContam", "AttackContam"] }]],
   ScorpionTank: [["Cannon", "P"], ["Rocket", "S", "Upgrade_GLAScorpionRocket", { say: ["ModeRocket", "AttackRocket"] }]],
+  CombatCycle: [["Rebel", "P", "rider2"], ["RPG Trooper", "P", "rider3"], ["Jarmen Kell", "P", "rider4"], ["Snipe driver", "S", "rider4", { crew: true }]],
   Technical: [["Machine gun", "P", ""], ["Cannon", "P", "crate1"], ["Rockets", "P", "crate2"]]
 };
 const NAMES = { bullet: "Guns", shell: "Cannon", missile: "Missile", laser: "Laser", bomb: "Bomb", boom: "Blow up", throw: "Throw", melee: "Knife" };

@@ -46,6 +46,10 @@ export class Drive {
   constructor({ stage, effects, unit, code, faction, play, hud, stick, radar, rulesOf, onEnd, onMode, onNote, onRank, voice, place, night, teams, armour, level, fierce, onHealth, onReload }) {
     Object.assign(this, { armour, level, fierce, onHealth, onReload, health: 100, hurtAt: -99, loaded: new Map(), stage, effects, unit, play, hud, stick, radar, onEnd, onMode, note: onNote, onRank, voice, code, crates: [], xp: 0, rank: 0, spoke: -9, shouted: -9, clock: 0, yaw: 0, rulesOf, teams, night, where: place, live, sea: NAVAL[code], special: SPECIAL[code] || DEFEND[code] || NAVAL[code], lives: (SPECIAL[code] || DEFEND[code])?.lives, still: !unit.rules.go && !NAVAL[code], girth: unit.rules.go || NAVAL[code] ? 0 : Math.max(unit.size.x, unit.size.z) * .45, squads: SOLDIERS, guards: DEFENCES, vehicles: TARGETS, keys: new Set(), push: new THREE.Vector2(), aim: new THREE.Vector3(60, 0, 0), targets: [], time: 0, speed: 0, zoom: 1, alive: true });
     this.how = unit.rules.go?.how || (this.sea ? "ship" : "building");
+    // Big screens have room to show more of the battlefield. Ships are already seen from far away.
+    if (!this.sea && matchMedia("(min-width: 901px) and (pointer: fine)").matches) this.zoom = this.how === "walk" ? 1.5 : code === "OverlordTank" ? 1.1 : 1.3;
+    // The ground goes on past anything in view, even zoomed right out
+    if (!this.sea) stage.flood(0, 6);
     this.flies = ["jet", "heli"].includes(this.how);
     this.height = this.flies ? SPECIAL[code]?.height || 34 : 0;
     // Salvaged guns have to be earned here
@@ -546,7 +550,7 @@ export class Drive {
       on(canvas, "pointermove", e => { if (e.pointerType === "mouse" || e.pointerId === this.finger) this.look(e); }),
       on(canvas, "pointerdown", e => { this.finger = e.pointerId; this.look(e); if (this.flies) this.clicked = this.held = true; else { this.firing = true; this.letGo = 0; this.shot = false; } }),
       on(window, "pointerup", lift), on(window, "pointercancel", lift),
-      on(canvas, "wheel", e => { e.preventDefault(); this.zoom = THREE.MathUtils.clamp(this.zoom * Math.exp(e.deltaY * .001), .55, 1.8); }, { passive: false }),
+      on(canvas, "wheel", e => { e.preventDefault(); this.zoom = THREE.MathUtils.clamp(this.zoom * Math.exp(e.deltaY * .001), .55, 2.3); }, { passive: false }),
       on(this.stick, "pointerdown", e => { e.stopPropagation(); this.stick.setPointerCapture(e.pointerId); steer(e); }),
       on(this.stick, "pointermove", e => this.stick.hasPointerCapture(e.pointerId) && steer(e)),
       on(this.stick, "pointerup", release), on(this.stick, "pointercancel", release)
@@ -712,7 +716,7 @@ export class Drive {
     this.collect(dt, size);
     if (this.badge) { this.badge.position.copy(group.position).y += unit.size.y + 7; this.badge.scale.setScalar(9); }
     if (this.sea) return this.offshore();
-    this.stage.follow(group.position, 150);
+    this.stage.follow(group.position, this.how === "walk" ? 200 : 300);
     // The camera follows behind, so left is always the unit's left
     if (!this.steady && !this.still) this.yaw += angle(group.rotation.y - this.yaw) * (1 - Math.exp(-3.2 * dt));
     if (this.still) return this.overlook();
@@ -736,14 +740,15 @@ export class Drive {
     camera.lookAt(at.clone().addScaledVector(ahead, far * .42).setY(0));
     this.scan();
   }
-  // Killed soldiers and vehicles lie there for a bit, then sink into the ground. Sniped vehicles stay, as you can get in them.
+  // Whatever is destroyed lies there for a bit, then sinks into the ground. Sniped vehicles stay, as you can get in them.
   sunk(t, dt) {
-    if (t.health > 0 || t.empty || t.building || t.friend) return false;
+    if (t.health > 0 || t.empty || t.friend) return false;
+    const rest = t.soldier ? 5 : 10, sink = t.building ? 4 : 2;
     t.lain = (t.lain || 0) + dt;
-    if (t.lain < (t.soldier ? 5 : 10)) return false;
+    if (t.lain < rest) return false;
     t.sinking = true;
-    t.group.position.y -= dt * (t.size.y + 2) / 2;
-    if (t.lain < (t.soldier ? 7 : 12)) { this.drawBar(t); return false; }
+    t.group.position.y -= dt * (t.size.y + 2) / sink;
+    if (t.lain < rest + sink) { this.drawBar(t); return false; }
     this.scrap(t);
     return true;
   }
@@ -1105,6 +1110,7 @@ export class Drive {
     unmask(this);
     delete this.unit.muzzle;
     if (this.sea) { this.special.stop?.(this); this.stage.flood(2); this.effects.wet = null; }
+    else this.stage.flood(0);
     if (this.me) { this.targets.push(this.unit); this.unit = this.me.unit; this.me = null; }
     this.unit.group.visible = true;
     this.targets.forEach(t => this.scrap(t));

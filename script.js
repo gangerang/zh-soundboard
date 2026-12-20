@@ -68,7 +68,7 @@ Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"]
   const unit = linkedUnit || pick(units.filter(u => u.groups.has("Select")));
   showUnit(unit);
   // Leave the address alone for a random unit, so refreshing picks another
-  if (!linkedUnit) history.replaceState(null, "", location.pathname);
+  if (!linkedUnit) history.replaceState(null, "", "/");
   if (variant) $("#variant-" + variant.code).scrollIntoView();
   const matching = lines => lines.filter(l => sound ? l.file === sound : l.actions.includes(p.get("action")));
   const fromVariant = variant ? matching(linesIn(variant.groups)) : [];
@@ -122,7 +122,7 @@ const label = l => {
 
 // During a quiz question the command bar is the answer sheet, so it doesn't open units
 function chooseFaction(f) {
-  if (!quizRunning()) return showUnit(units.find(u => u.faction === f), true);
+  if (!quizRunning()) return showUnit(units.find(u => u.faction === f));
   setFaction(f);
   markUnit(quiz.phase === "ask" && quiz.mode === "who" ? quiz.choice : quiz.questions[quiz.index].u);
 }
@@ -161,7 +161,7 @@ function showUnit(u, speak) {
   markUnit(u);
   renderUnit(u);
   $("#stage").scrollTop = 0;
-  history.replaceState(null, "", "?unit=" + u.code);
+  history.replaceState(null, "", unitPath(u));
   const select = u.groups.get("Select") || u.groups.get("Introduction");
   if (speak && select) play(u, pick(select));
 }
@@ -177,7 +177,7 @@ function renderUnit(u) {
     el("div", { className: "hero" }, el("span", { className: "face" }, portrait(u),
       el("a", { className: "copy", id: "view3d", textContent: "View in 3D", href: "viewer.html?unit=" + u.code, hidden: !models[u.code] })), el("div", {},
       el("div", { className: "who" }, el("h2", { textContent: u.name }),
-        el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy("?unit=" + u.code) }),
+        el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy(unitPath(u)) }),
         el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
         el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
       el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : u.kind === "Announcer" ? "Standing by" : hasMain ? "Awaiting orders" : "Never says a word" }),
@@ -317,7 +317,7 @@ function showBoard(files) {
     const u = units.find(u => allLines(u).some(l => l.file === file));
     return u && { u, l: allLines(u).find(l => l.file === file) };
   }).filter(Boolean);
-  const query = "?board=" + found.map(x => x.l.file).join(",");
+  const query = "board/?b=" + found.map(x => x.l.file).join(",");
   const own = found.every(x => favourites.includes(x.l.file)) && found.length === favourites.length;
   const missing = found.map(x => x.l.file).filter(f => !favourites.includes(f));
   $("#search").value = "";
@@ -339,7 +339,10 @@ function showBoard(files) {
 }
 $("#favourites").addEventListener("click", () => showBoard(favourites));
 
-const link = (u, l) => `?unit=${u.code}&sound=${l.file}`;
+// Units, quizzes and boards have small pages of their own, so a shared link shows the right preview card
+const unitPath = u => `u/${u.code}/`;
+const quizPath = (mode, challenge) => `quiz/${mode === "who" && /^\d{4}-/.test(challenge) ? "daily" : mode}/?c=${challenge}`;
+const link = (u, l) => `${unitPath(u)}?sound=${l.file}`;
 
 
 function stopSounds() {
@@ -422,7 +425,7 @@ async function shareSound(u, l) {
 function search() {
   endQuiz();
   const q = $("#search").value.trim().toLowerCase();
-  history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : "?unit=" + current.code);
+  history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : unitPath(current));
   if (!q) return renderUnit(current);
   const plain = s => s.toLowerCase().replace(/[’']/g, "");
   const results = units.map(u => {
@@ -443,7 +446,7 @@ function search() {
 $("#search").addEventListener("input", search);
 
 function copy(query, message = "") {
-  navigator.clipboard.writeText(message + location.origin + location.pathname + query)
+  navigator.clipboard.writeText(message + location.origin + "/" + query)
     .then(() => toast("Link copied"), () => toast("Couldn't copy the link"));
 }
 function toast(content, ms = 2500) {
@@ -562,7 +565,6 @@ const isDate = code => code.includes("-");
 const dateName = code => new Date(code + "T12:00").toLocaleDateString(undefined, { day: "numeric", month: "long" });
 const quizName = () => quiz.mode === "finish" ? "finish the quote quiz" : quiz.mode === "trivia" ? "unit trivia quiz" : isDate(quiz.code) ? `quiz for ${dateName(quiz.code)}` : "quiz";
 const bestKey = mode => ({ finish: "quizBestFinish", trivia: "quizBestTrivia" })[mode] || "quizBest";
-const PREFIX = { who: "", finish: "finish-", trivia: "trivia-" };
 const TITLE = { who: "Who said it?", finish: "Finish the quote", trivia: "Unit trivia" };
 
 function setUpQuiz(mode, code) {
@@ -576,7 +578,7 @@ function setUpQuiz(mode, code) {
 }
 function startQuiz(mode, code = newCode()) {
   setUpQuiz(mode, code);
-  history.replaceState(null, "", isDate(code) ? "?quiz=" + code : "?quiz");
+  history.replaceState(null, "", isDate(code) ? quizPath(mode, code) : "quiz/");
   askQuestion();
 }
 
@@ -588,7 +590,7 @@ function showQuiz(challenge = "") {
   if (!code) return showQuizMenu();
   const mode = prefix ? prefix.slice(0, -1) : "who";
   setUpQuiz(mode, code);
-  history.replaceState(null, "", "?quiz=" + challenge);
+  history.replaceState(null, "", quizPath(mode, beat ? `${code}-${beat}` : code));
   quizScreen([mainButton("Start quiz", askQuestion), menuButton()],
     el("h2", { textContent: TITLE[mode] }),
     el("p", { textContent: {
@@ -604,7 +606,7 @@ function showQuizMenu() {
   quiz = { phase: "intro" };
   stopSounds();
   $("#search").value = "";
-  history.replaceState(null, "", "?quiz");
+  history.replaceState(null, "", "quiz/");
   const daily = readStored("quizDaily"), best = mode => {
     const n = readStored(bestKey(mode));
     return n === null ? "" : ` Your best is ${n} out of ${QUIZ_LENGTH}.`;
@@ -756,7 +758,7 @@ function reveal(right, said) {
 
 function finishQuiz() {
   const { mode, code, questions, answers } = quiz, right = score(), total = questions.length;
-  const query = `?quiz=${PREFIX[mode]}${code}-${right}`;
+  const query = quizPath(mode, `${code}-${right}`);
   const message = `I got ${right} out of ${total}${hintsUsed()} on the ZH Soundboard ${quizName()}. Beat me: `;
   const best = readStored(bestKey(mode)), newBest = best === null || right > best;
   if (newBest) store(bestKey(mode), right);

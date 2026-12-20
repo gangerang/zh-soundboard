@@ -23,6 +23,11 @@ It is plain HTML, CSS and JavaScript with no build step. To run it locally, serv
 
 Right-click or long-press a line to copy a link to it. "Share sound" sends the clip itself, or saves it where the browser can't share files.
 
+- `u/Ranger/` opens a unit, and `u/Ranger/?sound=iangu1c` plays one of its lines
+- `quiz/`, `quiz/daily/` and `quiz/who/?c=k7f3q-7` open the quizzes (also `finish` and `trivia`), and `board/?b=iangu1c,vbussea` opens a shared board
+
+Those are small pages that hold a link preview card and then open the soundboard with one of these:
+
 - `?unit=Ranger` opens a unit
 - `?unit=Ranger&action=Attack` plays a random line for an action
 - `?sound=iangu1c` plays an exact line
@@ -35,7 +40,7 @@ Right-click or long-press a line to copy a link to it. "Share sound" sends the c
 
 `1` to `9` play the unit's orders, `←` and `→` change unit, `R` repeats the last line and `/` searches. In the quiz, `1` to `3` pick a faction, the arrows pick a unit and Enter locks it in.
 
-Favourites, quiz scores and the overlap setting are kept in the browser (localStorage).
+Favourites and quiz scores are kept in the browser (localStorage).
 
 ## Acknowledgements
 

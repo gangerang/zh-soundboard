@@ -183,10 +183,10 @@ export class Effects {
     }, () => { group.removeFromParent(); group.children.forEach(c => { c.geometry.dispose(); c.material.dispose(); }); });
     return group;
   }
-  tracer(from, to) {
-    const direction = to.clone().sub(from), length = direction.length(), speed = 420, streak = Math.min(16, length * .5);
+  tracer(from, to, colour = "#ffc860", speed = 600) {
+    const direction = to.clone().sub(from), length = direction.length(), streak = Math.min(10, length * .5);
     direction.normalize();
-    const beam = this.beam(from, from.clone().addScaledVector(direction, streak), "#ffc860", .35, length / speed, false);
+    const beam = this.beam(from, from.clone().addScaledVector(direction, streak), colour, .35, length / speed, false);
     this.run(dt => { beam.position.addScaledVector(direction, speed * dt); return !!beam.parent; });
   }
   spark(at) {
@@ -194,8 +194,9 @@ export class Effects {
     this.dust(at, 3);
   }
 
-  // Shells, missiles, bombs and grenades. drop is how high the path curves.
-  async projectile({ from, to, speed, model, arc = 0, trail, size = 1, done, via }) {
+  // Shells, missiles, bombs and grenades, flying the way the game's files say (see "fly" in models/units).
+  // via is a path to take instead, and track follows a moving target.
+  async projectile({ from, to, fly = {}, speed, range = 200, model, trail, size = 1, done, via, track, flat }) {
     const holder = new THREE.Group(), start = from.clone(), end = to.clone();
     holder.position.copy(start);
     this.scene.add(holder);
@@ -204,11 +205,29 @@ export class Effects {
       m.root.rotation.x = -Math.PI / 2;
       holder.add(m.root);
     }).catch(() => {});
-    const path = via ? new THREE.CatmullRomCurve3([start, ...via, end]) : null, length = path ? path.getLength() : start.distanceTo(end), life = Math.max(.05, length / speed);
-    const spot = t => path ? path.getPointAt(Math.min(1, t)) : start.clone().lerp(end, t).setY(start.y + (end.y - start.y) * t + arc * 4 * t * (1 - t));
+    const { v: top = speed || 225, u = top, a: gain = 0, min, curve, high } = fly, mix = (p, q, k) => p + (q - p) * k;
+    const path = via && new THREE.CatmullRomCurve3([start, ...via, end]), peak = curve && !flat ? Math.max(start.y, end.y) : 0;
+    const spot = t => {
+      if (path) return path.getPointAt(Math.min(1, t));
+      const at = start.clone().lerp(end, t);
+      if (curve && !flat) {
+        // The same curve the game uses: two heights, and how far along each one comes
+        const [h1, h2, i1, i2] = curve, a = 3 * t * (1 - t) ** 2, b = 3 * t * t * (1 - t), c = t ** 3, k = a * i1 + b * i2 + c;
+        at.set(mix(start.x, end.x, k), start.y * (1 - t) ** 3 + (peak + h1) * a + (peak + h2) * b + end.y * c, mix(start.z, end.z, k));
+      } else if (high && !flat) at.y += Math.max(0, high - Math.max(start.y, end.y)) * 4 * t * (1 - t);
+      return at;
+    };
+    let length = 0;
+    for (let i = 1, p = start; i <= 16; i++) { const q = spot(i / 16); length += p.distanceTo(q); p = q; }
+    length = Math.max(1, length);
+    // Short howitzer shots fly slower
+    let pace = min ? mix(min, top, Math.min(1, start.distanceTo(end) / range)) : Math.max(1, u);
+    const limit = min ? pace : top;
     let t = 0, puff = 0;
     this.run(dt => {
-      t = Math.min(1, t + dt / life);
+      pace = Math.min(limit, pace + gain * dt);
+      t = Math.min(1, t + pace * dt / length);
+      if (track) end.copy(track());
       const at = spot(t), ahead = spot(Math.min(1, t + .01));
       holder.position.copy(at);
       if (t < .99) holder.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), ahead.sub(at).normalize());

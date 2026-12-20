@@ -42,6 +42,9 @@ function paintTeam(material, team) {
 let skeletons = {};
 export const setSkeletons = s => skeletons = s;
 
+// Speed in the game, with the upgrades that make a unit faster
+export const topSpeed = ({ rules: { go }, active }) => go.fast && active.has(go.fast.id) ? go.fast.speed : go.speed;
+
 export class Unit {
   // rules is one version from models/units/*.json
   constructor(rules, { team = 0xffffff, place = "" } = {}) {
@@ -55,7 +58,8 @@ export class Unit {
     for (const d of this.draws) this.body.add(d.holder);
     this.extras = [];
     this.active = new Set();
-    Object.assign(this, { place, action: "idle", damage: 0, turret: 0, pitch: 0, recoil: 0, barrel: 0, speed: 0, steer: 0, travel: 0, night: false, flash: 0, rise: 1, token: 0, wires: false, char: 0 });
+    Object.assign(this, { place, action: "idle", damage: 0, turret: 0, pitch: 0, recoil: 0, barrel: 0, speed: 0, steer: 0, travel: 0, night: false, flash: 0, rise: 1, token: 0, wires: false, char: 0, engaged: 0, high: 0 });
+    this.pitch = this.gunAngle();
     this.others = (rules.others || []).map(r => new Unit({ ...r, go: rules.go }, { team, place }));
     this.others.forEach((o, i) => {
       const a = i * 1.26 + .5;
@@ -136,8 +140,9 @@ export class Unit {
   async startClip(d, state) {
     const name = state.a && pick(state.a), file = name && await loadW3D(name), before = d.play;
     if (!file?.clip) { d.play = null; return; }
-    const { clip } = file, mode = state.mode || "once", back = mode.includes("backwards");
-    d.play = { clip, mode, back, idle: state.idle, frame: back || state.last ? clip.frames - 1 : 0, done: mode === "manual" || clip.frames < 2, rate: clip.rate * (state.rate || 1) * (this.hurry ? Math.max(1, clip.frames / clip.rate / this.hurry) : 1) };
+    // The game plays unpacking by hand, over a set time
+    const { clip } = file, set = this.rules.deploy?.[this.action], mode = set ? "once" : state.mode || "once", back = mode.includes("backwards") || set && this.action === "pack";
+    d.play = { clip, mode, back, idle: state.idle, frame: back || state.last ? clip.frames - 1 : 0, done: mode === "manual" || clip.frames < 2, rate: set ? clip.frames / set : clip.rate * (state.rate || 1) * (this.hurry ? Math.max(1, clip.frames / clip.rate / this.hurry) : 1) };
     if (before?.clip === clip && (mode === "loop" || state.keep)) d.play.frame = before.frame;
     if (this.rules.go?.how === "walk" && mode === "loop" && !before) d.play.frame = Math.random() * (clip.frames - 1);
   }
@@ -217,7 +222,7 @@ export class Unit {
     for (const e of this.extras) e.model.dispose();
     this.extras = list.map((a, i) => {
       const model = new Model(files[i], null, m => this.material(m));
-      return { ...a, model, name: a.model };
+      return { ...a, model, name: a.model, clip: files[i].clip, turned: 0 };
     });
     for (const e of this.extras) {
       e.model.pose(null, 0);
@@ -259,6 +264,13 @@ export class Unit {
     }
   }
   hasTurret() { return !!(this.rules.mount?.turret || this.draws.some(d => d.current?.t && d.model?.parts[d.current.t])); }
+  // Where the gun should point, in radians: a resting angle, then the game's firing angle or at the target
+  gunAngle() {
+    const a = this.rules.aim;
+    if (!a?.rate) return 0;
+    return !this.engaged ? THREE.MathUtils.degToRad(a.rest) : a.fire !== undefined ? THREE.MathUtils.degToRad(a.fire) : Math.max(THREE.MathUtils.degToRad(a.low), this.high);
+  }
+  raised() { return Math.abs(this.gunAngle() - this.pitch) < .1; }
   // How long until the one-off animations finish, in seconds
   timeLeft() {
     return Math.max(0, ...this.draws.map(d => {
@@ -269,6 +281,12 @@ export class Unit {
   }
 
   frame(dt) {
+    this.engaged = Math.max(0, this.engaged - dt);
+    if (this.rules.aim?.rate) {
+      const step = THREE.MathUtils.degToRad(this.rules.aim.rate) * dt;
+      this.pitch += THREE.MathUtils.clamp(this.gunAngle() - this.pitch, -step, step);
+    }
+    const whirl = this.whirl && performance.now() < this.whirl.until ? this.whirl.speed : 0;
     this.recoil *= Math.exp(-7 * dt);
     this.flash = Math.max(0, this.flash - dt);
     this.travel += this.speed * dt;
@@ -276,7 +294,7 @@ export class Unit {
       const { model, play, current } = d;
       if (!model) continue;
       if (play && !play.done) {
-        play.frame += dt * play.rate * (play.back ? -1 : 1) * (this.slow ?? 1);
+        play.frame += dt * play.rate * (play.back ? -1 : 1) * (this.slow ?? 1) * (this.rules.go?.how !== "walk" && play.mode === "loop" && whirl ? [1, 3, 6][whirl - 1] : 1);
         const end = play.clip.frames - 1;
         if (play.frame > end || play.frame < 0) {
           if (play.mode.startsWith("loop")) play.frame = ((play.frame % end) + end) % end;
@@ -319,7 +337,9 @@ export class Unit {
     }
     for (const e of this.extras) {
       const { model } = e;
-      model.pose(null, 0);
+      const spins = e.clip && e.turret && this.rules.up?.addons?.[[...this.active].find(u => /Gattling/.test(u))]?.model === e.name;
+      if (spins && whirl) e.turned = (e.turned + dt * e.clip.rate * whirl * .1) % (e.clip.frames - 1 || 1);
+      model.pose(spins ? e.clip : null, spins ? e.turned : 0);
       if (e.turret) model.parts[e.turret]?.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(Z, this.turret));
       for (const m of model.meshes) m.visible = !m.material.userData.special;
       if (e.bone) {

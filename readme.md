@@ -38,7 +38,7 @@ Those are small pages that hold a link preview card and then open the soundboard
 
 ### 3D units
 
-`viewer.html?unit=OverlordTank` shows the game's own models, animated. Units and buildings can fire, move, take damage, change team colour, take upgrades and switch to a general's version, on different battlefields by day or night. "Drive it" hands you the controls, with vehicles and soldiers to shoot: `W` and `S` drive, `A` and `D` turn, the mouse aims, and `Q` or the number keys change weapon.
+`viewer.html?unit=OverlordTank` shows the game's own models, animated. Units and buildings can fire, move, take damage, change team colour, take upgrades and switch to a general's version, on different battlefields by day or night. "Drive it" hands you the controls, with vehicles and soldiers to shoot: `W` and `S` drive, `A` and `D` turn, the mouse aims, and `Q` or the number keys change weapon. When flying, click the ground to go there or a target to attack it, and `Space` shoots ahead. Aircraft turn up if the unit can shoot them down. Kills earn the game's ranks, GLA units pick up salvage, and Rangers, Red Guards, Rebels and Black Lotus can capture buildings.
 
 - viewer.js is the page itself
 - w3d.js reads the game's W3D models and animations

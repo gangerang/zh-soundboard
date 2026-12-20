@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { Unit, pick, setSkeletons, arriving } from "./unit3d.js";
+import { Unit, pick, setSkeletons, arriving, topSpeed } from "./unit3d.js";
 import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
 import { Drive } from "./drive3d.js";
@@ -47,7 +47,7 @@ let current, versions, unit, size = new THREE.Vector3(10, 10, 10), loading = 0, 
 const playing = new Set();
 function sound(file, volume = .7, fallback) {
   file ??= fallback && pick(models.sounds[fallback]);
-  if (!file || playing.size > 9) return;
+  if (!file || playing.size > 15) return;
   const a = new Audio(`models/sfx/${file}.mp3`);
   a.volume = volume;
   playing.add(a);
@@ -198,10 +198,26 @@ function target() {
 async function shoot(w) {
   if (unit.damage > 1 || drive) return;
   const mine = ++task, me = unit;
+  if (me.rules.deploy) {
+    sound(pick(me.rules.snd?.un || [null]));
+    me.action = "un";
+    await me.update();
+    await sleep(me.rules.deploy.un);
+    if (mine !== task || me !== unit) return;
+  }
   await act("attack");
+  // Raise the gun first
+  me.engaged = 4;
+  for (let i = 0; i < 60 && !me.raised() && me === unit; i++) await sleep(.05);
   if (me.rules.go?.how === "walk") await sleep(Math.min(.35, me.timeLeft()));
   await fireAt({ unit: me, weapon: w, aim: target, effects, play: sound, alive: () => me === unit && unit.damage < 2, explode: () => setDamage(2) });
   await sleep(Math.max(.4, Math.min(2.5, me.timeLeft())));
+  if (me.rules.deploy && mine === task && me === unit && unit.damage < 2 && moving <= 0) {
+    sound(pick(me.rules.snd?.pack || [null]));
+    me.action = "pack";
+    await me.update();
+    await sleep(me.rules.deploy.pack);
+  }
   if (mine === task && me === unit && unit.damage < 2) act(moving > 0 ? "move" : "idle");
 }
 
@@ -268,7 +284,7 @@ function special(fx, action, time, on) {
     unit.barrel = i;
     const w = weaponIn(unit) || {}, from = unit.muzzle("P", true), high = Math.max(200, size.y * 4), to = spot.clone().add(new THREE.Vector3((Math.random() - .5) * 46, 0, (Math.random() - .5) * 46));
     sound(w.snd && pick(w.snd), .7);
-    effects.projectile({ from, to, speed: 170, model: w.m, trail: true, size: 3, via: [from.clone().setY(high), to.clone().setY(high)], done: at => { effects.explosion(at, 15, "toxin"); sound(null, .6, "scud"); } });
+    effects.projectile({ from, to, fly: { v: 300, u: 1, a: 675 }, model: w.m, trail: true, size: 3, via: [from.clone().setY(high), to.clone().setY(high)], done: at => { effects.explosion(at, 15, "toxin"); sound(null, .6, "scud"); } });
   }, 2200 + i * 550);
 }
 
@@ -294,6 +310,34 @@ async function setDamage(level) {
 
 // --- Driving ---
 
+// Notes and the unit's lines share a spot. A note stays up at least two seconds.
+let noteTimer, noteUntil = 0;
+function note(text, spoken) {
+  const now = performance.now();
+  if (spoken && now < noteUntil) return;
+  if (!spoken) noteUntil = now + 2000;
+  $("#drive-help").textContent = text;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => $("#drive-help").textContent = "", 4000);
+}
+// Lines while driving, from the unit itself or from an enemy
+let shout;
+function voiceLine(action, code) {
+  const a = voices[code || (versions[0] === unit.rules ? current.code : unit.rules.voice || current.code)]?.[action] || voices[code || current.code]?.[action];
+  if (!a) return false;
+  const file = pick(a.Sounds), audio = new Audio(`sounds/${file}.wav`);
+  audio.volume = Math.min(1, (+a.Volume || 100) / 120) * (code ? .6 : 1);
+  if (code) { shout?.pause(); shout = audio; }
+  else { voice?.pause(); voice = audio; if (action !== "Select" && transcripts[file]) note(transcripts[file].text, true); }
+  audio.play().catch(() => {});
+  return true;
+}
+function showRank(rank, progress, name) {
+  const box = $("#rank");
+  box.hidden = !unit.rules.ranks;
+  box.textContent = name || "No rank yet";
+  box.style.setProperty("--progress", progress);
+}
 function modeButtons() {
   $("#orders").replaceChildren(...(drive.modes.length > 1 ? drive.modes : []).map((m, i) => choice(m.label, m === drive.mode, () => { drive.setMode(i); document.activeElement?.blur(); })));
 }
@@ -310,9 +354,12 @@ function startDriving() {
   if (settings.place === "none") setPlace("desert");
   document.body.classList.add("driving");
   $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
-  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
-  if (drive.weapon) $("#drive-help").textContent += matchMedia("(pointer: coarse)").matches ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
-  if (drive.modes.length > 1 && !matchMedia("(pointer: coarse)").matches) $("#drive-help").textContent += " Q changes weapon.";
+  drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
+  const touch = matchMedia("(pointer: coarse)").matches;
+  if (drive.mode?.job) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} a building to capture it.`;
+  else if (drive.flies) $("#drive-help").textContent += ` ${touch ? "Tap" : "Click"} the ground to fly there${drive.mode ? `, or a target to attack it.${touch ? "" : " Space shoots ahead."}` : "."}`;
+  else if (drive.mode) $("#drive-help").textContent += touch ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
+  if (drive.modes.length > 1 && !touch) $("#drive-help").textContent += " Q changes weapon.";
   modeButtons();
   drive.ready.catch(fail);
   $("#drive").textContent = "Stop";
@@ -322,6 +369,9 @@ function stopDriving() {
   if (!drive) return;
   drive.stop();
   drive = null;
+  voice?.pause();
+  shout?.pause();
+  clearTimeout(noteTimer);
   effects.clear();
   controls.enabled = true;
   altitude = 0;
@@ -410,7 +460,7 @@ function step(dt) {
   else {
     const go = unit.rules.go, flies = ["jet", "heli"].includes(go?.how);
     if (moving > 0 && (moving -= dt) <= 0 && unit.action === "move") act("idle");
-    speed += ((moving > 0 ? Math.min(70, go.speed) : 0) - speed) * Math.min(1, dt * 2.5);
+    speed += ((moving > 0 ? topSpeed(unit) : 0) - speed) * Math.min(1, dt * 2.5);
     unit.speed = speed > .5 ? speed : 0;
     unit.steer = moving > 0 && !still ? Math.sin(moving * 2) * .25 : unit.steer * Math.exp(-4 * dt);
     const before = altitude;

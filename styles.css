@@ -231,6 +231,8 @@ footer a { color: inherit; }
 #drive-help { margin: 6px 0 0; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
 .driving #view canvas { cursor: crosshair; }
 #view #radar { position: absolute; inset: auto; left: auto; top: 10px; right: max(24px, 50% - 566px); width: 100px; height: 100px; border: 2px solid var(--gold); border-radius: 3px; background: rgb(0 0 0 / .5); color: var(--text); }
+#rank { position: absolute; top: 116px; right: max(24px, 50% - 566px); width: 100px; margin: 0; padding: 3px 0 7px; text-align: center; font-size: 14px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / calc(var(--progress, 0) * 100%) 4px no-repeat, rgb(0 0 0 / .5); border-radius: 3px; }
+#rank[hidden] { display: none; }
 .driving #orders button { background: var(--panel); color: var(--text); }
 .driving #orders [aria-pressed="true"] { background: var(--gold); color: #2b2108; }
 #stick { display: none; position: absolute; left: 22px; bottom: 22px; width: 116px; height: 116px; border-radius: 50%; background: rgb(0 0 0 / .35); border: 2px solid var(--gold); pointer-events: auto; touch-action: none; }
@@ -255,5 +257,5 @@ footer a { color: inherit; }
   .panel { position: relative; }
   .driving #driving { text-align: left; padding-right: 128px; }
   #hud { font-size: 28px; }
-  #view #radar { right: 14px; }
+  #view #radar, #rank { right: 14px; }
 }

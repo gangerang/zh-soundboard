@@ -4,6 +4,7 @@ import { loadW3D, Model } from "./w3d.js";
 import { Unit, pick, texture, topSpeed } from "./unit3d.js";
 import { fireAt, modesOf, upgradesFor, weaponOf, weaponsOf } from "./weapons3d.js";
 import { DUST } from "./stage3d.js";
+import { DEFEND, launch } from "./defend3d.js";
 import { SPECIAL, blast, broadside, callIn, comeBack, unmask } from "./jobs3d.js";
 
 const TARGETS = { USA: ["Humvee", "CrusaderTank", "Ambulance"], China: ["BattleMasterTank", "SupplyTruck", "DragonTank"], GLA: ["Technical", "ScorpionTank", "QuadCannon", "RadarVan"] };
@@ -25,6 +26,10 @@ const HARMLESS = ["HAZARD_CLEANUP", "SUBDUAL_BUILDING"];
 const BITE = .3;
 // and only this many attack at once
 const ATTACKERS = 2;
+// Buildings can take more
+const BESIEGERS = 5;
+// They don't go anywhere
+const ROOTED = { speed: 0, accel: 0, brake: 0, turn: 0 };
 const RADAR = 280;
 // What each rank adds in the game: damage, rate of fire and health
 const RANKS = [["", 1, 1, 1], ["Veteran", 1.1, 1.2, 1.2], ["Elite", 1.2, 1.4, 1.3], ["Heroic", 1.3, 1.6, 1.5]];
@@ -38,8 +43,8 @@ const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Drive {
   constructor({ stage, effects, unit, code, faction, play, hud, stick, radar, rulesOf, onEnd, onMode, onNote, onRank, voice, place, night, teams, armour, level, fierce, onHealth, onReload }) {
-    Object.assign(this, { armour, level, fierce, onHealth, onReload, health: 100, hurtAt: -99, loaded: new Map(), stage, effects, unit, play, hud, stick, radar, onEnd, onMode, note: onNote, onRank, voice, code, crates: [], xp: 0, rank: 0, spoke: -9, shouted: -9, clock: 0, yaw: 0, rulesOf, teams, night, where: place, live, special: SPECIAL[code], lives: SPECIAL[code]?.lives, squads: SOLDIERS, guards: DEFENCES, vehicles: TARGETS, keys: new Set(), push: new THREE.Vector2(), aim: new THREE.Vector3(60, 0, 0), targets: [], time: 0, speed: 0, zoom: 1, alive: true });
-    this.how = unit.rules.go.how;
+    Object.assign(this, { armour, level, fierce, onHealth, onReload, health: 100, hurtAt: -99, loaded: new Map(), stage, effects, unit, play, hud, stick, radar, onEnd, onMode, note: onNote, onRank, voice, code, crates: [], xp: 0, rank: 0, spoke: -9, shouted: -9, clock: 0, yaw: 0, rulesOf, teams, night, where: place, live, special: SPECIAL[code] || DEFEND[code], lives: (SPECIAL[code] || DEFEND[code])?.lives, still: !unit.rules.go, girth: unit.rules.go ? 0 : Math.max(unit.size.x, unit.size.z) * .45, squads: SOLDIERS, guards: DEFENCES, vehicles: TARGETS, keys: new Set(), push: new THREE.Vector2(), aim: new THREE.Vector3(60, 0, 0), targets: [], time: 0, speed: 0, zoom: 1, alive: true });
+    this.how = unit.rules.go?.how || "building";
     this.flies = ["jet", "heli"].includes(this.how);
     this.height = this.flies ? SPECIAL[code]?.height || 34 : 0;
     // Salvaged guns have to be earned here
@@ -65,7 +70,7 @@ export class Drive {
     const { unit, special } = this;
     this.others = Object.keys(TARGETS).filter(f => f !== faction);
     const guns = [...Object.values(unit.rules.weapons || {}).flat(), ...this.modes.map(m => m.weapon).filter(Boolean)];
-    this.air = guns.some(w => w.air);
+    this.air = guns.some(w => w.air) || !!special?.air;
     this.gap = 150 + 45 * THREE.MathUtils.clamp(topSpeed(unit) / 50, .3, 1);
     const spots = special?.spots ? special.spots(this, this.gap, faction) : this.route({ armed: guns.length > 0, air: this.air, ground: this.modes.some(m => m.weapon && !m.weapon.sky), jobs: this.modes.some(m => m.job) });
     await Promise.all(spots.map(s => this.add(s).catch(e => console.warn(e))));
@@ -304,10 +309,10 @@ export class Drive {
     Object.assign(this, { dead: true, order: null, firing: false, held: false, packed: null });
     this.keys.clear();
     this.say("Die", 0);
-    this.play(unit.rules.snd?.die && pick(unit.rules.snd.die), .9, !walks && "tank");
+    this.play(unit.rules.snd?.die && pick(unit.rules.snd.die), .9, !walks && (this.still ? "building" : "tank"));
     if (!walks) {
-      this.effects.explosion(unit.group.position.clone(), Math.max(12, unit.size.x * .5));
-      unit.burn(1);
+      this.effects.explosion(unit.group.position.clone(), THREE.MathUtils.clamp(unit.size.x * .5, 12, 34));
+      if (!this.still) unit.burn(1);
     }
     unit.damage = walks ? 1 : 2;
     unit.action = walks ? "die" : "idle";
@@ -341,7 +346,7 @@ export class Drive {
   rally(dt) {
     if ((this.rallied = (this.rallied || 0) - dt) > 0) return;
     this.rallied = .5;
-    const me = this.unit.group.position, far = t => Math.hypot(t.group.position.x - me.x, t.group.position.z - me.z), ready = this.fierce && !this.dead && !this.spent && !this.mask && this.unit.group.visible && this.clock > 4;
+    const me = this.unit.group.position, far = t => Math.hypot(t.group.position.x - me.x, t.group.position.z - me.z) - this.girth, ready = this.fierce && !this.dead && !this.spent && !this.mask && !this.special?.unseen && this.unit.group.visible && this.clock > 4;
     const fits = w => w.k !== "boom" && w.c !== "water" && (this.flies ? w.air : !w.sky);
     for (const t of this.targets) {
       const able = ready && live(t) && !t.empty;
@@ -354,11 +359,11 @@ export class Drive {
       else if (t.health < 100 || far(t) < t.reach * 1.3) t.angry = true;
     }
     const near = this.targets.filter(t => t.reach && far(t) < t.reach).sort((a, b) => far(a) - far(b));
-    for (const t of near.slice(0, ATTACKERS)) t.foe = t.gun || t.shooters[0].weapon;
+    for (const t of near.slice(0, this.still ? BESIEGERS : ATTACKERS)) t.foe = t.gun || t.shooters[0].weapon;
   }
   fight(t, dt) {
     const { unit } = this, at = t.group.position, to = unit.group.position.clone().sub(at), off = angle(Math.atan2(-to.z, to.x) - t.group.rotation.y), { go } = t.rules;
-    const drives = go && !t.air && !t.soldier;
+    const drives = go && !t.air && !t.soldier && !t.march;
     if (drives) {
       const chase = t.angry && !t.foe && live(t), far = Math.hypot(to.x, to.z), turn = dt * THREE.MathUtils.degToRad(Math.min(go.turn, 120));
       if (chase) t.group.rotation.y += THREE.MathUtils.clamp(off, -turn, turn);
@@ -393,10 +398,15 @@ export class Drive {
   volley(t, who, gun) {
     if (who.shooting || this.clock < (who.next || 0)) return;
     const { unit } = this, alive = () => this.alive && !this.dead && live(t) && this.fierce;
+    // Shots at a building hit the side facing them
+    const centre = () => {
+      const at = unit.group.position.clone().setY(unit.group.position.y + unit.size.y * (this.still ? .35 : .45));
+      return this.still ? at.add(t.group.position.clone().sub(unit.group.position).setY(0).setLength(this.girth * .7)) : at;
+    };
     who.shooting = true;
     fireAt({
       unit: who, weapon: gun, real: true, effects: this.effects, alive, more: () => !!t.foe,
-      aim: () => Object.assign(unit.group.position.clone().setY(unit.group.position.y + unit.size.y * .45), { target: { centre: () => unit.group.position.clone().setY(unit.group.position.y + unit.size.y * .45), air: this.flies } }),
+      aim: () => Object.assign(centre(), { target: { centre, air: this.flies } }),
       play: (file, volume, kind) => this.play(file, volume * .45, kind),
       hit: (at, w, _, target, weight) => this.hurt(at, w, !!target && !w.r1 && !w.r2, weight)
     }).then(next => { who.shooting = false; who.next = this.clock + (next || 500) / 1000 * (.9 + Math.random() * .3); });
@@ -499,7 +509,13 @@ export class Drive {
       this.push.set(-x / n, -y / n);
       knob.style.translate = `${x / n * 34}px ${y / n * 34}px`;
     };
-    const lift = e => { if (e.pointerId === this.finger) this.firing = this.held = false; };
+    // A quick tap still gets its shot, once the gun has turned
+    const lift = e => {
+      if (e.pointerId !== this.finger) return;
+      this.held = false;
+      if (this.firing && !this.shot && !this.flies) this.letGo = this.clock + 2;
+      else this.firing = false;
+    };
     const release = () => { this.push.set(0, 0); knob.style.translate = ""; };
     this.off = [
       on(window, "keydown", e => {
@@ -514,7 +530,7 @@ export class Drive {
       on(window, "blur", () => { this.keys.clear(); this.firing = false; }),
       // One finger steers while another shoots, so each is followed on its own
       on(canvas, "pointermove", e => { if (e.pointerType === "mouse" || e.pointerId === this.finger) this.look(e); }),
-      on(canvas, "pointerdown", e => { this.finger = e.pointerId; this.look(e); if (this.flies) this.clicked = this.held = true; else this.firing = true; }),
+      on(canvas, "pointerdown", e => { this.finger = e.pointerId; this.look(e); if (this.flies) this.clicked = this.held = true; else { this.firing = true; this.letGo = 0; this.shot = false; } }),
       on(window, "pointerup", lift), on(window, "pointercancel", lift),
       on(canvas, "wheel", e => { e.preventDefault(); this.zoom = THREE.MathUtils.clamp(this.zoom * Math.exp(e.deltaY * .001), .55, 1.8); }, { passive: false }),
       on(this.stick, "pointerdown", e => { e.stopPropagation(); this.stick.setPointerCapture(e.pointerId); steer(e); }),
@@ -540,8 +556,9 @@ export class Drive {
   }
 
   step(dt) {
-    const { unit } = this, { group } = unit, go = unit.rules.go;
+    const { unit } = this, { group } = unit, go = unit.rules.go || ROOTED;
     this.clock += dt;
+    if (this.letGo && (this.shot || this.clock > this.letGo)) { this.letGo = 0; this.firing = false; }
     if (!this.won && this.total) this.time += dt;
     const want = this.push.clone();
     for (const k of this.keys) want.add(new THREE.Vector2(...KEYS[k]));
@@ -560,11 +577,13 @@ export class Drive {
       else this.follow(want);
     }
     // Some guns unpack before firing and pack up before moving
-    if (go && unit.rules.deploy) this.deploy(want, dt);
+    if (unit.rules.deploy) this.deploy(want, dt);
     const top = topSpeed(unit), moving = Math.abs(want.y) > .15 || Math.abs(want.x) > .15, size = Math.max(unit.size.x, unit.size.z);
     const reverse = { jet: 0, walk: .6 }[this.how] ?? .5, gas = Math.abs(want.y) > .15 ? want.y : 0;
     let turn = 0;
-    if (Math.abs(want.x) > .15) {
+    // Buildings stay put, so you look around instead
+    if (this.still) this.yaw += want.x * 1.6 * dt;
+    else if (Math.abs(want.x) > .15) {
       // Wheels steer the other way in reverse, like a car
       const back = this.how === "wheels" && this.speed < -3 ? -1 : 1;
       turn = want.x * back * THREE.MathUtils.degToRad(Math.min(go.turn, this.order ? 360 : 200)) * dt;
@@ -584,7 +603,7 @@ export class Drive {
       // You can't drive through things, apart from over them
       const x = group.position.x - t.group.position.x, z = group.position.z - t.group.position.z, d = Math.hypot(x, z), gap = t.radius + size * .4;
       // As in the game, vehicles crush soldiers and only the Overlord crushes other vehicles
-      if (t.friend && (t.soldier || t.flat || t.aboard)) continue;
+      if (this.still || t.friend && (t.soldier || t.flat || t.aboard)) continue;
       const crushes = !t.friend && !this.flies && !t.air && !t.building && (unit.rules.crusher || 0) > (t.rules.crushable ?? 9);
       if (crushes && Math.abs(this.speed) > 5 && t.health > 0 && d < size * (t.soldier ? .4 : .3) + (t.soldier ? 0 : t.radius * .4)) {
         this.kill(t);
@@ -621,6 +640,10 @@ export class Drive {
     if (this.flies) {
       this.lined = true;
       this.ahead = false;
+    } else if (this.still && !unit.hasTurret()) {
+      unit.turret = angle(bearing - group.rotation.y);
+      this.lined = true;
+      this.ahead = false;
     } else if (unit.hasTurret()) {
       const off = unit.rules.deploy && this.packed !== "attack" ? angle(-unit.turret) : angle(bearing - group.rotation.y - unit.turret), rate = dt * THREE.MathUtils.degToRad(unit.rules.aim?.turn || 180);
       unit.turret = angle(unit.turret + THREE.MathUtils.clamp(off, -rate, rate));
@@ -635,6 +658,7 @@ export class Drive {
     if (this.firing && this.mode?.job) { this.firing = false; if (!this.job) this.begin(); }
     if (this.firing && this.mode?.boom) blast(this, this.mode.boom);
     if (this.firing && this.mode?.strike) { this.firing = false; callIn(this, this.mode); }
+    if (this.firing && this.mode?.launch) launch(this);
     if (this.firing && this.mode?.riders) broadside(this);
     this.special?.step?.(this, dt);
     if (this.mask) {
@@ -655,7 +679,7 @@ export class Drive {
     for (const t of this.targets) {
       this.fight(t, dt);
       this.drawBar(t);
-      if (t.soldier && !t.foe && !t.friend) this.patrol(t, dt);
+      if (t.soldier && !t.foe && !t.friend && !t.march) this.patrol(t, dt);
       if (t.thrown) this.tumble(t, dt);
       if (t.air) this.fly(t, dt);
       t.frame(dt);
@@ -665,10 +689,18 @@ export class Drive {
     if (this.badge) { this.badge.position.copy(group.position).y += unit.size.y + 7; this.badge.scale.setScalar(9); }
     this.stage.follow(group.position, 150);
     // The camera follows behind, so left is always the unit's left
-    if (!this.steady) this.yaw += angle(group.rotation.y - this.yaw) * (1 - Math.exp(-3.2 * dt));
+    if (!this.steady && !this.still) this.yaw += angle(group.rotation.y - this.yaw) * (1 - Math.exp(-3.2 * dt));
+    if (this.still) return this.overlook();
     const up = this.air && !this.flies, far = (this.flies ? 230 : this.how === "walk" ? 105 : 175) * this.zoom * Math.max(1, 1.15 / this.stage.camera.aspect), ahead = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     this.stage.camera.position.copy(group.position).addScaledVector(ahead, -far * .85).y = far * (up ? .5 : .62) + this.height * .5;
     this.stage.camera.lookAt(group.position.clone().addScaledVector(ahead, far * (up ? .38 : .16)).setY(this.height * .5 + (up ? 8 : 0)));
+    this.scan();
+  }
+  // Behind and above a building, with room to see what's coming
+  overlook() {
+    const { camera } = this.stage, at = this.unit.group.position, ahead = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw)), far = (190 + this.girth * 2.2) * this.zoom * Math.max(1, 1.15 / camera.aspect);
+    camera.position.copy(at).addScaledVector(ahead, -far * .7).y = far * .68;
+    camera.lookAt(at.clone().addScaledVector(ahead, far * .42).setY(0));
     this.scan();
   }
   // Blown-up soldiers fly through the air, land and stay down
@@ -751,7 +783,7 @@ export class Drive {
   }
   // The radar, with the unit in the middle facing up
   scan() {
-    const c = this.radar, g = c.getContext("2d"), r = c.width / 2, { position, rotation } = this.unit.group, css = getComputedStyle(c);
+    const c = this.radar, g = c.getContext("2d"), r = c.width / 2, { position } = this.unit.group, rotation = this.still ? { y: this.yaw } : this.unit.group.rotation, css = getComputedStyle(c);
     g.clearRect(0, 0, c.width, c.width);
     g.fillStyle = css.color;
     g.beginPath(); g.moveTo(r, r - 9); g.lineTo(r + 6, r + 7); g.lineTo(r - 6, r + 7); g.fill();
@@ -792,9 +824,9 @@ export class Drive {
     if (this.over) this.aim.copy(this.over.group.position).setY(0);
   }
 
-  reach(w) { return w.k === "melee" ? 14 : w.range < 30 ? 40 : Math.max(90, Math.min(220, w.range * 1.2)); }
+  reach(w) { return this.still ? Math.max(90, Math.min(340, w.range * 1.1)) + this.girth : w.k === "melee" ? 14 : w.range < 30 ? 40 : Math.max(90, Math.min(220, w.range * 1.2)); }
   forward(far) {
-    const { position, rotation } = this.unit.group;
+    const { position } = this.unit.group, rotation = this.still ? { y: this.yaw } : this.unit.group.rotation;
     return new THREE.Vector3(position.x + Math.cos(rotation.y) * far, 0, position.z - Math.sin(rotation.y) * far);
   }
 
@@ -858,7 +890,7 @@ export class Drive {
     if (w.sky && !this.over) return this.note("This weapon only hits aircraft");
     const key = w.slot + w.k, real = this.real;
     if (this.clock < (this.loaded.get(key)?.at || 0)) return;
-    this.busy = true;
+    this.busy = this.shot = true;
     const aim = () => {
       const at = this.point(), { target } = at;
       if (target && target !== this.last) {
@@ -875,6 +907,7 @@ export class Drive {
   }
   // How far through a long reload the weapon is, or nothing if it's ready
   reloading() {
+    if (this.real && this.charge > 0) return this.onReload(1 - this.charge / this.charging);
     const w = this.over ? this.skyGun() : this.weapon, load = this.real && w && this.loaded.get(w.slot + w.k), left = load ? load.at - this.clock : 0;
     this.onReload(left > 0 && load.time > 1.4 ? 1 - left / load.time : null);
   }
@@ -1013,6 +1046,7 @@ export class Drive {
     this.off.forEach(f => f());
     this.cancel();
     unmask(this);
+    delete this.unit.muzzle;
     if (this.me) { this.targets.push(this.unit); this.unit = this.me.unit; this.me = null; }
     this.unit.group.visible = true;
     this.targets.forEach(t => { t.bar?.forEach(s => { s.removeFromParent(); s.material.dispose(); }); t.dispose(); });

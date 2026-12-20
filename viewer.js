@@ -4,6 +4,7 @@ import { Unit, pick, setSkeletons, arriving, topSpeed } from "./unit3d.js";
 import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
 import { Drive } from "./drive3d.js";
+import { DEFEND } from "./defend3d.js";
 import { fireAt, weaponIn, modesOf, weaponOf, upgradesFor } from "./weapons3d.js";
 
 const FACTIONS = ["USA", "China", "GLA"];
@@ -143,7 +144,7 @@ async function swap(version, request) {
   orderButtons();
   resetView();
   unit.preload();
-  tell({ shown: current.code, drive: unit.rules.go && driveLabel() });
+  tell({ shown: current.code, drive: drivable() && driveLabel() });
 }
 
 function orderButtons() {
@@ -154,11 +155,12 @@ function orderButtons() {
     ...["Select", "Move", "Attack"].filter(a => voices[current.code]?.[a]).map(a => button(a, () => order(a))),
     ...guns.map(m => button(guns.length < 2 ? FIRE[m.weapon.k] || "Fire" : m.label, () => shoot(weaponOf(unit, m)), "fire")),
     ...(unit.rules.seqs || []).map(s => button(s.label, () => perform(s), "act")));
-  $("#drive").hidden = !unit.rules.go;
+  $("#drive").hidden = !drivable();
   $("#drive").textContent = driveLabel();
 }
+const drivable = () => unit.rules.go || DEFEND[current.code];
 function driveLabel() {
-  return ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
+  return !unit.rules.go ? "Take control" : ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
 }
 function upgradeButtons() {
   const options = unit.rules.up?.options || [];
@@ -427,19 +429,22 @@ function endDriving() {
 }
 function startDriving() {
   if (drive) return endDriving();
-  if (!unit.rules.go) return;
+  if (!drivable()) return;
   task++;
   if (unit.damage) { unit.damage = 0; unit.burn(0); press($("#damage"), 0); }
   effects.clear();
   moving = speed = 0;
   unit.group.position.set(0, 0, 0);
+  if (!unit.rules.go) unit.group.position.copy(unit.home);
+  unit.rise = 1;
+  unit.hurry = 0;
   controls.enabled = false;
   camera.clearViewOffset();
   if (settings.place === "none") setPlace("desert");
   document.body.classList.add("driving");
   canvas.style.touchAction = "none";
   tell({ driving: true });
-  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to drive." : "W and S to drive, A and D to turn.";
+  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? `Drag the stick to ${unit.rules.go ? "drive" : "look around"}.` : unit.rules.go ? "W and S to drive, A and D to turn." : "A and D to look around.";
   drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: endDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
   if (drive.special?.help) $("#drive-help").textContent += " " + drive.special.help(touch ? "Tap" : "Click");

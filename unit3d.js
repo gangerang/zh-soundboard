@@ -43,7 +43,7 @@ let skeletons = {};
 export const setSkeletons = s => skeletons = s;
 
 // Speed in the game, with the upgrades that make a unit faster
-export const topSpeed = ({ rules: { go }, active }) => go.fast && active.has(go.fast.id) ? go.fast.speed : go.speed;
+export const topSpeed = ({ rules: { go }, active }) => !go ? 0 : go.fast && active.has(go.fast.id) ? go.fast.speed : go.speed;
 
 export class Unit {
   // rules is one version from models/units/*.json

@@ -142,7 +142,7 @@ const fetch = { label: "Collect supplies", job: "go", ask: "Pick a supply pile, 
 // --- Soldiers who ride along ---
 
 const aboard = d => d.targets.filter(t => t.aboard);
-const squad = (codes, x, z, more) => codes.map((code, n) => ({ code, x: x + Math.cos(n * 2.1) * (5 + n), z: z + Math.sin(n * 2.1) * (5 + n), friend: true, ally: true, ...more }));
+export const squad = (codes, x, z, more) => codes.map((code, n) => ({ code, x: x + Math.cos(n * 2.1) * (5 + n), z: z + Math.sin(n * 2.1) * (5 + n), friend: true, ally: true, ...more }));
 function climbIn(d, t) {
   Object.assign(t, { aboard: true, called: false, foe: null });
   t.group.visible = false;
@@ -206,20 +206,21 @@ function burst(d, t, who, w, aim, more) {
     .then(next => { t.shooting = false; t.next = d.clock + (next || 500) / 1000 * (.9 + Math.random() * .3); });
 }
 // Passengers shooting out of the windows at whatever you point at
-const windows = { label: "Passengers fire", riders: true };
+export const windows = { label: "Passengers fire", riders: true };
 function broadside(d) {
   const crew = aboard(d);
+  d.shot = true;
   if (!crew.length) return d.note("Nobody is aboard to shoot");
   d.say("Attack", 6);
   crew.forEach((t, i) => {
     const w = weaponsOf(t)[0], aim = () => {
       const over = d.targets.filter(o => d.live(o) && !o.air && flat(o.group.position, d.aim) - o.radius < 9).sort((a, b) => flat(a.group.position, d.aim) - flat(b.group.position, d.aim))[0];
-      const at = over ? over.centre() : d.aim.clone().setY(1), way = at.clone().sub(here(d)), far = Math.max(90, w.range);
+      const at = over ? over.centre() : d.aim.clone().setY(1), way = at.clone().sub(here(d)), far = Math.max(90, w.range) + d.girth;
       return way.length() > far ? here(d).clone().add(way.setLength(far)).setY(1) : Object.assign(at, { target: over });
     };
     const muzzle = () => {
       const way = d.aim.clone().sub(here(d)).setY(0).normalize(), side = new THREE.Vector3(-way.z, 0, way.x);
-      return here(d).clone().addScaledVector(way, d.unit.size.z * .45).addScaledVector(side, (i - (crew.length - 1) / 2) * 3.2).setY(d.unit.size.y * .6);
+      return here(d).clone().addScaledVector(way, d.unit.size.z * .45).addScaledVector(side, (i - (crew.length - 1) / 2) * (d.still ? 6 : 3.2)).setY(d.unit.size.y * .6);
     };
     burst(d, t, { rules: t.rules, barrel: 0, muzzle }, w, aim, () => d.firing && t.aboard);
   });
@@ -298,7 +299,7 @@ function act(d, action, hurry) {
 
 // --- Blowing up ---
 
-const bomb = (dmg, r1, d2, r2) => ({ k: "bomb", t: "EXPLOSION", dmg, r1, d2, r2 });
+export const bomb = (dmg, r1, d2, r2) => ({ k: "bomb", t: "EXPLOSION", dmg, r1, d2, r2 });
 // The game's own blasts
 const PACK = bomb(500, 18, 300, 50), CAR = bomb(700, 20, 100, 50), TRUCK = bomb(1000, 40, 100, 65), BIG = bomb(2000, 50, 200, 85);
 export function blast(d, w) {
@@ -309,6 +310,17 @@ export function blast(d, w) {
   for (let i = 0; i < 3; i++) setTimeout(() => d.alive && d.effects.explosion(at.clone().add(around(w.r1 * .6)).setY(0), w.r1 * .3), 90 + i * 110);
   d.play(null, 1, "tank");
   d.play(null, .9, "boom");
+  wound(d, at, w);
+  d.lives = (d.lives ?? Infinity) - 1;
+  d.spent = 2.4;
+  Object.assign(d, { firing: false, speed: 0, order: null, job: null });
+  // A car bomb takes whoever is driving with it
+  if (d.me) d.leave(true);
+  d.unit.group.visible = false;
+  d.count();
+}
+// Everything within reach of a blast takes the game's damage, and more on Easy and Medium
+export function wound(d, at, w, quiet) {
   let damage = 0, gone = 0;
   for (const t of d.targets.filter(d.live)) {
     const before = t.health, far = Math.max(0, flat(at, t.group.position) - t.radius), lost = t.air ? 0 : d.harm(w, t.rules, far) * [2, 1.4, 1][d.level];
@@ -320,20 +332,14 @@ export function blast(d, w) {
   }
   damage = Math.round(damage / 10) * 10;
   d.score = (d.score || 0) + damage;
-  d.note(damage ? `${damage.toLocaleString("en")} damage${gone ? `, ${gone} destroyed` : ""}` : "Nothing was close enough");
-  d.lives = (d.lives ?? Infinity) - 1;
-  d.spent = 2.4;
-  Object.assign(d, { firing: false, speed: 0, order: null, job: null });
-  // A car bomb takes whoever is driving with it
-  if (d.me) d.leave(true);
-  d.unit.group.visible = false;
-  d.count();
+  if (!quiet) d.note(damage ? `${damage.toLocaleString("en")} damage${gone ? `, ${gone} destroyed` : ""}` : "Nothing was close enough");
+  return damage;
 }
-const explode = (label, w, more) => ({ label, boom: w, ...more });
+export const explode = (label, w, more) => ({ label, boom: w, ...more });
 function comeBack(d, dt) {
   if (!d.spent || (d.spent = Math.max(0, d.spent - dt)) || d.dead) return;
   if (d.lives <= 0) return d.finale();
-  here(d).x -= 70;
+  if (!d.still) here(d).x -= 70;
   d.unit.group.visible = true;
   d.setHealth(100);
   d.say("Select", 0);
@@ -362,7 +368,7 @@ function unmask(d) {
   d.onMode();
 }
 const hide = { label: "Disguise", tap: disguise };
-const blastText = d => `${d.lives === Infinity ? "" : plural(Math.max(0, d.lives), "bomb") + " left, "}${(d.score || 0).toLocaleString("en")} damage`;
+export const blastText = d => `${d.lives === Infinity ? "" : plural(Math.max(0, d.lives), "bomb") + " left, "}${(d.score || 0).toLocaleString("en")} damage`;
 
 // --- Finding hidden enemies ---
 

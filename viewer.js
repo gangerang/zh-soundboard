@@ -101,6 +101,7 @@ async function swap(version, request) {
   fresh.night = settings.night;
   fresh.wires = $("#wires").checked;
   await fresh.setUpgrades([]);
+  await Promise.race([fresh.painted(), sleep(4)]);
   if (request !== loading) return fresh.dispose();
   unit?.dispose();
   effects.clear();

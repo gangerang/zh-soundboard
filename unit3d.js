@@ -7,11 +7,11 @@ const Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0), FULL = new
 const loader = new THREE.TextureLoader(), textures = new Map();
 export const pick = a => a[Math.floor(Math.random() * a.length)];
 
-export const arriving = new Set();
+export const arriving = new Map();
 export function texture(name) {
   if (!textures.has(name)) {
-    const done = () => arriving.delete(name);
-    arriving.add(name);
+    let done;
+    arriving.set(name, new Promise(r => done = () => { arriving.delete(name); r(); }));
     const t = loader.load(`models/tex/${name}.webp`, done, undefined, done);
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -353,6 +353,11 @@ export class Unit {
     if (b) return b.getWorldPosition(at);
     const size = this.size || new THREE.Vector3(10, 10, 10);
     return this.group.localToWorld(at.set(size.x * .45 * Math.cos(this.turret), size.y * .6, -size.x * .45 * Math.sin(this.turret)));
+  }
+  // Waits for this unit's own textures, so it doesn't appear in black
+  painted() {
+    const names = this.draws.flatMap(d => d.model ? d.model.meshes.flatMap(m => [m.userData.source.texture, m.userData.source.glow]) : []);
+    return Promise.all([...names.map(n => arriving.get(n)), ...this.others.map(o => o.painted())]);
   }
   // The box around the unit as it stands, leaving out flashes and spinning rotors
   measure() {

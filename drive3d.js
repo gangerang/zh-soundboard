@@ -277,6 +277,7 @@ export class Drive {
       this.push.set(-x / n, -y / n);
       knob.style.translate = `${x / n * 34}px ${y / n * 34}px`;
     };
+    const lift = e => { if (e.pointerId === this.finger) this.firing = this.held = false; };
     const release = () => { this.push.set(0, 0); knob.style.translate = ""; };
     this.off = [
       on(window, "keydown", e => {
@@ -289,10 +290,10 @@ export class Drive {
       }),
       on(window, "keyup", e => { this.keys.delete(e.code); if (e.code === "Space") this.firing = false; }),
       on(window, "blur", () => { this.keys.clear(); this.firing = false; }),
-      on(canvas, "pointermove", this.look),
-      on(canvas, "pointerdown", e => { this.look(e); if (this.flies) this.clicked = this.held = true; else this.firing = true; }),
-      on(window, "pointerup", () => this.firing = this.held = false),
-      on(window, "pointercancel", () => this.firing = this.held = false),
+      // One finger steers while another shoots, so each is followed on its own
+      on(canvas, "pointermove", e => { if (e.pointerType === "mouse" || e.pointerId === this.finger) this.look(e); }),
+      on(canvas, "pointerdown", e => { this.finger = e.pointerId; this.look(e); if (this.flies) this.clicked = this.held = true; else this.firing = true; }),
+      on(window, "pointerup", lift), on(window, "pointercancel", lift),
       on(canvas, "wheel", e => { e.preventDefault(); this.zoom = THREE.MathUtils.clamp(this.zoom * Math.exp(e.deltaY * .001), .55, 1.8); }, { passive: false }),
       on(this.stick, "pointerdown", e => { e.stopPropagation(); this.stick.setPointerCapture(e.pointerId); steer(e); }),
       on(this.stick, "pointermove", e => this.stick.hasPointerCapture(e.pointerId) && steer(e)),

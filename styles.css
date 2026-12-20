@@ -7,6 +7,8 @@ body { --field: #33352f; --panel: #4a4d44; --lift: #62665a; --bar: #8d8f86; --ba
 * { box-sizing: border-box; }
 body { margin: 0; height: 100dvh; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--field); color: var(--text); font: 16px/1.4 "Sofia Sans", Arial, sans-serif; }
 button, input { font: inherit; color: inherit; }
+button, a { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
 button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -298,6 +300,9 @@ footer a { color: inherit; }
 .driving #driving { display: block; position: absolute; inset: 0; pointer-events: none; text-align: center; text-wrap: balance; padding: 10px calc(max(24px, 50% - 566px) + 114px); }
 #hud { margin: 0; font: 800 34px/1 var(--display); text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
 #drive-help { margin: 6px 0 0; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
+.viewer:not(.play), .expanded { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.driving, .expanded { touch-action: pan-x; overscroll-behavior: none; }
+.driving #view, .driving #view * { touch-action: none; }
 .driving #view canvas { cursor: crosshair; }
 #view #radar { position: absolute; inset: auto; left: auto; top: 10px; right: max(24px, 50% - 566px); width: 100px; height: 100px; border: 2px solid var(--gold); border-radius: 3px; background: rgb(0 0 0 / .5); color: var(--text); }
 #rank { position: absolute; top: 116px; right: max(24px, 50% - 566px); width: 100px; margin: 0; padding: 3px 0 7px; text-align: center; font-size: 14px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / calc(var(--progress, 0) * 100%) 4px no-repeat, rgb(0 0 0 / .5); border-radius: 3px; }

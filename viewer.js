@@ -423,6 +423,11 @@ function startDriving() {
   $("#drive").textContent = "Stop";
   document.activeElement?.blur();
 }
+// Safari would select text, magnify or zoom when fingers are held on the battlefield
+view.addEventListener("touchstart", e => { if (drive && e.cancelable) e.preventDefault(); }, { passive: false });
+for (const type of ["gesturestart", "gesturechange"]) document.addEventListener(type, e => { if (drive) e.preventDefault(); }, { passive: false });
+// Android opens a menu when a finger is held
+document.addEventListener("contextmenu", e => { if (drive && matchMedia("(pointer: coarse)").matches) e.preventDefault(); });
 function stopDriving() {
   if (!drive) return;
   drive.stop();

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { fetchAgain } from "./w3d.js";
 import { Unit, pick, setSkeletons, arriving, topSpeed } from "./unit3d.js";
 import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
@@ -33,7 +34,7 @@ const sleep = s => new Promise(r => setTimeout(r, s * 1000));
 const stored = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } };
 
-const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(`${f} didn't load`); return r.json(); });
+const load = f => fetchAgain(f).then(r => { if (!r.ok) throw new Error(`${f} didn't load`); return r.json(); });
 const [list, voices, transcripts, models] = await Promise.all(["units.json", "voices.json", "transcripts.json", "models/index.json"].map(load));
 setSkeletons(models.skel);
 const units = [...list.filter(u => models.units[u["Unit Code"]]).map(u => ({ code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, image: `images/${u.Image || u["Unit Code"]}.webp` })),

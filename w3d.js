@@ -121,8 +121,15 @@ function readFile(buffer) {
 
 const files = new Map();
 // Files are gzipped, since GitHub Pages doesn't compress them
+// GitHub Pages now and then fails to send a file, so try again before giving up
+export async function fetchAgain(url, tries = 3) {
+  const r = await fetch(url).catch(e => { if (tries < 2) throw e; });
+  if (r?.ok || tries < 2 || r && r.status < 500) return r;
+  await new Promise(done => setTimeout(done, 400));
+  return fetchAgain(url, tries - 1);
+}
 export function loadW3D(name) {
-  if (!files.has(name)) files.set(name, fetch(`models/${name}.bin`).then(async r => {
+  if (!files.has(name)) files.set(name, fetchAgain(`models/${name}.bin`).then(async r => {
     if (!r.ok) throw new Error(`${name} didn't load`);
     return readFile(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
   }).catch(e => { files.delete(name); throw e; }));

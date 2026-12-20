@@ -1,0 +1,1141 @@
+{
+ "units": [
+  {
+   "Unit Name": "USA announcer",
+   "Unit Code": "AnnouncerUSA",
+   "Faction": "USA",
+   "Unit Type": "Announcer",
+   "Image": "faction_usa",
+   "Tag": "Announcer"
+  },
+  {
+   "Unit Name": "China announcer",
+   "Unit Code": "AnnouncerChina",
+   "Faction": "China",
+   "Unit Type": "Announcer",
+   "Image": "faction_china",
+   "Tag": "Announcer"
+  },
+  {
+   "Unit Name": "GLA announcer",
+   "Unit Code": "AnnouncerGLA",
+   "Faction": "GLA",
+   "Unit Type": "Announcer",
+   "Image": "faction_gla",
+   "Tag": "Announcer"
+  }
+ ],
+ "voices": {
+  "AnnouncerUSA": {
+   "Buildings": {
+    "Sounds": [
+     "eucapbui",
+     "eubuist",
+     "eubuica",
+     "eubasun",
+     "eubuilo",
+     "eubuiof",
+     "eubuion",
+     "eubasof",
+     "eubuildg",
+     "euconst"
+    ],
+    "Volume": "100"
+   },
+   "Money and power": {
+    "Sounds": [
+     "eupower",
+     "eufunds",
+     "eucashs"
+    ],
+    "Volume": "100"
+   },
+   "Units": {
+    "Sounds": [
+     "eutraing",
+     "euunitr",
+     "euunitp",
+     "euunitl",
+     "euvehst",
+     "eureinf"
+    ],
+    "Volume": "100"
+   },
+   "Heroes": {
+    "Sounds": [
+     "eueblacd",
+     "euejarmd",
+     "euecolbd",
+     "eueherod",
+     "eublackd",
+     "eujarmkd",
+     "eucolbud",
+     "euourhed",
+     "eucapher",
+     "eucapbla",
+     "eucapjar",
+     "eucapcol"
+    ],
+    "Volume": "100"
+   },
+   "Superweapons": {
+    "Sounds": [
+     "eudepar",
+     "eudenuk",
+     "eudescu",
+     "eulapar",
+     "eulanuk",
+     "eulascu",
+     "eulasnea",
+     "eulagpss",
+     "euparrea",
+     "eunukrea",
+     "euscurea",
+     "euselec",
+     "eupartia",
+     "eunuklau",
+     "eusculau",
+     "eudedai",
+     "eudefue",
+     "eudeant",
+     "eudeemp",
+     "euapartid",
+     "euanuked",
+     "euascudd",
+     "euaparta",
+     "euanulau",
+     "euasclau"
+    ],
+    "Volume": "100"
+   },
+   "Upgrades": {
+    "Sounds": [
+     "euupgra",
+     "eucrodup",
+     "euacrdup",
+     "eumoaup",
+     "eusdrnup"
+    ],
+    "Volume": "100"
+   },
+   "Battle": {
+    "Sounds": [
+     "eulevel",
+     "euplvic",
+     "eupldef",
+     "eustrong",
+     "euonline"
+    ],
+    "Volume": "100"
+   },
+   "Allies": {
+    "Sounds": [
+     "euallyu",
+     "eubeaco",
+     "euallreq",
+     "euyoureq",
+     "eurecfnd",
+     "eutrnfnd"
+    ],
+    "Volume": "100"
+   },
+   "International opinion": {
+    "Sounds": [
+     "euiorise",
+     "euiofall",
+     "euiobecl",
+     "euiocril",
+     "euiodest",
+     "euioproc",
+     "euiodecs",
+     "euiodess",
+     "euiodesg",
+     "euiocacs"
+    ],
+    "Volume": "100"
+   }
+  },
+  "AnnouncerChina": {
+   "Buildings": {
+    "Sounds": [
+     "eccapbui",
+     "ecbuist",
+     "ecbuica",
+     "ecbasun",
+     "ecbuilo",
+     "ecbuiof",
+     "ecbuion",
+     "ecbasof",
+     "ecbuildg",
+     "ecconst"
+    ],
+    "Volume": "100"
+   },
+   "Money and power": {
+    "Sounds": [
+     "ecpower",
+     "ecfunds",
+     "eccashs"
+    ],
+    "Volume": "100"
+   },
+   "Units": {
+    "Sounds": [
+     "ectraing",
+     "ecunitr",
+     "ecunitp",
+     "ecunitl",
+     "ecvehst",
+     "ecreinf"
+    ],
+    "Volume": "100"
+   },
+   "Heroes": {
+    "Sounds": [
+     "eceblacd",
+     "ecejarmd",
+     "ececolbd",
+     "ecblackd",
+     "ecjarmkd",
+     "eccolbud",
+     "eccapher",
+     "eccapbla",
+     "eccapjar",
+     "eccapcol"
+    ],
+    "Volume": "100"
+   },
+   "Superweapons": {
+    "Sounds": [
+     "ecdepar",
+     "ecdenuk",
+     "ecdescu",
+     "eclapar",
+     "eclanuk",
+     "eclascu",
+     "eclasnea",
+     "eclagpss",
+     "ecparrea",
+     "ecnukrea",
+     "ecscurea",
+     "ecselec",
+     "ecparact",
+     "ecnuklau",
+     "ecscdlau",
+     "ecdedai",
+     "ecdefue",
+     "ecdeant",
+     "ecdeemp",
+     "ecabuipc",
+     "ecabuink",
+     "ecabuiss",
+     "ecaactpc",
+     "ecanklau",
+     "ecasslau"
+    ],
+    "Volume": "100"
+   },
+   "Upgrades": {
+    "Sounds": [
+     "ecupgra",
+     "ecempmup",
+     "ecneutup"
+    ],
+    "Volume": "100"
+   },
+   "Battle": {
+    "Sounds": [
+     "eclevel",
+     "ecplvic",
+     "ecpldef",
+     "ecstrong",
+     "econline"
+    ],
+    "Volume": "100"
+   },
+   "Allies": {
+    "Sounds": [
+     "ecallyu",
+     "ecbeaco",
+     "ecallreq",
+     "ecyoureq",
+     "ecrecfnd",
+     "ectrnfnd"
+    ],
+    "Volume": "100"
+   },
+   "International opinion": {
+    "Sounds": [
+     "eciorise",
+     "eciofall",
+     "eciobecl",
+     "ecioverl",
+     "eciocril",
+     "eciodest",
+     "ecioproc",
+     "eciodecs",
+     "eciodess",
+     "eciodesg",
+     "eciocacs"
+    ],
+    "Volume": "100"
+   }
+  },
+  "AnnouncerGLA": {
+   "Buildings": {
+    "Sounds": [
+     "egcapbui",
+     "egbuist",
+     "egbuica",
+     "egbasun",
+     "egbuilo",
+     "egbuiof",
+     "egbuion",
+     "egbasof",
+     "egnobui",
+     "egbuildg",
+     "egconst"
+    ],
+    "Volume": "100"
+   },
+   "Money and power": {
+    "Sounds": [
+     "egpower",
+     "egfunds",
+     "egcashs"
+    ],
+    "Volume": "100"
+   },
+   "Units": {
+    "Sounds": [
+     "egtraing",
+     "egunitr",
+     "egunitp",
+     "egunitl",
+     "egvehst",
+     "egreinf"
+    ],
+    "Volume": "100"
+   },
+   "Heroes": {
+    "Sounds": [
+     "egeblacd",
+     "egejarmd",
+     "egecolbd",
+     "egblackd",
+     "egjarmkd",
+     "egcolburd",
+     "egcapher",
+     "egcapbla",
+     "egcapjar",
+     "egcapcol"
+    ],
+    "Volume": "100"
+   },
+   "Superweapons": {
+    "Sounds": [
+     "egdepar",
+     "egdenuk",
+     "egdescu",
+     "eglapar",
+     "eglanuk",
+     "eglascu",
+     "eglasnea",
+     "eglagpss",
+     "egparrea",
+     "egnukrea",
+     "egscurea",
+     "egselec",
+     "egpartre",
+     "egnuklau",
+     "egsculau",
+     "egdedai",
+     "egdefue",
+     "egdeant",
+     "egdeemp",
+     "egabuipc",
+     "egabuinuk",
+     "egabuisc",
+     "egausepc",
+     "eganuklau",
+     "egasclau"
+    ],
+    "Volume": "100"
+   },
+   "Upgrades": {
+    "Sounds": [
+     "egupgra",
+     "eggardup",
+     "egelitup",
+     "egprotup"
+    ],
+    "Volume": "100"
+   },
+   "Battle": {
+    "Sounds": [
+     "eglevel",
+     "egplvic",
+     "egpldef",
+     "egstrong",
+     "egonline"
+    ],
+    "Volume": "100"
+   },
+   "Allies": {
+    "Sounds": [
+     "egallyu",
+     "egbeaco",
+     "egallreq",
+     "egyoureq",
+     "egrecfnd",
+     "egtrnfnd"
+    ],
+    "Volume": "100"
+   },
+   "International opinion": {
+    "Sounds": [
+     "egiorise",
+     "egiofall",
+     "egiobecl",
+     "egioverl",
+     "egiocril",
+     "egiodest",
+     "egioproc",
+     "egiodecs",
+     "egiodess",
+     "egiodesg",
+     "egiocacs"
+    ],
+    "Volume": "100"
+   }
+  }
+ },
+ "transcripts": {
+  "eucapbui": {
+   "text": "Our building is being captured."
+  },
+  "eubuist": {
+   "text": "Building stolen."
+  },
+  "eubuica": {
+   "text": "Enemy building captured."
+  },
+  "eubasun": {
+   "text": "Our base is under attack."
+  },
+  "eubuilo": {
+   "text": "Building lost."
+  },
+  "eubuiof": {
+   "text": "Building disabled."
+  },
+  "eubuion": {
+   "text": "Building re-enabled."
+  },
+  "eubasof": {
+   "text": "Base defenses offline."
+  },
+  "eubuildg": {
+   "text": "Building."
+  },
+  "euconst": {
+   "text": "Construction complete."
+  },
+  "eupower": {
+   "text": "Low power."
+  },
+  "eufunds": {
+   "text": "Insufficient funds."
+  },
+  "eucashs": {
+   "text": "Hackers are stealing cash."
+  },
+  "eutraing": {
+   "text": "Training."
+  },
+  "euunitr": {
+   "text": "Unit ready."
+  },
+  "euunitp": {
+   "text": "Unit promoted."
+  },
+  "euunitl": {
+   "text": "Unit lost."
+  },
+  "euvehst": {
+   "text": "Vehicle stolen."
+  },
+  "eureinf": {
+   "text": "Reinforcements have arrived."
+  },
+  "eueblacd": {
+   "text": "Enemy Black Lotus detected."
+  },
+  "euejarmd": {
+   "text": "Enemy Jarmen Kell detected."
+  },
+  "euecolbd": {
+   "text": "Enemy Colonel Burton detected."
+  },
+  "eueherod": {
+   "text": "An enemy hero has been discovered."
+  },
+  "eublackd": {
+   "text": "Our Black Lotus has been detected."
+  },
+  "eujarmkd": {
+   "text": "Our Jarmen Kell has been detected."
+  },
+  "eucolbud": {
+   "text": "Our Colonel Burton has been detected."
+  },
+  "euourhed": {
+   "text": "One of our heroes has been discovered."
+  },
+  "eucapher": {
+   "text": "Our hero has been captured."
+  },
+  "eucapbla": {
+   "text": "Black Lotus has been captured."
+  },
+  "eucapjar": {
+   "text": "Jarmen Kell has been captured."
+  },
+  "eucapcol": {
+   "text": "Colonel Burton has been captured."
+  },
+  "eudepar": {
+   "text": "Warning: Particle Cannon detected."
+  },
+  "eudenuk": {
+   "text": "Warning: nuclear missile silo detected."
+  },
+  "eudescu": {
+   "text": "Warning: Scud Storm detected."
+  },
+  "eulapar": {
+   "text": "Warning: Particle Cannon activated."
+  },
+  "eulanuk": {
+   "text": "Warning: nuclear missile launched."
+  },
+  "eulascu": {
+   "text": "Warning: Scud Storm launched."
+  },
+  "eulasnea": {
+   "text": "Warning: sneak attack detected."
+  },
+  "eulagpss": {
+   "text": "Warning: GPS Scrambler activated."
+  },
+  "euparrea": {
+   "text": "Particle Cannon ready."
+  },
+  "eunukrea": {
+   "text": "Nuclear missile ready."
+  },
+  "euscurea": {
+   "text": "Scud Storm ready."
+  },
+  "euselec": {
+   "text": "Select target."
+  },
+  "eupartia": {
+   "text": "Particle Cannon activated."
+  },
+  "eunuklau": {
+   "text": "Nuclear missile launched."
+  },
+  "eusculau": {
+   "text": "Scud Storm launched."
+  },
+  "eudedai": {
+   "text": "Daisy Cutter bomb detected."
+  },
+  "eudefue": {
+   "text": "Fuel Air Bomb detected."
+  },
+  "eudeant": {
+   "text": "Anthrax Bomb detected."
+  },
+  "eudeemp": {
+   "text": "EMP Pulse bomb detected."
+  },
+  "euapartid": {
+   "text": "Allied Particle Cannon detected."
+  },
+  "euanuked": {
+   "text": "Allied nuclear silo detected."
+  },
+  "euascudd": {
+   "text": "Allied Scud Storm detected."
+  },
+  "euaparta": {
+   "text": "Allied Particle Cannon activated."
+  },
+  "euanulau": {
+   "text": "Allied nuclear missile launched."
+  },
+  "euasclau": {
+   "text": "Allied Scud Storm launched."
+  },
+  "euupgra": {
+   "text": "Upgrade complete."
+  },
+  "eucrodup": {
+   "text": "Control Rod upgrade complete."
+  },
+  "euacrdup": {
+   "text": "Advanced Control Rods upgrade complete."
+  },
+  "eumoaup": {
+   "text": "MOAB upgrade complete."
+  },
+  "eusdrnup": {
+   "text": "Sentry Drone upgrade complete."
+  },
+  "eulevel": {
+   "text": "Congratulations, General. You have been promoted."
+  },
+  "euplvic": {
+   "text": "You are victorious."
+  },
+  "eupldef": {
+   "text": "You have been defeated."
+  },
+  "eustrong": {
+   "text": "General, our opponent has a stronghold in the middle of the city. His laser defense system is devastating, but requires lots of power. He will be forced to divert his power to one point of defense at a time. Use this to your advantage."
+  },
+  "euonline": {
+   "text": "Welcome to Generals Online."
+  },
+  "euallyu": {
+   "text": "Our ally is under attack."
+  },
+  "eubeaco": {
+   "text": "Beacon detected."
+  },
+  "euallreq": {
+   "text": "Your ally is requesting funds."
+  },
+  "euyoureq": {
+   "text": "You have requested funds from your ally."
+  },
+  "eurecfnd": {
+   "text": "We have received funds from our ally."
+  },
+  "eutrnfnd": {
+   "text": "We have transferred funds to our ally."
+  },
+  "euiorise": {
+   "text": "Our international opinion is rising."
+  },
+  "euiofall": {
+   "text": "Our international opinion is falling."
+  },
+  "euiobecl": {
+   "text": "Our international opinion is becoming low."
+  },
+  "euiocril": {
+   "text": "Our international opinion is critically low."
+  },
+  "euiodest": {
+   "text": "Destroy more enemy troops to increase international opinion."
+  },
+  "euioproc": {
+   "text": "Protect civilian holdings from harm."
+  },
+  "euiodecs": {
+   "text": "Destroying civilian structures will adversely affect our international opinion."
+  },
+  "euiodess": {
+   "text": "Sir, destroying enemy structures will increase international opinion of us."
+  },
+  "euiodesg": {
+   "text": "Destroy the GLA statues to increase international opinion, sir."
+  },
+  "euiocacs": {
+   "text": "General, be careful that civilian structures are not destroyed."
+  },
+  "eccapbui": {
+   "text": "One of our buildings is being captured."
+  },
+  "ecbuist": {
+   "text": "The enemy has captured one of our buildings."
+  },
+  "ecbuica": {
+   "text": "We have captured an enemy building."
+  },
+  "ecbasun": {
+   "text": "Our base is under attack."
+  },
+  "ecbuilo": {
+   "text": "We have lost a building."
+  },
+  "ecbuiof": {
+   "text": "A building has been disabled."
+  },
+  "ecbuion": {
+   "text": "A building has been re-enabled."
+  },
+  "ecbasof": {
+   "text": "Our base defenses are down."
+  },
+  "ecbuildg": {
+   "text": "Building."
+  },
+  "ecconst": {
+   "text": "Construction complete."
+  },
+  "ecpower": {
+   "text": "Our power is low."
+  },
+  "ecfunds": {
+   "text": "We need more funds."
+  },
+  "eccashs": {
+   "text": "Hackers are stealing cash."
+  },
+  "ectraing": {
+   "text": "Training."
+  },
+  "ecunitr": {
+   "text": "Unit ready."
+  },
+  "ecunitp": {
+   "text": "Unit promoted."
+  },
+  "ecunitl": {
+   "text": "Unit lost."
+  },
+  "ecvehst": {
+   "text": "A vehicle has been stolen."
+  },
+  "ecreinf": {
+   "text": "Reinforcements have arrived."
+  },
+  "eceblacd": {
+   "text": "We have discovered an enemy Black Lotus."
+  },
+  "ecejarmd": {
+   "text": "We have discovered an enemy Jarmen Kell."
+  },
+  "ececolbd": {
+   "text": "We have discovered an enemy Colonel Burton."
+  },
+  "ecblackd": {
+   "text": "Black Lotus has been discovered."
+  },
+  "ecjarmkd": {
+   "text": "Jarmen Kell has been discovered."
+  },
+  "eccolbud": {
+   "text": "Colonel Burton has been discovered."
+  },
+  "eccapher": {
+   "text": "Our hero has been captured."
+  },
+  "eccapbla": {
+   "text": "Black Lotus has been captured."
+  },
+  "eccapjar": {
+   "text": "Jarmen Kell has been captured."
+  },
+  "eccapcol": {
+   "text": "Colonel Burton has been captured."
+  },
+  "ecdepar": {
+   "text": "Warning: a Particle Cannon has been detected."
+  },
+  "ecdenuk": {
+   "text": "Warning: a nuclear missile silo has been detected."
+  },
+  "ecdescu": {
+   "text": "Warning: a Scud Storm has been detected."
+  },
+  "eclapar": {
+   "text": "Warning: a Particle Cannon has been activated."
+  },
+  "eclanuk": {
+   "text": "Warning: a nuclear missile has been launched."
+  },
+  "eclascu": {
+   "text": "Warning: a Scud Storm has been launched."
+  },
+  "eclasnea": {
+   "text": "Warning: a sneak attack has been detected."
+  },
+  "eclagpss": {
+   "text": "Warning: a GPS Scrambler has been activated."
+  },
+  "ecparrea": {
+   "text": "Our Particle Cannon is ready, General."
+  },
+  "ecnukrea": {
+   "text": "Our nuclear missile is ready, General."
+  },
+  "ecscurea": {
+   "text": "Our Scud Storm is ready, General."
+  },
+  "ecselec": {
+   "text": "Select target."
+  },
+  "ecparact": {
+   "text": "Our Particle Cannon has been activated."
+  },
+  "ecnuklau": {
+   "text": "We have launched our nuclear missile."
+  },
+  "ecscdlau": {
+   "text": "Our Scud Storm has been launched."
+  },
+  "ecdedai": {
+   "text": "Warning: a Daisy Cutter has been launched."
+  },
+  "ecdefue": {
+   "text": "Warning: a Fuel Air Bomb has been launched."
+  },
+  "ecdeant": {
+   "text": "Warning: an Anthrax Bomb has been launched."
+  },
+  "ecdeemp": {
+   "text": "Warning: an EMP Pulse bomb has been launched."
+  },
+  "ecabuipc": {
+   "text": "Our ally has built a Particle Cannon."
+  },
+  "ecabuink": {
+   "text": "Our ally has built a nuclear missile silo."
+  },
+  "ecabuiss": {
+   "text": "Our ally has built a Scud Storm."
+  },
+  "ecaactpc": {
+   "text": "Our ally has activated their Particle Cannon."
+  },
+  "ecanklau": {
+   "text": "Our ally has launched a nuclear missile."
+  },
+  "ecasslau": {
+   "text": "Our ally has launched their Scud Storm."
+  },
+  "ecupgra": {
+   "text": "Upgrade complete."
+  },
+  "ecempmup": {
+   "text": "EMP Mines upgrade is complete."
+  },
+  "ecneutup": {
+   "text": "Neutron Shell upgrade is complete."
+  },
+  "eclevel": {
+   "text": "Congratulations, General. You have been promoted."
+  },
+  "ecplvic": {
+   "text": "We are victorious."
+  },
+  "ecpldef": {
+   "text": "We have been defeated."
+  },
+  "ecstrong": {
+   "text": "General, our opponent has a stronghold in the middle of the city. His laser defense system is devastating, but requires lots of power. He will be forced to divert his power to one point of defense at a time. Use this to your advantage."
+  },
+  "econline": {
+   "text": "Welcome to Generals Online."
+  },
+  "ecallyu": {
+   "text": "Our ally is under attack."
+  },
+  "ecbeaco": {
+   "text": "A beacon has been placed."
+  },
+  "ecallreq": {
+   "text": "Your ally is requesting funds."
+  },
+  "ecyoureq": {
+   "text": "You have requested funds from your ally."
+  },
+  "ecrecfnd": {
+   "text": "We have received funds from our ally."
+  },
+  "ectrnfnd": {
+   "text": "We have transferred funds to our ally."
+  },
+  "eciorise": {
+   "text": "Our international opinion is rising."
+  },
+  "eciofall": {
+   "text": "Our international opinion is falling."
+  },
+  "eciobecl": {
+   "text": "Our international opinion is becoming low."
+  },
+  "ecioverl": {
+   "text": "Our international opinion is very low."
+  },
+  "eciocril": {
+   "text": "Our international opinion is critically low."
+  },
+  "eciodest": {
+   "text": "Destroy more enemy troops to increase international opinion."
+  },
+  "ecioproc": {
+   "text": "Protect civilian holdings from harm."
+  },
+  "eciodecs": {
+   "text": "Destroying civilian structures will adversely affect our international opinion."
+  },
+  "eciodess": {
+   "text": "Sir, destroying enemy structures will increase international opinion of us."
+  },
+  "eciodesg": {
+   "text": "Destroy the GLA statues to increase international opinion, sir."
+  },
+  "eciocacs": {
+   "text": "General, be careful that civilian structures are not destroyed."
+  },
+  "egcapbui": {
+   "text": "Our building is being captured."
+  },
+  "egbuist": {
+   "text": "They have taken control of our building."
+  },
+  "egbuica": {
+   "text": "We have seized an enemy building."
+  },
+  "egbasun": {
+   "text": "Our base is under attack."
+  },
+  "egbuilo": {
+   "text": "We have lost one of our buildings."
+  },
+  "egbuiof": {
+   "text": "A building has stopped working."
+  },
+  "egbuion": {
+   "text": "Our building is working again."
+  },
+  "egbasof": {
+   "text": "Our base defenses are not working."
+  },
+  "egnobui": {
+   "text": "We cannot build there."
+  },
+  "egbuildg": {
+   "text": "Building."
+  },
+  "egconst": {
+   "text": "Our building is finished."
+  },
+  "egpower": {
+   "text": "Our power is low."
+  },
+  "egfunds": {
+   "text": "We will need more funds, General."
+  },
+  "egcashs": {
+   "text": "General, they are stealing our money."
+  },
+  "egtraing": {
+   "text": "Training."
+  },
+  "egunitr": {
+   "text": "Unit ready."
+  },
+  "egunitp": {
+   "text": "A warrior has become stronger."
+  },
+  "egunitl": {
+   "text": "A warrior has fallen."
+  },
+  "egvehst": {
+   "text": "They have stolen a vehicle."
+  },
+  "egreinf": {
+   "text": "More warriors have come to our aid."
+  },
+  "egeblacd": {
+   "text": "We have discovered an enemy Black Lotus."
+  },
+  "egejarmd": {
+   "text": "We have discovered an enemy Jarmen Kell."
+  },
+  "egecolbd": {
+   "text": "We have discovered an enemy Colonel Burton."
+  },
+  "egblackd": {
+   "text": "Our Black Lotus has been seen by the enemy."
+  },
+  "egjarmkd": {
+   "text": "Our Jarmen Kell has been seen by the enemy."
+  },
+  "egcolburd": {
+   "text": "Our Colonel Burton has been seen by the enemy."
+  },
+  "egcapher": {
+   "text": "Our hero has been captured."
+  },
+  "egcapbla": {
+   "text": "Black Lotus has been captured."
+  },
+  "egcapjar": {
+   "text": "Jarmen Kell has been captured."
+  },
+  "egcapcol": {
+   "text": "Colonel Burton has been captured."
+  },
+  "egdepar": {
+   "text": "Be on guard. We have exposed an enemy Particle Cannon."
+  },
+  "egdenuk": {
+   "text": "Be careful, we have spotted a nuclear missile silo."
+  },
+  "egdescu": {
+   "text": "Be careful, the enemy has built a Scud Storm."
+  },
+  "eglapar": {
+   "text": "General, our enemy is using their Particle Cannon."
+  },
+  "eglanuk": {
+   "text": "General, a nuclear missile has been released."
+  },
+  "eglascu": {
+   "text": "General, a Scud Storm has been launched."
+  },
+  "eglasnea": {
+   "text": "General, our enemy is using their sneak attack."
+  },
+  "eglagpss": {
+   "text": "General, our enemy is using their GPS Scrambler."
+  },
+  "egparrea": {
+   "text": "Our Particle Cannon is ready."
+  },
+  "egnukrea": {
+   "text": "Our nuclear missile is ready for launch."
+  },
+  "egscurea": {
+   "text": "We can now use our Scud Storm."
+  },
+  "egselec": {
+   "text": "Where shall we strike?"
+  },
+  "egpartre": {
+   "text": "Releasing Particle Cannon."
+  },
+  "egnuklau": {
+   "text": "Launching nuclear missile."
+  },
+  "egsculau": {
+   "text": "Launching Scud Storm."
+  },
+  "egdedai": {
+   "text": "Be on alert. A Daisy Cutter bomb may be approaching."
+  },
+  "egdefue": {
+   "text": "Be on alert. A Fuel Air Bomb may be approaching."
+  },
+  "egdeant": {
+   "text": "Be on alert. An Anthrax Bomb may be approaching."
+  },
+  "egdeemp": {
+   "text": "Be on alert. An EMP Pulse bomb may be approaching."
+  },
+  "egabuipc": {
+   "text": "Our ally has built a Particle Cannon."
+  },
+  "egabuinuk": {
+   "text": "Our ally has built a nuclear missile silo."
+  },
+  "egabuisc": {
+   "text": "Our ally has built a Scud Storm."
+  },
+  "egausepc": {
+   "text": "Our ally is using their Particle Cannon."
+  },
+  "eganuklau": {
+   "text": "Our ally has launched a nuclear missile."
+  },
+  "egasclau": {
+   "text": "Our ally has launched a Scud Storm."
+  },
+  "egupgra": {
+   "text": "Upgrade complete."
+  },
+  "eggardup": {
+   "text": "Our structures will be guarded now."
+  },
+  "egelitup": {
+   "text": "We are upgrading to Elite Guard."
+  },
+  "egprotup": {
+   "text": "The Elite Guard are protecting our buildings now."
+  },
+  "eglevel": {
+   "text": "Well done, General. You have reached a higher rank."
+  },
+  "egplvic": {
+   "text": "We are victorious."
+  },
+  "egpldef": {
+   "text": "We have been defeated."
+  },
+  "egstrong": {
+   "text": "General, our opponent has a stronghold in the middle of the city. His laser defense system is devastating, but requires lots of power. He will be forced to divert his power to one point of defense at a time. Use this to your advantage."
+  },
+  "egonline": {
+   "text": "Welcome to Generals Online."
+  },
+  "egallyu": {
+   "text": "Our ally is under attack."
+  },
+  "egbeaco": {
+   "text": "A beacon has been placed."
+  },
+  "egallreq": {
+   "text": "Your ally is requesting funds."
+  },
+  "egyoureq": {
+   "text": "You have requested funds from your ally."
+  },
+  "egrecfnd": {
+   "text": "We have received funds from our ally."
+  },
+  "egtrnfnd": {
+   "text": "We have transferred funds to our ally."
+  },
+  "egiorise": {
+   "text": "Our international opinion is rising."
+  },
+  "egiofall": {
+   "text": "Our international opinion is falling."
+  },
+  "egiobecl": {
+   "text": "Our international opinion is becoming low."
+  },
+  "egioverl": {
+   "text": "Our international opinion is very low."
+  },
+  "egiocril": {
+   "text": "Our international opinion is critically low."
+  },
+  "egiodest": {
+   "text": "Destroy more enemy troops to increase international opinion."
+  },
+  "egioproc": {
+   "text": "Protect civilian holdings from harm."
+  },
+  "egiodecs": {
+   "text": "Destroying civilian structures will adversely affect our international opinion."
+  },
+  "egiodess": {
+   "text": "General, destroying the enemy structures will increase the international opinion of us."
+  },
+  "egiodesg": {
+   "text": "Destroy GLA statues to increase our international opinion, sir."
+  },
+  "egiocacs": {
+   "text": "General, be careful that the civilian structures are not destroyed."
+  }
+ }
+}

@@ -11,11 +11,11 @@ const MAX_VOLUME = 120;
 const DEFAULT_VOLUME = 100;
 const MAX_AT_ONCE = 12;
 const MAIN = ["Select", "Move", "Attack", "Create"];
-const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["General"], ["Special"], ["Bonus"]];
+const KINDS = [["Infantry", "Hero Infantry"], ["Vehicle", "Builder"], ["Aircraft"], ["General"], ["Announcer"], ["Special"], ["Bonus"]];
 // The Generals' Challenge opponents, whose lines are grouped by when they say them
 const CHALLENGE = ["Introduction", "Taunts", "Victory", "Defeat"];
-// Campaign units and extras from the game files, which are left out of the quizzes
-const NOT_IN_QUIZ = ["Special", "Bonus"];
+// Campaign units, extras from the game files and the announcers, who share too many lines, are left out of the quizzes
+const NOT_IN_QUIZ = ["Announcer", "Special", "Bonus"];
 const FACTIONS = ["USA", "China", "GLA"];
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const CAN_SHARE = !!navigator.canShare?.({ files: [new File([""], "sound.wav", { type: "audio/wav" })] });
@@ -28,12 +28,12 @@ let favourites = readFavourites();
 let quiz = null;
 const playing = new Set();
 
-Promise.all(["units", "voices", "transcripts", "cards", "generals"].map(load)).then(([list, voices, t, c, g]) => {
-  transcripts = { ...t, ...g.transcripts };
+Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"].map(load)).then(([list, voices, t, c, g, a]) => {
+  transcripts = { ...t, ...g.transcripts, ...a.transcripts };
   cards = c;
   bios = g.bios;
-  Object.assign(voices, g.voices);
-  list = [...list.filter(u => u["Unit Type"] !== "Bonus"), ...g.units, ...list.filter(u => u["Unit Type"] === "Bonus")];
+  Object.assign(voices, g.voices, a.voices);
+  list = [...list.filter(u => u["Unit Type"] !== "Bonus"), ...g.units, ...a.units, ...list.filter(u => u["Unit Type"] === "Bonus")];
   const byCode = new Map();
   for (const u of list) byCode.set(u["Unit Code"], {
     code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, kind: u["Unit Type"],
@@ -171,7 +171,7 @@ function renderUnit(u) {
   const section = (title, list) => list.length ? [el("section", { className: "section" },
     el("h3", { textContent: title }),
     el("div", { className: "groups" }, ...list.map(n => group(u, n, u.groups.get(n)))))] : [];
-  const main = u.kind === "General" ? CHALLENGE : MAIN;
+  const main = u.kind === "General" ? CHALLENGE : u.kind === "Announcer" ? names : MAIN;
   const hasMain = main.some(n => u.groups.has(n));
   $("#content").replaceChildren(
     el("div", { className: "hero" }, el("span", { className: "face" }, portrait(u),
@@ -180,12 +180,12 @@ function renderUnit(u) {
         el("button", { className: "copy", id: "copy", textContent: "Copy link", onclick: () => copy("?unit=" + u.code) }),
         el("button", { className: "copy", id: "share", textContent: CAN_SHARE ? "Share sound" : "Save sound", hidden: true }),
         el("button", { className: "copy star-line", id: "star-line", textContent: "☆ Favourite", hidden: true })),
-      el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : hasMain ? "Awaiting orders" : "Never says a word" }),
+      el("p", { className: "line", id: "line", textContent: u.kind === "General" ? "Ready for battle" : u.kind === "Announcer" ? "Standing by" : hasMain ? "Awaiting orders" : "Never says a word" }),
       ...unitCard(u))),
     el("div", { className: "random" }, ...names.map(n =>
       el("button", { textContent: n, title: "Play a random line", onclick: () => play(u, pick(u.groups.get(n))) })),
       ...u.variants.map(v => el("button", { className: "variant", textContent: v.name, title: "Play a random line", onclick: () => play(u, pick(linesIn(v.groups))) }))),
-    ...section(u.kind === "General" ? "Generals' Challenge" : "Main orders", names.filter(n => main.includes(n))),
+    ...section(u.kind === "General" ? "Generals' Challenge" : u.kind === "Announcer" ? "Notifications" : "Main orders", names.filter(n => main.includes(n))),
     ...section(u.kind === "General" ? "During the battle" : "Everything else", names.filter(n => !main.includes(n))),
     ...u.variants.map(v => el("section", { className: "section", id: "variant-" + v.code },
       el("h3", {}, ...(v.ownImage ? [img(v.image)] : []), v.name),

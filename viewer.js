@@ -1,251 +1,377 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { parseW3D } from "./w3d.js";
+import { Unit, pick, setSkeletons, arriving } from "./unit3d.js";
+import { Effects } from "./effects.js";
+import { Stage, DUST } from "./stage3d.js";
+import { Drive } from "./drive3d.js";
+import { fireAt, weaponsOf, weaponIn } from "./weapons3d.js";
 
 const FACTIONS = ["USA", "China", "GLA"];
-// The game paints each player's units in their colour; these are the usual skirmish picks
-const TEAM = { USA: 0x2c63d6, China: 0xd2281c, GLA: 0x3c9a3a };
+// The multiplayer colours from the game's files
+const COLOURS = { Gold: "#dde20d", Red: "#ff0000", Blue: "#4368fe", Green: "#3ed12e", Orange: "#ffa019", "Sky blue": "#32d7e6", Purple: "#9600c8", Pink: "#ff96ff" };
+const TEAM = { USA: COLOURS.Blue, China: COLOURS.Red, GLA: COLOURS.Green };
+const FIRE = { bullet: "Fire guns", shell: "Fire cannon", missile: "Fire missile", laser: "Fire laser", bomb: "Drop bomb", boom: "Blow up", throw: "Throw", melee: "Knife" };
 const $ = s => document.querySelector(s);
-const pick = a => a[Math.floor(Math.random() * a.length)];
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...kids);
   return e;
 };
-
-const view = $("#view"), scene = new THREE.Scene();
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-view.prepend(renderer.domElement);
-const camera = new THREE.PerspectiveCamera(32, 1, 1, 1200);
-const controls = new OrbitControls(camera, renderer.domElement);
-Object.assign(controls, { enableDamping: true, enablePan: false, maxPolarAngle: Math.PI * .495, autoRotateSpeed: 1.6 });
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a60, 1.5));
-const sun = new THREE.DirectionalLight(0xfff2dc, 2.6);
-sun.position.set(30, 50, 25);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.normalBias = .1;
-scene.add(sun, sun.target);
-const ground = new THREE.Mesh(new THREE.CircleGeometry(200, 64), new THREE.ShadowMaterial({ opacity: .35 }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
+const choice = (label, pressed, onclick) => {
+  const b = el("button", { textContent: label, onclick });
+  b.setAttribute("aria-pressed", pressed);
+  return b;
+};
+const press = (box, on) => [...box.children].forEach((b, i) => b.setAttribute("aria-pressed", i === on));
+const sleep = s => new Promise(r => setTimeout(r, s * 1000));
+const stored = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private browsing */ } };
 
 const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(`${f} didn't load`); return r.json(); });
 const [list, voices, transcripts, models] = await Promise.all(["units.json", "voices.json", "transcripts.json", "models/index.json"].map(load));
-const units = list.filter(u => models[u["Unit Code"]]).map(u => ({ code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, image: u.Image || u["Unit Code"], ...models[u["Unit Code"]] }));
-const textures = new Map(), loader = new THREE.TextureLoader();
-let current, shown, turret, audio, size, barrel, loading = 0, toastTimer;
-
-function texture(name) {
-  const key = name.toLowerCase().replace(/\.\w+$/, "");
-  if (!textures.has(key)) {
-    const t = loader.load(`models/tex/${key}.webp`);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 4;
-    textures.set(key, t);
-  }
-  return textures.get(key);
-}
-
-function materialFor(mesh, unit) {
-  // Light beams, muzzle flashes and marker boxes only show at certain moments in the game.
-  // Rotor blur is see-through, so it blends rather than adds.
-  if (!mesh.texture || /^(lightbeam|ex)/i.test(mesh.texture) || ![0, 5].includes(mesh.shader.destBlend) || /^(MUZZLE|TURRETFX|FX)|FX\d*$/i.test(mesh.name)) return null;
-  const blend = mesh.shader.destBlend === 5;
-  const faction = unit.faction;
-  const team = /^HOUSECOLOR/i.test(mesh.name) || /^housecolor/i.test(mesh.texture);
-  return new THREE.MeshStandardMaterial({
-    map: texture(mesh.texture), color: team ? TEAM[faction] : 0xffffff,
-    alphaTest: mesh.shader.alphaTest ? .5 : 0, transparent: blend, depthWrite: !blend,
-    roughness: .8, metalness: .1, wireframe: $("#wires").checked
-  });
-}
-
-async function show(unit) {
-  const request = ++loading;
-  const response = await fetch(`models/${unit.model}.w3d`);
-  if (!response.ok) throw new Error(`Couldn't load ${unit.name}`);
-  const buffer = await response.arrayBuffer();
-  if (request !== loading) return;
-  if (shown) {
-    scene.remove(shown.model);
-    shown.model.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
-  }
-  audio?.pause();
-  current = unit;
-  history.replaceState(null, "", "?unit=" + unit.code);
-  shown = parseW3D(buffer, m => materialFor(m, unit));
-  active = new Set();
-  shown.model.traverse(o => { o.userData.rest = o.quaternion.clone(); });
-  unit.turret ??= ["TURRET01", "TURRET"].find(n => shown.parts[n] && !unit.hide?.includes(n));
-  turret = null;
-  applyUpgrades();
-  const box = visibleBox(shown.model), centre = box.getCenter(new THREE.Vector3());
-  shown.model.position.set(-centre.x, -box.min.y, -centre.z);
-  size = box.getSize(new THREE.Vector3());
-  scene.add(shown.model);
-  const reach = Math.max(size.x, size.z) * .8;
-  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 400 });
-  sun.shadow.camera.updateProjectionMatrix();
-
-  $("#turret").value = 0;
-  barrel = spinner(unit);
-
-  setFaction(unit.faction);
-  document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === unit.code));
-  $("#name").textContent = unit.name;
-  $("#line").textContent = "";
-  upgradeButtons(unit);
-  $("#orders").replaceChildren(...["Select", "Move", "Attack"].filter(a => voices[unit.code]?.[a]).map(a => el("button", { textContent: a, onclick: () => order(a) })),
-    ...(unit.fire ? [el("button", { className: "fire", textContent: "Fire", onclick: fire })] : []));
-  resetView();
-}
-
-function visibleBox(root) {
-  const box = new THREE.Box3();
-  root.updateMatrixWorld(true);
-  // Rotor blur reaches well past the body, so it doesn't count towards the size
-  root.traverseVisible(o => { if (o.isMesh && !o.material.transparent) box.expandByObject(o); });
-  return box;
-}
-
-// --- Upgrades: the game shows and hides parts of the model, or attaches another model ---
-
-let active = new Set(), attached = [];
-const modelCache = new Map();
-const loadModel = name => {
-  if (!modelCache.has(name)) modelCache.set(name, fetch(`models/${name}.w3d`).then(r => r.arrayBuffer()));
-  return modelCache.get(name);
+setSkeletons(models.skel);
+const units = [...list.filter(u => models.units[u["Unit Code"]]).map(u => ({ code: u["Unit Code"], name: u["Unit Name"], faction: u.Faction, image: `images/${u.Image || u["Unit Code"]}.webp` })),
+  ...Object.entries(models.units).filter(([, m]) => m.building).map(([code, m]) => ({ code, ...m }))];
+const ruleFiles = new Map(), rulesOf = code => {
+  if (!ruleFiles.has(code)) ruleFiles.set(code, load(`models/units/${code}.json`));
+  return ruleFiles.get(code);
 };
 
-function upgradeButtons(unit) {
-  const options = unit.upgrades?.options || [];
+const view = $("#view"), stage = new Stage(view), { scene, camera, controls } = stage;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const settings = { place: "desert", night: false, team: null, ...stored("viewer") };
+if (!["none", ...Object.keys(DUST)].includes(settings.place)) settings.place = "desert";
+let current, versions, unit, size = new THREE.Vector3(10, 10, 10), loading = 0, moving = 0, speed = 0, altitude = 0, drive, task = 0, voice, toastTimer, leakTimer = 0;
+
+// --- Sound ---
+
+const playing = new Set();
+function sound(file, volume = .7, fallback) {
+  file ??= fallback && pick(models.sounds[fallback]);
+  if (!file || playing.size > 9) return;
+  const a = new Audio(`models/sfx/${file}.mp3`);
+  a.volume = volume;
+  playing.add(a);
+  a.onended = a.onerror = () => playing.delete(a);
+  a.play().catch(() => playing.delete(a));
+}
+const effects = new Effects(scene, sound);
+function say(action) {
+  const a = voices[versions[0] === unit.rules ? current.code : unit.rules.voice || current.code]?.[action] || voices[current.code]?.[action];
+  if (!a) return;
+  const file = pick(a.Sounds);
+  voice?.pause();
+  voice = new Audio(`sounds/${file}.wav`);
+  voice.volume = Math.min(1, (+a.Volume || 100) / 120);
+  voice.play().catch(e => { if (e.name === "NotAllowedError") toast("Tap the button again to hear it."); });
+  $("#line").textContent = transcripts[file]?.text || "";
+}
+
+// --- Showing a unit ---
+
+const placeKey = () => current?.building ? (settings.place === "snow" ? "s" : "") + (settings.night ? "n" : "") : "";
+const teamOf = u => settings.team || TEAM[u.faction];
+
+async function show(next, version = 0) {
+  if (drive) stopDriving();
+  const request = ++loading, rules = await rulesOf(next.code);
+  if (request !== loading) return;
+  const before = current;
+  current = next;
+  versions = rules;
+  await swap(version, request);
+  if (request !== loading) { if (!unit) current = before; return; }
+  history.replaceState(null, "", "?unit=" + next.code);
+  voice?.pause();
+  setFaction(next.faction);
+  document.querySelectorAll(".unit").forEach(b => b.setAttribute("aria-pressed", b.dataset.code === next.code));
+  $("#line").textContent = "";
+  $("#sounds").style.visibility = next.building ? "hidden" : "";
+  $("#versions").replaceChildren(...rules.map((r, i) => choice(r.name, i === version, () => changeVersion(i))));
+  $("#version-set").hidden = rules.length < 2;
+}
+async function changeVersion(i) {
+  if (drive) stopDriving();
+  press($("#versions"), i);
+  await swap(i, ++loading).catch(fail);
+}
+// Puts the chosen version on the stage
+async function swap(version, request) {
+  task++;
+  const rules = versions[version], fresh = new Unit(rules, { team: teamOf(current), place: placeKey() });
+  fresh.night = settings.night;
+  fresh.wires = $("#wires").checked;
+  await fresh.setUpgrades([]);
+  if (request !== loading) return fresh.dispose();
+  unit?.dispose();
+  effects.clear();
+  unit = fresh;
+  moving = speed = altitude = 0;
+  scene.add(unit.group);
+  unit.frame(0);
+  const box = unit.measure(), centre = box.getCenter(new THREE.Vector3());
+  box.getSize(size);
+  unit.size = size.clone();
+  // Soldiers and vehicles are already centred; some buildings aren't
+  if (current.building) unit.group.position.set(-centre.x, 0, -centre.z);
+  unit.group.position.y = -Math.max(-2, Math.min(2, box.min.y));
+  unit.home = unit.group.position.clone();
+  $("#name").textContent = rules.title || current.name;
+  $("#turret").value = 0;
+  $("#turret").disabled = !unit.hasTurret();
+  press($("#damage"), 0);
+  upgradeButtons();
+  orderButtons();
+  resetView();
+  unit.preload();
+}
+
+function orderButtons() {
+  const button = (label, onclick, className = "") => el("button", { textContent: label, className, onclick });
+  const guns = weaponsOf(unit).filter((w, i, all) => all.findIndex(o => o.k === w.k) === i && !(w.slot === "S" && unit.rules.seqs?.some(s => s.w)));
+  $("#orders").replaceChildren(
+    ...["Select", "Move", "Attack"].filter(a => voices[current.code]?.[a]).map(a => button(a, () => order(a))),
+    ...guns.map(w => button(guns.length < 2 && w.k !== "boom" && w.k !== "bomb" ? "Fire" : w.k === "stream" ? { fire: "Flame", water: "Spray" }[w.c] || "Spray toxin" : FIRE[w.k], () => shoot(w), "fire")),
+    ...(unit.rules.seqs || []).map(s => button(s.label, () => perform(s), "act")));
+  $("#drive").hidden = !unit.rules.go;
+  $("#drive").textContent = ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
+}
+function upgradeButtons() {
+  const options = unit.rules.up?.options || [];
   $("#upgrades").hidden = !options.length;
   $("#upgrades .set").replaceChildren(...options.map(o => {
-    const b = el("button", { textContent: o.label.replace(/^(Overlord|Helix) /, ""), onclick: () => toggleUpgrade(o) });
+    const b = choice(o.label, false, () => toggleUpgrade(o));
     b.dataset.id = o.id;
-    b.setAttribute("aria-pressed", "false");
     return b;
   }));
 }
-
 // Upgrades in the same group replace each other, like the Overlord's three add-ons
-function toggleUpgrade(o) {
-  const on = !active.has(o.id);
-  for (const x of current.upgrades.options) if (x.group === o.group) active.delete(x.id);
+async function toggleUpgrade(o) {
+  const active = new Set(unit.active), on = !active.has(o.id);
+  for (const x of unit.rules.up.options) if (x.group === o.group) active.delete(x.id);
   if (on) active.add(o.id);
   document.querySelectorAll("#upgrades button").forEach(b => b.setAttribute("aria-pressed", active.has(b.dataset.id)));
-  applyUpgrades();
-}
-
-async function applyUpgrades() {
-  const unit = current, u = unit.upgrades || { rules: [], addons: {} }, hidden = new Set(unit.hide || []);
-  let turretName = unit.turret;
-  // Rules that need more upgrades are more specific, so they go last and win
-  for (const r of [...u.rules].sort((a, b) => a.when.length - b.when.length))
-    if (r.when.every(w => active.has(w))) {
-      r.show.forEach(n => hidden.delete(n));
-      r.hide.forEach(n => hidden.add(n));
-      if (r.turret) turretName = r.turret;
-    }
-  // Hiding a part also hides whatever is mounted on it, like a salvage turret's gun
-  const isHidden = o => o && o !== shown.model && (hidden.has(o.name.toUpperCase()) || isHidden(o.parent));
-  shown.model.traverse(o => { if (o.isMesh) o.visible = !isHidden(o); });
-  // Each salvage level has its own turret, so the slider moves whichever one is showing
-  if (turret) turret.quaternion.copy(turret.userData.rest);
-  turret = shown.parts[turretName] || null;
-  $("#turret").disabled = !turret;
-  turnTurret();
-
-  for (const a of attached) { a.parent?.remove(a); a.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
-  attached = [];
-  const model = shown.model;
-  // A mount is a turret built as its own model, like the Avenger's laser, so it is always there
-  const extras = [...(unit.mount ? [["mount", unit.mount]] : []), ...Object.entries(u.addons)];
-  const on = id => id === "mount" || active.has(id);
-  for (const [id, addon] of extras) {
-    if (!on(id)) continue;
-    const extra = parseW3D(await loadModel(addon.model), m => materialFor(m, unit));
-    if (shown.model !== model || !on(id)) return;
-    const root = extra.model.children[0];
-    if (addon.turret && extra.parts[addon.turret]) {
-      turret = extra.parts[addon.turret];
-      turret.userData.rest = turret.quaternion.clone();
-      $("#turret").disabled = false;
-      turnTurret();
-    }
-    if (addon.bone) {
-      // Add-ons sit on a bone of the vehicle, so they turn with its turret
-      root.rotation.set(0, 0, 0);
-      (shown.parts[addon.bone] || shown.parts[unit.turret] || model.children[0]).add(root);
-      attached.push(root);
-    } else {
-      // Drones hover beside the vehicle
-      const box = visibleBox(extra.model), drone = new THREE.Group();
-      extra.model.position.sub(box.getCenter(new THREE.Vector3()));
-      drone.add(extra.model);
-      drone.position.set(-size.x * .45, size.y * .9 + box.getSize(new THREE.Vector3()).y / 2, size.z * .55);
-      drone.userData.hover = drone.position.y;
-      model.add(drone);
-      attached.push(drone);
-    }
-  }
-}
-
-// A Gattling barrel spins around its longest side
-function spinner(unit) {
-  const mesh = unit.code === "GattlingTank" && shown.parts.BARREL01?.children.find(o => o.isMesh);
-  if (!mesh) return null;
-  mesh.geometry.computeBoundingBox();
-  const b = mesh.geometry.boundingBox, s = b.getSize(new THREE.Vector3()).toArray(), middle = b.getCenter(new THREE.Vector3());
-  mesh.geometry.translate(-middle.x, -middle.y, -middle.z);
-  mesh.position.copy(middle);
-  return { mesh, axis: "xyz"[s.indexOf(Math.max(...s))], speed: 0 };
+  await unit.setUpgrades(active);
+  $("#turret").disabled = !unit.hasTurret();
+  orderButtons();
 }
 
 function resetView() {
   controls.target.set(0, size.y * .45, 0);
-  const reach = size.length() / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1.1, camera.aspect);
+  // Leave room for the options beside the model
+  const side = matchMedia("(min-width: 901px)").matches ? $("#options").offsetWidth / 2 : 0;
+  const sheet = !side && $("#options").classList.contains("open") ? $("#options").offsetHeight / 2 : 0;
+  const reach = size.length() / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1.1, camera.aspect, sheet ? .5 : 2) * 1.12;
+  camera.setViewOffset(view.clientWidth, view.clientHeight, side, sheet, view.clientWidth, view.clientHeight);
   camera.position.copy(controls.target).add(new THREE.Vector3(.75, .42, .8).normalize().multiplyScalar(reach));
-  controls.minDistance = size.length() * .6;
+  controls.minDistance = size.length() * .5;
   controls.maxDistance = reach * 2.5;
   controls.update();
 }
 
-function playFile(src, volume = 1) {
-  audio?.pause();
-  audio = new Audio(src);
-  audio.volume = volume;
-  audio.play().catch(e => { if (e.name === "NotAllowedError") toast("Tap the button again to hear it."); });
-}
+// --- Orders ---
+
 function order(action) {
-  const a = voices[current.code][action], file = pick(a.Sounds);
-  playFile(`sounds/${file}.wav`, Math.min(1, (+a.Volume || 100) / 120));
-  $("#line").textContent = transcripts[file]?.text || "";
-  if (action === "Attack" && barrel) barrel.speed = 28;
+  say(action);
+  if (action === "Move") move();
+  if (action === "Attack" && weaponIn(unit)) shoot(weaponIn(unit));
 }
-function fire() {
-  playFile(`models/sfx/${pick(current.fire)}.wav`, .8);
-  if (barrel) barrel.speed = 32;
+function move() {
+  if (!unit.rules.go || unit.damage > 1 || drive) return;
+  if (!moving) sound(unit.rules.snd?.go && pick(unit.rules.snd.go), .5);
+  moving = 4.5;
+  act("move");
+}
+async function act(action) {
+  if (unit.action === action && action !== "attack") return;
+  unit.action = action;
+  unit.restart = action === "attack";
+  await unit.update();
+}
+// Shots land in front of the unit, wherever its turret points
+function target() {
+  const far = Math.min(130, Math.max(42, Math.max(size.x, size.z) * (current.building ? 1.3 : 2)));
+  const a = unit.hasTurret() ? unit.turret : 0;
+  return new THREE.Vector3(Math.cos(a) * far, altitude > 4 ? altitude * .5 : 1, -Math.sin(a) * far);
+}
+async function shoot(w) {
+  if (unit.damage > 1 || drive) return;
+  const mine = ++task, me = unit;
+  await act("attack");
+  if (me.rules.go?.how === "walk") await sleep(Math.min(.35, me.timeLeft()));
+  await fireAt({ unit: me, weapon: w, aim: target, effects, play: sound, alive: () => me === unit && unit.damage < 2, explode: () => setDamage(2) });
+  await sleep(Math.max(.4, Math.min(2.5, me.timeLeft())));
+  if (mine === task && me === unit && unit.damage < 2) act(moving > 0 ? "move" : "idle");
 }
 
+// Plays one of the game's routines, such as opening a War Factory's doors or launching a nuke
+async function perform(s) {
+  if (unit.damage > 1 || drive) return;
+  const mine = ++task, me = unit, on = () => mine === task && me === unit;
+  moving = 0;
+  const w = s.w && (weaponIn(me, s.w) || Object.values(me.rules.weapons || {}).flat().find(x => x.slot === s.w));
+  // Some doors take half a minute in the game, so nothing here takes longer than this many seconds
+  me.hurry = 5;
+  for (const [action, hold] of s.steps) {
+    me.action = action;
+    me.restart = true;
+    await me.update();
+    if (!on()) return;
+    const time = Math.max(hold || 0, hold && me.timeLeft() === 0 ? hold : me.timeLeft(), .3);
+    special(s.fx, action, time, on);
+    if (w) setTimeout(() => on() && fireAt({ unit: me, weapon: w, aim: () => w.k === "melee" ? target().setLength(10) : target(), effects, play: sound, alive: on }), 350);
+    await sleep(time);
+    if (!on()) return;
+  }
+  me.rise = 1;
+  me.hurry = 0;
+  me.action = "idle";
+  await me.update();
+}
+function special(fx, action, time, on) {
+  const spot = new THREE.Vector3(size.x * .5 + 45, 0, size.z * .25);
+  if (fx === "construct") {
+    let t = 0;
+    unit.rise = 0;
+    const me = unit;
+    effects.run(dt => {
+      if (!on()) { me.rise = 1; return false; }
+      me.rise = Math.min(1, (t += dt) / time);
+      if (Math.random() < dt * 14) effects.dust(new THREE.Vector3((Math.random() - .5) * size.x, 1, (Math.random() - .5) * size.z), 12, DUST[settings.place]);
+      return t < time;
+    });
+  }
+  if (fx === "particle" && action === "deploy") {
+    const top = unit.measure().max.y, from = unit.group.position.clone().setY(top * .8);
+    sound(null, .8, "beam");
+    effects.beam(from, from.clone().setY(900), "#5fb4ff", 7, time);
+    setTimeout(() => {
+      if (!on()) return;
+      effects.beam(spot.clone().setY(900), spot, "#5fb4ff", 12, time - 1);
+      let t = 0;
+      effects.run(dt => {
+        if (Math.random() < dt * 5) effects.explosion(spot.clone().add(new THREE.Vector3((Math.random() - .5) * 18, 0, (Math.random() - .5) * 18)), 9, "neutron");
+        return on() && (t += dt) < time - 1.4;
+      });
+    }, 900);
+  }
+  if (fx === "nuke" && action === "w1") setTimeout(() => {
+    if (!on()) return;
+    const from = unit.muzzle("P", true), high = Math.max(260, size.y * 4);
+    sound(null, .8, "scud");
+    effects.puff(from, new THREE.Vector3(0, -1, 0), 12);
+    effects.projectile({ from, to: spot, speed: 150, model: "nbnrocket", trail: true, size: 5, via: [from.clone().setY(high), spot.clone().setY(high)], done: at => { effects.mushroom(at, 30); sound(null, 1, "nuke"); } });
+  }, 900);
+  if (fx === "scud") for (let i = 0; i < 9; i++) setTimeout(() => {
+    if (!on()) return;
+    unit.barrel = i;
+    const w = weaponIn(unit) || {}, from = unit.muzzle("P", true), high = Math.max(200, size.y * 4), to = spot.clone().add(new THREE.Vector3((Math.random() - .5) * 46, 0, (Math.random() - .5) * 46));
+    sound(w.snd && pick(w.snd), .7);
+    effects.projectile({ from, to, speed: 170, model: w.m, trail: true, size: 3, via: [from.clone().setY(high), to.clone().setY(high)], done: at => { effects.explosion(at, 15, "toxin"); sound(null, .6, "scud"); } });
+  }, 2200 + i * 550);
+}
+
+async function setDamage(level) {
+  if (drive) return;
+  const was = unit.damage, me = unit, soldier = unit.rules.go?.how === "walk";
+  task++;
+  press($("#damage"), level);
+  if (level === was) return;
+  moving = 0;
+  me.damage = level;
+  me.rise = 1;
+  me.action = level === 2 && soldier ? (me.draws[0].rules.pick["die//0/"] !== undefined ? "die" : "blown") : "idle";
+  me.burn(level === 2 && !soldier && !current.building ? 1 : 0);
+  if (level === 2 && !soldier) {
+    const big = Math.min(34, Math.max(10, size.length() * .28));
+    effects.explosion(me.group.position.clone().setY(altitude > 4 ? altitude + size.y : 0), big);
+    if (current.building) for (let i = 0; i < 4; i++) setTimeout(() => me === unit && me.damage === 2 && effects.explosion(new THREE.Vector3((Math.random() - .5) * size.x * .7, size.y * .3, (Math.random() - .5) * size.z * .7), big * .7), 180 + i * 220);
+    sound(me.rules.snd?.die && pick(me.rules.snd.die), .9, current.building ? "building" : "tank");
+  }
+  await me.update();
+}
+
+// --- Driving ---
+
+function startDriving() {
+  if (drive) return stopDriving();
+  if (!unit.rules.go) return;
+  task++;
+  if (unit.damage) { unit.damage = 0; unit.burn(0); press($("#damage"), 0); }
+  effects.clear();
+  moving = speed = 0;
+  unit.group.position.set(0, 0, 0);
+  controls.enabled = false;
+  camera.clearViewOffset();
+  if (settings.place === "none") setPlace("desert");
+  document.body.classList.add("driving");
+  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? "Drag the stick to move." : "WASD or arrow keys to move.";
+  drive = new Drive({ stage, effects, unit, faction: current.faction, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, onEnd: stopDriving });
+  if (drive.weapon) $("#drive-help").textContent += matchMedia("(pointer: coarse)").matches ? " Tap a target to shoot." : " Aim with the mouse and click to shoot.";
+  drive.ready.catch(fail);
+  $("#drive").textContent = "Stop";
+  document.activeElement?.blur();
+}
+function stopDriving() {
+  if (!drive) return;
+  drive.stop();
+  drive = null;
+  effects.clear();
+  controls.enabled = true;
+  altitude = 0;
+  unit.group.position.copy(unit.home);
+  document.body.classList.remove("driving");
+  orderButtons();
+  $("#turret").value = 0;
+  resetView();
+}
+
+// --- Options ---
+
+function save() { store("viewer", settings); }
+function setPlace(place) {
+  settings.place = place;
+  $("#place").value = place;
+  save();
+  stage.setPlace(place, settings.night);
+  if (unit) { unit.place = placeKey(); unit.night = settings.night; unit.update().then(() => unit.preload()); }
+}
+$("#place").onchange = e => setPlace(e.target.value);
+$("#night").checked = settings.night;
+$("#night").onchange = e => { settings.night = e.target.checked; setPlace(settings.place); };
+$("#damage").replaceChildren(...["Intact", "Damaged", "Destroyed"].map((l, i) => choice(l, !i, () => setDamage(i))));
+$("#teams").replaceChildren(...Object.entries(COLOURS).map(([name, c]) => {
+  const b = choice("", false, () => { settings.team = c; save(); unit.setTeam(c); teamButtons(); });
+  b.title = name;
+  b.setAttribute("aria-label", name);
+  b.style.setProperty("--c", c);
+  return b;
+}));
+const teamButtons = () => press($("#teams"), Object.values(COLOURS).indexOf(teamOf(current)));
+$("#spin").checked = !still;
+$("#wires").onchange = e => unit.setWires(e.target.checked);
+$("#turret").oninput = e => unit.turret = THREE.MathUtils.degToRad(+e.target.value);
+$("#reset").onclick = () => { $("#turret").value = unit.turret = 0; resetView(); };
+$("#sounds").onclick = () => location.href = "./?unit=" + current.code;
+$("#drive").onclick = startDriving;
+$("#more").onclick = () => {
+  const open = $("#options").classList.toggle("open");
+  $("#more").setAttribute("aria-expanded", open);
+  if (unit && !drive) resetView();
+};
+
 function setFaction(f) {
+  teamButtons();
   if (document.body.dataset.faction === f) return;
   document.body.dataset.faction = f;
   document.querySelectorAll(".factions button").forEach(b => b.setAttribute("aria-pressed", b.dataset.faction === f));
-  $("#strip").replaceChildren(el("div", { className: "kind" }, ...units.filter(u => u.faction === f).map(u => {
+  const group = building => el("div", { className: "kind" }, ...units.filter(u => u.faction === f && !!u.building === building).map(u => {
     const b = el("button", { className: "unit", title: u.name, onclick: () => show(u).catch(fail) },
-      el("span", { className: "portrait" }, el("img", { src: `images/${u.image}.webp`, alt: "" })));
+      el("span", { className: "portrait" }, el("img", { src: u.image, alt: "" })));
     b.dataset.code = u.code;
     b.setAttribute("aria-label", u.name);
     return b;
-  })));
+  }));
+  $("#strip").replaceChildren(group(false), group(true));
   $("#strip").scrollLeft = 0;
 }
 for (const f of FACTIONS) {
@@ -255,7 +381,6 @@ for (const f of FACTIONS) {
   b.setAttribute("aria-label", f);
   $("#factions").append(b);
 }
-
 function toast(text) {
   clearTimeout(toastTimer);
   $(".toast").textContent = text;
@@ -264,41 +389,53 @@ function toast(text) {
 }
 const fail = e => { console.error(e); $("#line").textContent = "That model didn't load."; };
 
-$("#spin").checked = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-$("#wires").onchange = e => shown.model.traverse(o => { if (o.material) o.material.wireframe = e.target.checked; });
-function turnTurret() {
-  turret?.quaternion.copy(turret.userData.rest)
-    .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad(+$("#turret").value)));
-}
-$("#turret").oninput = turnTurret;
-$("#reset").onclick = () => {
-  $("#turret").value = 0;
-  turnTurret();
-  resetView();
-};
-$("#sounds").onclick = () => location.href = "./?unit=" + current.code;
-
 new ResizeObserver(() => {
-  const { clientWidth: w, clientHeight: h } = view;
-  renderer.setSize(w, h);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  if (size) resetView();
+  stage.resize(view.clientWidth, view.clientHeight);
+  if (unit && !drive) resetView();
 }).observe(view);
 
-const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => {
-  const dt = Math.min(clock.getDelta(), .1);
-  controls.autoRotate = $("#spin").checked;
-  controls.update(dt);
-  for (const a of attached) if (a.userData.hover) a.position.y = a.userData.hover + Math.sin(clock.elapsedTime * 2.2) * .6;
-  if (barrel?.speed > .1) {
-    barrel.mesh.rotation[barrel.axis] += barrel.speed * dt;
-    barrel.speed *= Math.exp(-1.3 * dt);
+// --- Every frame ---
+
+function step(dt) {
+  if (!unit) return;
+  if (drive) drive.step(dt);
+  else {
+    const go = unit.rules.go, flies = ["jet", "heli"].includes(go?.how);
+    if (moving > 0 && (moving -= dt) <= 0 && unit.action === "move") act("idle");
+    speed += ((moving > 0 ? Math.min(70, go.speed) : 0) - speed) * Math.min(1, dt * 2.5);
+    unit.speed = speed > .5 ? speed : 0;
+    unit.steer = moving > 0 && !still ? Math.sin(moving * 2) * .25 : unit.steer * Math.exp(-4 * dt);
+    const before = altitude;
+    altitude += ((flies && moving > 0 ? Math.max(10, size.y) : 0) - altitude) * Math.min(1, dt * (unit.damage > 1 ? 4 : 1.2));
+    unit.group.position.y = unit.home.y + altitude;
+    controls.target.y += altitude - before;
+    camera.position.y += (altitude - before) * 1.15;
+    stage.slide.x += unit.speed * dt;
+    if (unit.speed) effects.slide(unit.speed * dt);
+    if (unit.speed > 8 && !flies && go.how !== "walk" && Math.random() < dt * 20)
+      effects.dust(new THREE.Vector3(-size.x * .45, 1, (Math.random() - .5) * size.z * .8), size.x * .2, DUST[settings.place]);
+    // Smoke and flames come from the bones the game names for each level of damage
+    if (unit.damage && (leakTimer += dt) > (unit.damage > 1 ? .1 : .16) && go?.how !== "walk") {
+      leakTimer = 0;
+      const spots = unit.draws.flatMap(d => (d.current?.smoke || []).map(([b, k]) => [unit.bone(b), k])).filter(([b]) => b), power = THREE.MathUtils.clamp(size.length() * .07, 2, 9);
+      const [b, kind] = spots.length ? pick(spots) : [null, unit.damage > 1 && Math.random() < .5 ? "fire" : "smoke"];
+      effects.leak(b ? b.getWorldPosition(new THREE.Vector3()) : unit.group.position.clone().add(new THREE.Vector3((Math.random() - .5) * size.x * .4, size.y * .75, (Math.random() - .5) * size.z * .3)), kind, power);
+    }
+    controls.autoRotate = $("#spin").checked;
+    controls.update(dt);
+    stage.follow(new THREE.Vector3(), Math.max(60, Math.max(size.x, size.z) * 1.1 + altitude));
   }
-  renderer.render(scene, camera);
+  unit.frame(dt);
+  effects.step(dt);
+}
+const clock = new THREE.Clock();
+stage.renderer.setAnimationLoop(() => {
+  step(Math.min(clock.getDelta(), .1));
+  stage.render();
 });
 
+stage.setPlace(settings.place, settings.night);
+$("#place").value = settings.place;
 const wanted = new URLSearchParams(location.search).get("unit");
 await show(units.find(u => u.code === wanted) || units.find(u => u.code === "OverlordTank") || units[0]).catch(fail);
-Object.assign(window, { viewer: { scene, camera, units, get shown() { return shown; } } });
+Object.assign(window, { viewer: { arriving, stage, units, effects, step, show, changeVersion, perform, shoot, move, setDamage, get unit() { return unit; }, get drive() { return drive; }, get current() { return current; } } });

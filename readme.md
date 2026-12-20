@@ -36,6 +36,17 @@ Those are small pages that hold a link preview card and then open the soundboard
 - `?quiz` opens the quizzes, and `?quiz=daily` opens today's
 - `?quiz=k7f3q-7` sets a challenge: the code picks the ten lines and 7 is the score to beat. A date such as `2026-12-15-7` does the same for a daily quiz, and `finish-k7f3q-7` for finish the quote
 
+### 3D units
+
+`viewer.html?unit=OverlordTank` shows the game's own models, animated. Units and buildings can fire, move, take damage, change team colour, take upgrades and switch to a general's version, on different battlefields by day or night. "Drive it" hands you the controls, with eight targets to shoot.
+
+- viewer.js is the page itself
+- w3d.js reads the game's W3D models and animations
+- unit3d.js works out which model, parts and animation to show for what a unit is doing
+- weapons3d.js and effects.js handle firing, smoke and explosions
+- stage3d.js is the ground, light and camera, and drive3d.js is the driving
+- models/ holds the models, textures, weapon sounds and a rules file for each unit, all made from the game's files. Models are stripped down and gzipped
+
 ### Keyboard
 
 `1` to `9` play the unit's orders, `←` and `→` change unit, `R` repeats the last line and `/` searches. In the quiz, `1` to `3` pick a faction, the arrows pick a unit and Enter locks it in.

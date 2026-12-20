@@ -1,0 +1,1 @@
+[{"name":"Standard","draws":[{"states":[{"m":"nvconvoy"}],"pick":{"idle//0/":0},"tires":["TIRE02","TIRE01","TIRE10","TIRE09","TIRE08","TIRE07"]}],"weapons":{"":[{"slot":"P","k":"boom","r":1.0,"dmg":999999.0,"range":1.0,"clip":1.0,"speed":99999.0}]},"go":{"speed":40.0,"turn":90.0,"how":"wheels"},"snd":{"go":["vconstaa","vconstab"]}}]

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D units · ZH Soundboard</title>
-<meta name="description" content="Spin, upgrade and fire 38 vehicles and aircraft from C&amp;C Generals Zero Hour.">
+<meta name="description" content="Animate, upgrade, fire and drive the units and buildings of C&amp;C Generals Zero Hour.">
 <meta property="og:site_name" content="ZH Soundboard">
 <meta property="og:title" content="3D units · ZH Soundboard">
-<meta property="og:description" content="Spin, upgrade and fire 38 vehicles and aircraft from C&amp;C Generals Zero Hour.">
+<meta property="og:description" content="Animate, upgrade, fire and drive the units and buildings of C&amp;C Generals Zero Hour.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://zh.al3x.au/images/cards/viewer.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,17 +28,25 @@
   <button id="sounds">Unit sounds</button>
 </div></header>
 <main id="view">
-  <div class="wrap caption"><h2 id="name"></h2><p class="line" id="line" aria-live="polite"></p></div>
+  <div class="wrap caption"><div><h2 id="name"></h2><p class="line" id="line" aria-live="polite"></p></div></div>
+  <button id="more" aria-expanded="false" aria-controls="options">Options</button>
+  <aside id="options" aria-label="Options">
+    <section id="version-set" hidden><h3>General's version</h3><div class="set" id="versions"></div></section>
+    <section id="upgrades" hidden><h3>Upgrades</h3><div class="set"></div></section>
+    <section><h3>Condition</h3><div class="set" id="damage"></div></section>
+    <section><h3>Team colour</h3><div class="teams" id="teams"></div></section>
+    <section><h3><label for="place">Battlefield</label></h3><select id="place">
+      <option value="desert">Desert</option><option value="snow">Snow</option><option value="city">City</option><option value="grass">Grass</option><option value="none">None</option>
+    </select><label><input type="checkbox" id="night"> Night</label></section>
+    <section><label>Turret <input type="range" id="turret" min="-180" max="180" value="0"></label>
+      <label><input type="checkbox" id="spin"> Spin</label> <label><input type="checkbox" id="wires"> Wireframe</label>
+      <button id="reset">Reset view</button></section>
+  </aside>
+  <div id="driving"><p id="hud" role="status"></p><p id="drive-help"></p><div id="stick" aria-hidden="true"><span></span></div></div>
 </main>
-<section class="panel" aria-label="Controls"><div class="wrap">
+<section class="panel" aria-label="Orders"><div class="wrap">
   <div class="set orders" id="orders"></div>
-  <div class="set upgrades" id="upgrades" hidden><span>Upgrades</span><div class="set"></div></div>
-  <div class="set">
-    <label><input type="checkbox" id="spin"> Spin</label>
-    <label><input type="checkbox" id="wires"> Wireframe</label>
-    <label>Turret <input type="range" id="turret" min="-180" max="180" value="0"></label>
-    <button id="reset">Reset view</button>
-  </div>
+  <button id="drive" hidden>Drive it</button>
 </div></section>
 <nav class="bar" aria-label="Units"><div class="bar-in">
   <div class="factions" id="factions"></div>

@@ -1,0 +1,1 @@
+[{"name":"Standard","draws":[{"states":[{"m":"avpowtruck"},{"m":"avpowtruck_d"}],"pick":{"idle//0/":0,"idle//1/":1,"idle//2/":1,"move//1/":1,"move//2/":1},"tires":["TIRE01","TIRE02","TIRE04","TIRE06","TIRE03","TIRE05"]}],"go":{"speed":60.0,"turn":120.0,"how":"wheels"},"snd":{"die":["vgendieg","vgendieh","vgendiei"]}}]

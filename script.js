@@ -81,7 +81,7 @@ Promise.all(["units", "voices", "transcripts", "cards", "generals", "announcer"]
   if (p.get("q")) { $("#search").value = p.get("q"); search(); }
   // The 3D models are optional, so the page works without them
   fetch("models/index.json").then(r => r.ok ? r.json() : {}).then(m => {
-    models = m;
+    models = m.units || {};
     if (current && models[current.code] && !quiz) $("#view3d").hidden = false;
   }).catch(() => {});
 }).catch(e => {

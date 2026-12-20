@@ -5,6 +5,7 @@ import { Effects } from "./effects.js";
 import { Stage, DUST } from "./stage3d.js";
 import { Drive } from "./drive3d.js";
 import { DEFEND } from "./defend3d.js";
+import { NAVAL } from "./naval3d.js";
 import { fireAt, weaponIn, modesOf, weaponOf, upgradesFor } from "./weapons3d.js";
 
 const FACTIONS = ["USA", "China", "GLA"];
@@ -127,6 +128,7 @@ async function swap(version, request) {
   effects.clear();
   unit = fresh;
   moving = speed = altitude = 0;
+  stage.flood(NAVAL[current.code] ? 2 : 0);
   scene.add(unit.group);
   unit.frame(0);
   const box = unit.measure(), centre = box.getCenter(new THREE.Vector3());
@@ -158,9 +160,9 @@ function orderButtons() {
   $("#drive").hidden = !drivable();
   $("#drive").textContent = driveLabel();
 }
-const drivable = () => unit.rules.go || DEFEND[current.code];
+const drivable = () => unit.rules.go || DEFEND[current.code] || NAVAL[current.code];
 function driveLabel() {
-  return !unit.rules.go ? "Take control" : ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
+  return NAVAL[current.code] ? "Sail it" : !unit.rules.go ? "Take control" : ["jet", "heli"].includes(unit.rules.go?.how) ? "Fly it" : unit.rules.go?.how === "walk" ? "Take control" : "Drive it";
 }
 function upgradeButtons() {
   const options = unit.rules.up?.options || [];
@@ -444,7 +446,7 @@ function startDriving() {
   document.body.classList.add("driving");
   canvas.style.touchAction = "none";
   tell({ driving: true });
-  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? `Drag the stick to ${unit.rules.go ? "drive" : "look around"}.` : unit.rules.go ? "W and S to drive, A and D to turn." : "A and D to look around.";
+  $("#drive-help").textContent = matchMedia("(pointer: coarse)").matches ? `Drag the stick to ${NAVAL[current.code] ? "sail" : unit.rules.go ? "drive" : "look around"}.` : NAVAL[current.code] ? "W and S to sail, A and D to turn." : unit.rules.go ? "W and S to drive, A and D to turn." : "A and D to look around.";
   drive = new Drive({ stage, effects, unit, code: current.code, faction: current.faction, radar: $("#radar"), onMode: modeButtons, onNote: note, onRank: showRank, voice: voiceLine, play: sound, hud: $("#hud"), stick: $("#stick"), rulesOf, place: "", night: settings.night, teams: TEAM, armour: models.armor, level: settings.level, fierce: settings.fierce, onHealth: showHealth, onReload: showReload, onEnd: endDriving });
   const touch = matchMedia("(pointer: coarse)").matches;
   if (drive.special?.help) $("#drive-help").textContent += " " + drive.special.help(touch ? "Tap" : "Click");

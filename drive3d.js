@@ -3,20 +3,21 @@ import * as THREE from "three";
 import { loadW3D, Model } from "./w3d.js";
 import { Unit, pick, texture, topSpeed } from "./unit3d.js";
 import { fireAt, modesOf, upgradesFor, weaponOf, weaponsOf } from "./weapons3d.js";
-import { DUST } from "./stage3d.js";
+import { DUST, shore } from "./stage3d.js";
 import { DEFEND, launch } from "./defend3d.js";
+import { NAVAL, hull, moor, onWater } from "./naval3d.js";
 import { SPECIAL, blast, broadside, callIn, comeBack, unmask } from "./jobs3d.js";
 
-const TARGETS = { USA: ["Humvee", "CrusaderTank", "Ambulance"], China: ["BattleMasterTank", "SupplyTruck", "DragonTank"], GLA: ["Technical", "ScorpionTank", "QuadCannon", "RadarVan"] };
-const DEFENCES = { USA: ["AmericaPatriotBattery", "AmericaFireBase"], China: ["ChinaBunker", "ChinaGattlingCannon"], GLA: ["GLATunnelNetwork"] };
+export const TARGETS = { USA: ["Humvee", "CrusaderTank", "Ambulance"], China: ["BattleMasterTank", "SupplyTruck", "DragonTank"], GLA: ["Technical", "ScorpionTank", "QuadCannon", "RadarVan"] };
+export const DEFENCES = { USA: ["AmericaPatriotBattery", "AmericaFireBase"], China: ["ChinaBunker", "ChinaGattlingCannon"], GLA: ["GLATunnelNetwork"] };
 // Soldiers inside, who shoot out
 const GARRISON = { ChinaBunker: ["RedGuard", "TankHunter"], AmericaFireBase: ["Ranger"] };
 // What waits at each stop, from easy to hard
 const ROUTE = [["soldiers"], ["vehicle"], ["soldiers", "vehicle"], ["defence", "vehicle"], ["defence", "soldiers"], ["soldiers", "vehicle"], ["vehicle", "vehicle", "defence"]];
-const SOLDIERS = { USA: ["Ranger", "Ranger", "MissileDefender"], China: ["RedGuard", "RedGuard", "TankHunter"], GLA: ["Rebel", "Rebel", "RPGTrooper"] };
+export const SOLDIERS = { USA: ["Ranger", "Ranger", "MissileDefender"], China: ["RedGuard", "RedGuard", "TankHunter"], GLA: ["Rebel", "Rebel", "RPGTrooper"] };
 // The GLA has no aircraft
-const AIRCRAFT = { USA: ["Raptor", "Comanche", "Chinook", "StealthFighter"], China: ["Mig", "Helix"] };
-const BUILDINGS = { USA: ["AmericaBarracks", "AmericaPowerPlant"], China: ["ChinaPowerPlant", "ChinaBarracks"], GLA: ["GLABarracks", "GLABlackMarket"] };
+export const AIRCRAFT = { USA: ["Raptor", "Comanche", "Chinook", "StealthFighter"], China: ["Mig", "Helix"] };
+export const BUILDINGS = { USA: ["AmericaBarracks", "AmericaPowerPlant"], China: ["ChinaPowerPlant", "ChinaBarracks"], GLA: ["GLABarracks", "GLABlackMarket"] };
 const HIT = { bullet: 9, shell: 36, missile: 45, laser: 50, stream: 14, bomb: 100, throw: 40, melee: 50 };
 // Against soldiers
 const HIT_SOLDIER = { bullet: 34, shell: 100, missile: 100, laser: 100, stream: 50, bomb: 100, throw: 100, melee: 100 };
@@ -27,10 +28,9 @@ const BITE = .3;
 // and only this many attack at once
 const ATTACKERS = 2;
 // Buildings can take more
-const BESIEGERS = 5;
+const BESIEGERS = 5, SHORE = 6;
 // They don't go anywhere
 const ROOTED = { speed: 0, accel: 0, brake: 0, turn: 0 };
-const RADAR = 280;
 // What each rank adds in the game: damage, rate of fire and health
 const RANKS = [["", 1, 1, 1], ["Veteran", 1.1, 1.2, 1.2], ["Elite", 1.2, 1.4, 1.3], ["Heroic", 1.3, 1.6, 1.5]];
 const JOBS = { capture: ["Pick a building to capture.", "Capturing", "Building captured"], shutdown: ["Pick a building to disable.", "Hacking", "Building disabled"], disable: ["Pick a vehicle to disable.", "Hacking", "Vehicle disabled"] };
@@ -43,8 +43,8 @@ const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Drive {
   constructor({ stage, effects, unit, code, faction, play, hud, stick, radar, rulesOf, onEnd, onMode, onNote, onRank, voice, place, night, teams, armour, level, fierce, onHealth, onReload }) {
-    Object.assign(this, { armour, level, fierce, onHealth, onReload, health: 100, hurtAt: -99, loaded: new Map(), stage, effects, unit, play, hud, stick, radar, onEnd, onMode, note: onNote, onRank, voice, code, crates: [], xp: 0, rank: 0, spoke: -9, shouted: -9, clock: 0, yaw: 0, rulesOf, teams, night, where: place, live, special: SPECIAL[code] || DEFEND[code], lives: (SPECIAL[code] || DEFEND[code])?.lives, still: !unit.rules.go, girth: unit.rules.go ? 0 : Math.max(unit.size.x, unit.size.z) * .45, squads: SOLDIERS, guards: DEFENCES, vehicles: TARGETS, keys: new Set(), push: new THREE.Vector2(), aim: new THREE.Vector3(60, 0, 0), targets: [], time: 0, speed: 0, zoom: 1, alive: true });
-    this.how = unit.rules.go?.how || "building";
+    Object.assign(this, { armour, level, fierce, onHealth, onReload, health: 100, hurtAt: -99, loaded: new Map(), stage, effects, unit, play, hud, stick, radar, onEnd, onMode, note: onNote, onRank, voice, code, crates: [], xp: 0, rank: 0, spoke: -9, shouted: -9, clock: 0, yaw: 0, rulesOf, teams, night, where: place, live, sea: NAVAL[code], special: SPECIAL[code] || DEFEND[code] || NAVAL[code], lives: (SPECIAL[code] || DEFEND[code])?.lives, still: !unit.rules.go && !NAVAL[code], girth: unit.rules.go || NAVAL[code] ? 0 : Math.max(unit.size.x, unit.size.z) * .45, squads: SOLDIERS, guards: DEFENCES, vehicles: TARGETS, keys: new Set(), push: new THREE.Vector2(), aim: new THREE.Vector3(60, 0, 0), targets: [], time: 0, speed: 0, zoom: 1, alive: true });
+    this.how = unit.rules.go?.how || (this.sea ? "ship" : "building");
     this.flies = ["jet", "heli"].includes(this.how);
     this.height = this.flies ? SPECIAL[code]?.height || 34 : 0;
     // Salvaged guns have to be earned here
@@ -63,7 +63,16 @@ export class Drive {
     this.onHealth(100);
     this.say("Select");
     this.listen();
+    if (this.sea) this.launchShip();
     this.ready = this.place(faction);
+  }
+  get go() { return this.unit.rules.go || this.sea?.go || ROOTED; }
+  // Ships start beside the beach
+  launchShip() {
+    this.unit.group.position.z = this.sea.start;
+    if (this.sea.backwards) this.unit.body.rotation.z = Math.PI;
+    this.stage.flood(1, 3);
+    this.effects.wet = onWater;
   }
   async place(faction) {
     if (!this.modes.length) { this.hud.textContent = ""; return; }
@@ -73,7 +82,7 @@ export class Drive {
     this.air = guns.some(w => w.air) || !!special?.air;
     this.gap = 150 + 45 * THREE.MathUtils.clamp(topSpeed(unit) / 50, .3, 1);
     const spots = special?.spots ? special.spots(this, this.gap, faction) : this.route({ armed: guns.length > 0, air: this.air, ground: this.modes.some(m => m.weapon && !m.weapon.sky), jobs: this.modes.some(m => m.job) });
-    await Promise.all(spots.map(s => this.add(s).catch(e => console.warn(e))));
+    await Promise.all([special?.setup?.(this), ...spots.map(s => this.add(s).catch(e => console.warn(e)))]);
     if (!this.alive) return;
     this.total = this.targets.filter(t => !t.friend).length || 1;
     this.count();
@@ -282,8 +291,8 @@ export class Drive {
   hurt(at, w, direct, weight) {
     if (!this.alive || this.dead || this.spent || !this.fierce) return;
     const { unit } = this, p = unit.group.position, size = Math.max(unit.size.x, unit.size.z) * .45;
-    const far = direct ? 0 : Math.max(0, (this.flies ? at.distanceTo(p) : at.y > 25 ? Infinity : Math.hypot(at.x - p.x, at.z - p.z)) - size);
-    const lost = this.harm(w, unit.rules, far, weight) / RANKS[this.rank][3] * BITE * (this.flies ? .6 : 1);
+    const far = direct ? 0 : this.sea ? at.y > 60 ? Infinity : Math.max(0, hull(this, at).setY(0).distanceTo(at.clone().setY(0)) - 4) : Math.max(0, (this.flies ? at.distanceTo(p) : at.y > 25 ? Infinity : Math.hypot(at.x - p.x, at.z - p.z)) - size);
+    const lost = this.harm(w, this.sea?.hull || unit.rules, far, weight) / RANKS[this.rank][3] * BITE * (this.flies ? .6 : 1);
     if (!lost) return;
     this.hurtAt = this.clock;
     this.setHealth(this.health - lost);
@@ -313,6 +322,8 @@ export class Drive {
     if (!walks) {
       this.effects.explosion(unit.group.position.clone(), THREE.MathUtils.clamp(unit.size.x * .5, 12, 34));
       if (!this.still) unit.burn(1);
+      // A ship blows up along its length and goes down
+      if (this.sea) for (let i = 0; i < 7; i++) setTimeout(() => this.alive && this.effects.explosion(unit.group.localToWorld(new THREE.Vector3((Math.random() - .5) * this.sea.length * .8, 22, 0)), 22), i * 330);
     }
     unit.damage = walks ? 1 : 2;
     unit.action = walks ? "die" : "idle";
@@ -346,20 +357,20 @@ export class Drive {
   rally(dt) {
     if ((this.rallied = (this.rallied || 0) - dt) > 0) return;
     this.rallied = .5;
-    const me = this.unit.group.position, far = t => Math.hypot(t.group.position.x - me.x, t.group.position.z - me.z) - this.girth, ready = this.fierce && !this.dead && !this.spent && !this.mask && !this.special?.unseen && this.unit.group.visible && this.clock > 4;
+    const me = this.unit.group.position, far = t => { const p = this.sea ? hull(this, t.group.position) : me; return Math.hypot(t.group.position.x - p.x, t.group.position.z - p.z) - this.girth; }, ready = this.fierce && !this.dead && !this.spent && !this.mask && !this.special?.unseen && this.unit.group.visible && this.clock > 4;
     const fits = w => w.k !== "boom" && w.c !== "water" && (this.flies ? w.air : !w.sky);
     for (const t of this.targets) {
       const able = ready && live(t) && !t.empty;
       t.gun = able ? weaponsOf(t).find(fits) : null;
       t.shooters = able ? t.crew.filter(c => fits(c.weapon)) : [];
       const guns = [t.gun, ...t.shooters.map(c => c.weapon)].filter(Boolean);
-      t.reach = Math.max(0, ...guns.map(w => w.k === "stream" ? 45 : Math.min(150, w.range) * .85));
+      t.reach = Math.max(0, ...guns.map(w => w.k === "stream" ? 45 : (this.sea ? Math.min(310, w.range * 1.4) : Math.min(150, w.range)) * .85));
       t.foe = null;
       if (!t.reach) t.angry = false;
       else if (t.health < 100 || far(t) < t.reach * 1.3) t.angry = true;
     }
     const near = this.targets.filter(t => t.reach && far(t) < t.reach).sort((a, b) => far(a) - far(b));
-    for (const t of near.slice(0, this.still ? BESIEGERS : ATTACKERS)) t.foe = t.gun || t.shooters[0].weapon;
+    for (const t of near.slice(0, this.still ? BESIEGERS : this.sea ? SHORE : ATTACKERS)) t.foe = t.gun || t.shooters[0].weapon;
   }
   fight(t, dt) {
     const { unit } = this, at = t.group.position, to = unit.group.position.clone().sub(at), off = angle(Math.atan2(-to.z, to.x) - t.group.rotation.y), { go } = t.rules;
@@ -400,6 +411,7 @@ export class Drive {
     const { unit } = this, alive = () => this.alive && !this.dead && live(t) && this.fierce;
     // Shots at a building hit the side facing them
     const centre = () => {
+      if (this.sea) return hull(this, t.group.position);
       const at = unit.group.position.clone().setY(unit.group.position.y + unit.size.y * (this.still ? .35 : .45));
       return this.still ? at.add(t.group.position.clone().sub(unit.group.position).setY(0).setLength(this.girth * .7)) : at;
     };
@@ -556,7 +568,7 @@ export class Drive {
   }
 
   step(dt) {
-    const { unit } = this, { group } = unit, go = unit.rules.go || ROOTED;
+    const { unit, go } = this, { group } = unit;
     this.clock += dt;
     if (this.letGo && (this.shot || this.clock > this.letGo)) { this.letGo = 0; this.firing = false; }
     if (!this.won && this.total) this.time += dt;
@@ -578,7 +590,7 @@ export class Drive {
     }
     // Some guns unpack before firing and pack up before moving
     if (unit.rules.deploy) this.deploy(want, dt);
-    const top = topSpeed(unit), moving = Math.abs(want.y) > .15 || Math.abs(want.x) > .15, size = Math.max(unit.size.x, unit.size.z);
+    const top = this.sea ? go.speed : topSpeed(unit), moving = Math.abs(want.y) > .15 || Math.abs(want.x) > .15, size = Math.max(unit.size.x, unit.size.z);
     const reverse = { jet: 0, walk: .6 }[this.how] ?? .5, gas = Math.abs(want.y) > .15 ? want.y : 0;
     let turn = 0;
     // Buildings stay put, so you look around instead
@@ -598,12 +610,13 @@ export class Drive {
     group.position.x += Math.cos(group.rotation.y) * this.speed * dt;
     group.position.z -= Math.sin(group.rotation.y) * this.speed * dt;
     if (this.dead) this.speed *= Math.exp(-3 * dt);
+    if (this.sea) moor(this, dt);
     let over = 0;
     for (const t of this.targets) {
       // You can't drive through things, apart from over them
       const x = group.position.x - t.group.position.x, z = group.position.z - t.group.position.z, d = Math.hypot(x, z), gap = t.radius + size * .4;
       // As in the game, vehicles crush soldiers and only the Overlord crushes other vehicles
-      if (this.still || t.friend && (t.soldier || t.flat || t.aboard)) continue;
+      if (this.still || this.sea || t.friend && (t.soldier || t.flat || t.aboard)) continue;
       const crushes = !t.friend && !this.flies && !t.air && !t.building && (unit.rules.crusher || 0) > (t.rules.crushable ?? 9);
       if (crushes && Math.abs(this.speed) > 5 && t.health > 0 && d < size * (t.soldier ? .4 : .3) + (t.soldier ? 0 : t.radius * .4)) {
         this.kill(t);
@@ -614,7 +627,7 @@ export class Drive {
       if (t.soldier || crushes) continue;
       if (!this.flies && !t.air && t.health > 0 && d < gap && d > .01) { group.position.x += x / d * (gap - d); group.position.z += z / d * (gap - d); }
     }
-    group.position.y += ((this.dead ? 0 : this.height) + over - group.position.y) * Math.min(1, dt * (this.flies ? 1.5 : 6));
+    if (!this.sea) group.position.y += ((this.dead ? 0 : this.height) + over - group.position.y) * Math.min(1, dt * (this.flies ? 1.5 : 6));
     group.rotation.x = 0;
     if (this.flies) unit.body.rotation.x = -Math.PI / 2 - unit.steer * .35;
 
@@ -627,11 +640,17 @@ export class Drive {
 
     // Units without a turret turn to face what they shoot at. The view stays still meanwhile, or the pointer would end up over somewhere new and they'd never stop turning.
     if (moving || this.job) this.steady = false;
-    else if (this.firing && !unit.hasTurret() && !this.flies) this.steady = true;
+    else if (this.firing && !unit.hasTurret() && !this.flies && !this.sea) this.steady = true;
     if (this.flies) this.sights();
     else {
       this.trace();
       this.lock();
+      // Clicking the sea sails there
+      if (this.sea && this.firing && !this.shot && !this.over && this.pointer && onWater(this.aim)) {
+        Object.assign(this, { firing: false, letGo: 0, order: { at: this.aim.clone() } });
+        this.effects.clouds.ring.add({ at: this.aim.clone().setY(1), life: .6, from: 50, to: 8, colour: [.4, 1, .4] });
+        this.say("Move", 5);
+      }
     }
     const bearing = Math.atan2(-(this.aim.z - group.position.z), this.aim.x - group.position.x);
     const high = this.over ? Math.atan2(this.over.centre().y - group.position.y - unit.size.y * .7, Math.hypot(this.aim.x - group.position.x, this.aim.z - group.position.z)) : 0;
@@ -640,7 +659,7 @@ export class Drive {
     if (this.flies) {
       this.lined = true;
       this.ahead = false;
-    } else if (this.still && !unit.hasTurret()) {
+    } else if ((this.still || this.sea) && !unit.hasTurret()) {
       unit.turret = angle(bearing - group.rotation.y);
       this.lined = true;
       this.ahead = false;
@@ -660,6 +679,7 @@ export class Drive {
     if (this.firing && this.mode?.strike) { this.firing = false; callIn(this, this.mode); }
     if (this.firing && this.mode?.launch) launch(this);
     if (this.firing && this.mode?.riders) broadside(this);
+    if (this.firing) this.mode?.fire?.(this);
     this.special?.step?.(this, dt);
     if (this.mask) {
       this.mask.group.position.copy(this.unit.group.position);
@@ -669,14 +689,16 @@ export class Drive {
     }
     // The viewer only animates the unit you started with
     if (this.me) this.unit.frame(dt);
-    if ((this.firing || this.order?.ready) && this.weapon && !this.busy && this.lined && unit.raised() && (!unit.rules.deploy || this.packed === "attack")) this.shoot();
+    if ((this.firing || this.order?.ready) && this.weapon && !this.mode.fire && !this.busy && this.lined && unit.raised() && (!unit.rules.deploy || this.packed === "attack")) this.shoot();
     this.reloading();
 
-    if (Math.abs(this.speed) > 8 && !this.flies && this.how !== "walk" && Math.random() < dt * 22) {
+    if (Math.abs(this.speed) > 8 && !this.sea && !this.flies && this.how !== "walk" && Math.random() < dt * 22) {
       const back = new THREE.Vector3(-size * .45, 1, (Math.random() - .5) * size * .5);
       this.effects.dust(group.localToWorld(back), size * .22, DUST[this.stage.place]);
     }
+    this.targets = this.targets.filter(t => !this.sunk(t, dt));
     for (const t of this.targets) {
+      if (t.sinking) continue;
       this.fight(t, dt);
       this.drawBar(t);
       if (t.soldier && !t.foe && !t.friend && !t.march) this.patrol(t, dt);
@@ -687,6 +709,7 @@ export class Drive {
     }
     this.collect(dt, size);
     if (this.badge) { this.badge.position.copy(group.position).y += unit.size.y + 7; this.badge.scale.setScalar(9); }
+    if (this.sea) return this.offshore();
     this.stage.follow(group.position, 150);
     // The camera follows behind, so left is always the unit's left
     if (!this.steady && !this.still) this.yaw += angle(group.rotation.y - this.yaw) * (1 - Math.exp(-3.2 * dt));
@@ -696,12 +719,35 @@ export class Drive {
     this.stage.camera.lookAt(group.position.clone().addScaledVector(ahead, far * (up ? .38 : .16)).setY(this.height * .5 + (up ? 8 : 0)));
     this.scan();
   }
+  // Looks at the coast from the sea, whichever way the ship is heading
+  offshore() {
+    const { camera } = this.stage, { x, z } = this.unit.group.position, far = this.sea.far * this.zoom * Math.max(1, 1.2 / camera.aspect), look = new THREE.Vector3(x + 40, 0, z * .4 - 32);
+    camera.position.set(look.x, far * .68, look.z + far * .73);
+    camera.lookAt(look);
+    this.stage.follow(look, 420);
+    this.scan();
+  }
   // Behind and above a building, with room to see what's coming
   overlook() {
     const { camera } = this.stage, at = this.unit.group.position, ahead = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw)), far = (190 + this.girth * 2.2) * this.zoom * Math.max(1, 1.15 / camera.aspect);
     camera.position.copy(at).addScaledVector(ahead, -far * .7).y = far * .68;
     camera.lookAt(at.clone().addScaledVector(ahead, far * .42).setY(0));
     this.scan();
+  }
+  // Killed soldiers and vehicles lie there for a bit, then sink into the ground. Sniped vehicles stay, as you can get in them.
+  sunk(t, dt) {
+    if (t.health > 0 || t.empty || t.building || t.friend) return false;
+    t.lain = (t.lain || 0) + dt;
+    if (t.lain < (t.soldier ? 5 : 10)) return false;
+    t.sinking = true;
+    t.group.position.y -= dt * (t.size.y + 2) / 2;
+    if (t.lain < (t.soldier ? 7 : 12)) { this.drawBar(t); return false; }
+    this.scrap(t);
+    return true;
+  }
+  scrap(t) {
+    t.bar?.forEach(s => { s.removeFromParent(); s.material.dispose(); });
+    t.dispose();
   }
   // Blown-up soldiers fly through the air, land and stay down
   tumble(t, dt) {
@@ -768,7 +814,7 @@ export class Drive {
       const a = Math.random() * 6.28, far = 30 + Math.random() * 110;
       // They circle their own group until you come near
       const me = this.unit.group.position;
-      t.goal.copy(me.distanceTo(t.home) < 200 ? me : t.home).add(new THREE.Vector3(Math.cos(a) * far, 0, Math.sin(a) * far));
+      t.goal.copy(me.distanceTo(t.home) < (this.sea ? 480 : 200) ? me : t.home).add(new THREE.Vector3(Math.cos(a) * far, 0, Math.sin(a) * far));
       t.rest = 9;
       if (!t.jet) t.wait = 1.5 + Math.random() * 3;
     }
@@ -783,10 +829,18 @@ export class Drive {
   }
   // The radar, with the unit in the middle facing up
   scan() {
-    const c = this.radar, g = c.getContext("2d"), r = c.width / 2, { position } = this.unit.group, rotation = this.still ? { y: this.yaw } : this.unit.group.rotation, css = getComputedStyle(c);
+    const c = this.radar, g = c.getContext("2d"), r = c.width / 2, { position } = this.unit.group, rotation = this.sea ? { y: Math.PI / 2 } : this.still ? { y: this.yaw } : this.unit.group.rotation, RADAR = this.sea ? 620 : 280, css = getComputedStyle(c);
     g.clearRect(0, 0, c.width, c.width);
     g.fillStyle = css.color;
-    g.beginPath(); g.moveTo(r, r - 9); g.lineTo(r + 6, r + 7); g.lineTo(r - 6, r + 7); g.fill();
+    if (this.sea) {
+      const edge = Math.max(0, r + (shore(position.x) - position.z) / RADAR * (r - 7));
+      g.fillStyle = "rgb(70 140 200 / .45)";
+      g.fillRect(0, edge, r * 2, r * 2 - edge);
+      g.fillStyle = css.color;
+    }
+    g.save(); g.translate(r, r); if (this.sea) g.rotate(Math.PI / 2 - this.unit.group.rotation.y);
+    g.beginPath(); g.moveTo(0, -9); g.lineTo(6, 7); g.lineTo(-6, 7); g.fill();
+    g.restore();
     for (const t of this.targets) {
       if (t.health <= 0 || !t.group.visible || t.done && !t.building) continue;
       const x = t.group.position.x - position.x, z = t.group.position.z - position.z, a = rotation.y, up = x * Math.cos(a) - z * Math.sin(a), right = x * Math.sin(a) + z * Math.cos(a);
@@ -824,9 +878,10 @@ export class Drive {
     if (this.over) this.aim.copy(this.over.group.position).setY(0);
   }
 
-  reach(w) { return this.still ? Math.max(90, Math.min(340, w.range * 1.1)) + this.girth : w.k === "melee" ? 14 : w.range < 30 ? 40 : Math.max(90, Math.min(220, w.range * 1.2)); }
+  reach(w) { return this.sea ? 620 : this.still ? Math.max(90, Math.min(340, w.range * 1.1)) + this.girth : w.k === "melee" ? 14 : w.range < 30 ? 40 : Math.max(90, Math.min(220, w.range * 1.2)); }
   forward(far) {
-    const { position } = this.unit.group, rotation = this.still ? { y: this.yaw } : this.unit.group.rotation;
+    const { position } = this.unit.group, rotation = this.sea ? { y: Math.PI / 2 } : this.still ? { y: this.yaw } : this.unit.group.rotation;
+    if (this.sea) far = Math.max(far, position.z + 50);
     return new THREE.Vector3(position.x + Math.cos(rotation.y) * far, 0, position.z - Math.sin(rotation.y) * far);
   }
 
@@ -854,13 +909,13 @@ export class Drive {
     this.aim.copy(t ? t.group.position : this.forward(80)).setY(0);
   }
   follow(want) {
-    const { order, unit: { group, rules: { go } } } = this, { t } = order;
+    const { order, go, unit: { group } } = this, { t } = order;
     this.parked = true;
     order.ready = false;
     if (t && (!live(t) || !this.weapon)) { this.order = null; return; }
     const to = (t ? t.group.position : order.at).clone().sub(group.position).setY(0), far = to.length(), off = angle(Math.atan2(-to.z, to.x) - group.rotation.y);
     const stop = t ? this.reach(t.air ? this.skyGun() || this.weapon : this.weapon) * .7 : 0;
-    if (!t && far < 14) { this.order = null; return; }
+    if (!t && far < (this.sea ? 40 : 14)) { this.order = null; return; }
     want.x = Math.abs(off) > .04 ? THREE.MathUtils.clamp(off * 2.5, -1, 1) : 0;
     want.y = Math.min(1, Math.sqrt(Math.max(0, far - stop) * 1.4 * (this.how === "jet" ? go.accel : go.brake)) / go.speed) * (Math.abs(off) < .9 ? 1 : .2);
     // Too little to count as steering, so finish the turn here
@@ -1047,14 +1102,16 @@ export class Drive {
     this.cancel();
     unmask(this);
     delete this.unit.muzzle;
+    if (this.sea) { this.special.stop?.(this); this.stage.flood(2); this.effects.wet = null; }
     if (this.me) { this.targets.push(this.unit); this.unit = this.me.unit; this.me = null; }
     this.unit.group.visible = true;
-    this.targets.forEach(t => { t.bar?.forEach(s => { s.removeFromParent(); s.material.dispose(); }); t.dispose(); });
+    this.targets.forEach(t => this.scrap(t));
     this.crates.forEach(c => { c.group.removeFromParent(); c.model.dispose(); });
     this.badge?.removeFromParent();
     this.stick.firstElementChild.style.translate = "";
     const { unit } = this;
     unit.body.rotation.x = -Math.PI / 2;
+    unit.body.rotation.z = 0;
     unit.group.position.set(0, 0, 0);
     unit.group.rotation.set(0, 0, 0);
     unit.burn(0);

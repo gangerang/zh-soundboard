@@ -315,13 +315,17 @@ export class Unit {
       };
       if (current.t) turn(current.t, Z, this.turret + THREE.MathUtils.degToRad(current.art || 0));
       if (current.p) turn(current.p, Y, -this.pitch);
+      // The battleship has two turrets
+      if (current.t2) { turn(current.t2, Z, this.turret); turn(current.p2, Y, -this.pitch); }
       d.rules.tires?.forEach((t, i) => {
         if (i < 2) turn(t, Z, this.steer * .5);
         turn(t, Y, this.travel / 3.2);
       });
       if (this.recoil > .02 && current.recoil) {
-        const barrels = this.numbered(current.recoil.PRIMARY), b = barrels[this.barrel % (barrels.length || 1)];
-        if (b) b.position.add(new THREE.Vector3(-this.recoil * 3, 0, 0).applyQuaternion(b.quaternion));
+        for (const name of current.t2 ? Object.values(current.recoil) : [current.recoil.PRIMARY]) {
+          const barrels = this.numbered(name), b = barrels[(current.t2 ? this.barrel >> 1 : this.barrel) % (barrels.length || 1)];
+          if (b) b.position.add(new THREE.Vector3(-this.recoil * 3, 0, 0).applyQuaternion(b.quaternion));
+        }
       }
       for (const m of model.meshes) {
         const u = m.material.userData;

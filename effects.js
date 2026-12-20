@@ -124,6 +124,7 @@ export class Effects {
   }
 
   explosion(at, size = 8, colour) {
+    if (this.wet?.(at) && at.y < 8) return this.splash(at, size);
     const tint = TINT[colour] || [1, 1, 1], air = at.y > size, n = Math.min(14, 5 + size / 3), { blast, explo, fire, smoke, soot, debris, ring, flare } = this.clouds;
     const base = at.clone().setY(Math.max(at.y, size * .25));
     flare.add({ at: base.clone(), life: .18, from: size * 4, to: size * 2, colour: tint });
@@ -137,6 +138,11 @@ export class Effects {
     ring.add({ at: base.clone(), life: .4, from: size * .6, to: size * 4.5, fade: .5, colour: tint });
     this.glow(base, size * 900, new THREE.Color(...tint).multiply(new THREE.Color(0xffc080)));
     if (!air) this.scorch(at, size * 1.5);
+  }
+  splash(at, size) {
+    const base = at.clone().setY(1);
+    for (let i = 0; i < 9; i++) this.clouds.water.add({ at: base.clone().add(spread(size * .4).setY(0)), life: rnd(.6, 1.1), from: size * .4, to: size * 1.3, velocity: spread(size * .5).setY(rnd(1.5, 4) * size), rise: -size * 5, drag: .6, colour: [.9, .97, 1], fade: .8 });
+    this.clouds.ring.add({ at: base, life: .7, from: size * .5, to: size * 3, fade: .4, colour: [.8, .9, 1] });
   }
   // A tall cloud for the nuclear missile
   mushroom(at, size = 30) {
@@ -154,6 +160,7 @@ export class Effects {
     });
   }
   scorch(at, size) {
+    if (this.wet?.(at)) return;
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size * 2, size * 2), new THREE.MeshBasicMaterial({ map: texture("fx_scorch"), transparent: true, depthWrite: false, opacity: .8, polygonOffset: true, polygonOffsetFactor: -2 }));
     mesh.rotation.set(-Math.PI / 2, 0, rnd(0, 6.28));
     mesh.position.set(at.x, .12 + this.marks.length * .004, at.z);

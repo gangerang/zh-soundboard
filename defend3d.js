@@ -16,9 +16,6 @@ const nearby = r => new THREE.Vector3((Math.random() - .5) * r * 2, 0, (Math.ran
 async function send(d) {
   const n = d.wave = (d.wave || 0) + 1, f = d.others[n % 2], { crowd = 1 } = d.special, jobs = [];
   d.sending = true;
-  // Clears the wrecks from two waves ago
-  for (const t of d.targets) if (t.wave < n - 1) { t.bar?.forEach(s => { s.removeFromParent(); s.material.dispose(); }); t.dispose(); }
-  d.targets = d.targets.filter(t => !(t.wave < n - 1));
   // Two groups, both in view wherever you're looking
   const groups = n > 1 ? 2 : 1, come = (code, g, i, more) => {
     const a = d.yaw + (groups > 1 ? (g ? -.5 : .5) : 0) + (Math.random() - .5) * .25, far = d.girth + 235 + Math.random() * 25 + i * 9;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-version="3a1ee36a" data-files="fb6e1140">
 <head>
 <meta charset="UTF-8">
 <base href="/">
@@ -18,8 +18,31 @@
 <link rel="icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=d5e497f7">
+<script>
+{
+const here = new URL(location);
+// Browsers keep pages for 10 minutes, so reload once if a newer version is out
+fetch("version.txt", { cache: "no-store" }).then(async r => {
+  const latest = r.ok && (await r.text()).trim(), key = "reloaded " + here.pathname;
+  if (!latest || latest === document.documentElement.dataset.version || sessionStorage[key] === latest) return;
+  sessionStorage[key] = latest;
+  await fetch(here, { cache: "reload" });
+  if (here.hash) location.reload();
+  else location.replace(here);
+}).catch(() => {});
+}
+</script>
 <script type="importmap">{ "imports": {
+  "./defend3d.js": "./defend3d.js?v=82da0e81",
+  "./drive3d.js": "./drive3d.js?v=aa0810e0",
+  "./effects.js": "./effects.js?v=e21c64dd",
+  "./jobs3d.js": "./jobs3d.js?v=53edd8a1",
+  "./naval3d.js": "./naval3d.js?v=f806b78f",
+  "./stage3d.js": "./stage3d.js?v=9e550d30",
+  "./unit3d.js": "./unit3d.js?v=b161b602",
+  "./w3d.js": "./w3d.js?v=fbcd37f5",
+  "./weapons3d.js": "./weapons3d.js?v=d0aacfed",
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
@@ -57,6 +80,6 @@
   <div class="strip" id="strip"></div>
 </div></nav>
 <div class="toast" role="status" hidden></div>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=d79f94c8"></script>
 </body>
 </html>

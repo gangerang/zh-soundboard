@@ -5,7 +5,7 @@ const el = (tag, props = {}, ...kids) => {
   e.append(...kids);
   return e;
 };
-const load = f => fetch(f + ".json").then(r => r.json());
+const load = f => fetch(`${f}.json?v=${document.documentElement.dataset.files}`).then(r => r.json());
 // Volumes in voices.json go up to 120, but browsers cap playback at 1.0
 const MAX_VOLUME = 120;
 const DEFAULT_VOLUME = 100;

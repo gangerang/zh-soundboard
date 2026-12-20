@@ -120,10 +120,12 @@ function readFile(buffer) {
 }
 
 const files = new Map();
+// Models and data carry a version, so a page never mixes them with older ones the browser kept
+export const versioned = url => `${url}?v=${document.documentElement.dataset.files}`;
 // Files are gzipped, since GitHub Pages doesn't compress them
 // GitHub Pages now and then fails to send a file, so try again before giving up
 export async function fetchAgain(url, tries = 3) {
-  const r = await fetch(url).catch(e => { if (tries < 2) throw e; });
+  const r = await fetch(versioned(url)).catch(e => { if (tries < 2) throw e; });
   if (r?.ok || tries < 2 || r && r.status < 500) return r;
   await new Promise(done => setTimeout(done, 400));
   return fetchAgain(url, tries - 1);

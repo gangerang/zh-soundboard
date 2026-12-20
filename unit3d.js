@@ -1,7 +1,7 @@
 // A unit or building in 3D. models/units/*.json holds the game's own drawing rules: which model and
 // animation to show for each action, battlefield, damage level and upgrade.
 import * as THREE from "three";
-import { loadW3D, Model } from "./w3d.js";
+import { loadW3D, Model, versioned } from "./w3d.js";
 
 const Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0), FULL = new THREE.Color(1, 1, 1);
 const loader = new THREE.TextureLoader(), textures = new Map();
@@ -12,7 +12,7 @@ export function texture(name) {
   if (!textures.has(name)) {
     let done;
     arriving.set(name, new Promise(r => done = () => { arriving.delete(name); r(); }));
-    const t = loader.load(`models/tex/${name}.webp`, done, undefined, done);
+    const t = loader.load(versioned(`models/tex/${name}.webp`), done, undefined, done);
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = 4;

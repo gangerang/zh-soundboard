@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-version="3a1ee36a" data-files="fb6e1140">
 <head>
 <meta charset="UTF-8">
 <base href="/">
@@ -18,7 +18,21 @@
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=d5e497f7">
+<script>
+{
+const here = new URL(location);
+// Browsers keep pages for 10 minutes, so reload once if a newer version is out
+fetch("version.txt", { cache: "no-store" }).then(async r => {
+  const latest = r.ok && (await r.text()).trim(), key = "reloaded " + here.pathname;
+  if (!latest || latest === document.documentElement.dataset.version || sessionStorage[key] === latest) return;
+  sessionStorage[key] = latest;
+  await fetch(here, { cache: "reload" });
+  if (here.hash) location.reload();
+  else location.replace(here);
+}).catch(() => {});
+}
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -45,6 +59,6 @@
   <div class="strip" id="strip"></div>
 </div></nav>
 <div class="toast" role="status" hidden></div>
-<script src="script.js"></script>
+<script src="script.js?v=5f156f35"></script>
 </body>
 </html>
